@@ -195,6 +195,16 @@
     if (previewFirstEnabled()) {
         $root.attr('data-preview-first', '1');
     }
+    var creationUrl = new URL(window.location.href);
+    var isNewWidget = creationUrl.searchParams.get('grwi_created') === '1';
+    if (isNewWidget) {
+        // The create redirect is one-shot. A refresh after saving must respect the user's choice.
+        creationUrl.searchParams.delete('grwi_created');
+        window.history.replaceState(window.history.state, '', creationUrl.href);
+    }
+    GrwiBuilder.normalizeReviewLimit(editor, isNewWidget);
+    var followLayoutLimit = isNewWidget || (editor.config && editor.config.max_reviews_mode === 'custom'
+        && Number(editor.config.max_reviews) === GrwiBuilder.defaultReviewLimit(editor, (editor.builder || {}).layout || editor.layout));
     (function clampUntouchedReviewLimit(ed) {
         if (!ed || !ed.config) {
             return;
@@ -229,7 +239,7 @@
             return;
         }
         ed.config.max_reviews = allowance;
-        ed.config.max_reviews_mode = 'max';
+        ed.config.max_reviews_mode = 'custom';
     })(editor);
     var editorConfig = $.extend({}, editor.config || {});
     var savedWidgetConfig = $.extend({}, editorConfig);
@@ -238,6 +248,11 @@
     var persistedLayoutKey = String(editor.layout || $root.data('layout') || 'badge_card');
 
     function mapLegacyOptionsTab(tab) {
+        if ((tab === 'options' || tab === 'settings')
+            && !$('.grw-customize__rail-btn[data-grwi-section="settings"]').length
+            && $('.grw-customize__rail-btn[data-grwi-section="style"]').length) {
+            return 'style';
+        }
         if (tab !== 'options') {
             return tab;
         }
@@ -523,7 +538,11 @@
             return $el.prop('checked');
         }
         if ($el.is('[type="number"], [type="range"]')) {
-            return parseInt($el.val(), 10);
+            // An empty number means Auto. NaN would compare as a paid change
+            // in the publish banner and serialize as null in the save payload.
+            if ($el.is('[data-grwi-auto-range]')) return '';
+            var number = parseInt($el.val(), 10);
+            return isNaN(number) ? '' : number;
         }
         if ($el.is('textarea')) {
             return $el.val();
@@ -596,8 +615,18 @@
                 return;
             }
             next[key] = parseFieldValue($(this), key);
+            // The service also reads the older inverse flag when saving a floating widget.
+            if (key === 'widget_visible_mobile') {
+                next.widget_float_hide_mobile = next[key] === '0';
+            }
         });
 
+        var ratingParts = ['flyout_show_rating_label', 'flyout_show_header_stars', 'flyout_show_review_count'];
+        if (ratingParts.every(function (key) { return next[key] != null; })) {
+            next.flyout_show_rating_summary = ratingParts.some(function (key) {
+                return next[key] === true || next[key] === '1' || next[key] === 1;
+            });
+        }
         var layoutKey = String((editor && editor.builder && editor.builder.layout) || next.layout || '');
         var widthMode = String(next.widget_width_mode || '').toLowerCase();
         if (widthMode === 'fit' && layoutKey.indexOf('feed_') !== 0) {
@@ -625,6 +654,7 @@
     $(document).on('click', '[data-grwi-generate-ai-summary]', function () {
         var $button=$(this);if($button.prop('disabled'))return;
         var settings=collectConfigFromForm();
+        delete settings.custom_css;
         var selection=JSON.stringify([settings.language,settings.ai_summary_language_override,settings.ai_summary_length]);
         $button.prop('disabled',true).text('Generating…');
         $.post(cfg.ajaxUrl,{action:'grwi_generate_ai_summary',nonce:cfg.nonce,embed_key:embedKey,config:JSON.stringify(settings)})
@@ -647,7 +677,7 @@
             if (!id) {
                 return;
             }
-            $('output[for="' + id + '"]').text(String(this.value) + 'px');
+            $('output[for="' + id + '"]').text(this.hasAttribute('data-grwi-auto-range') ? 'Auto' : String(this.value) + 'px');
         });
     }
 
@@ -685,11 +715,11 @@
     function planMaxReviewsFromEditor() {
         var limits = (editor && editor.limits) || {};
         var shown = parseInt(limits.max_reviews_shown, 10);
-        if (!isNaN(shown) && shown > 0) {
+        if (!isNaN(shown) && shown > 0 && shown <= 500) {
             return shown;
         }
         var display = parseInt(limits.max_reviews_display, 10);
-        if (!isNaN(display) && display > 0) {
+        if (!isNaN(display) && display > 0 && display <= 500) {
             return display;
         }
         return null;
@@ -719,7 +749,9 @@
     }
 
     function honorCustomizePlacementInPreview() {
-        return customizeActiveSectionId() === 'layout';
+        var section = customizeActiveSectionId();
+        return (section === 'style' || section === 'layout')
+            && GrwiBuilder.supportsFloatingLayout(editor.builder, currentPreviewLayout());
     }
 
     function previewPlacementConfig(config) {
@@ -866,6 +898,7 @@
         }
         Object.keys(formConfig).forEach(function (key) {
             if (key === 'show_review_photos' || key === 'review_image_filter'
+                || key === 'review_text_mode' || key === 'review_text_max_lines' || key === 'review_text_inline_more'
                 || key === 'show_view_all' || key === 'feed_review_button_mode'
                 || key === 'feed_footer_button_bg_color' || key === 'feed_footer_button_border_color'
                 || key === 'feed_columns' || key === 'feed_rows'
@@ -903,42 +936,14 @@
         return previewOpts;
     }
 
-    var PLUGIN_PANEL_PREVIEW_KEYS = [
-        'review_panel_mode',
-        'flyout_enabled',
-        'review_click_action',
-        'flyout_title',
-        'show_view_on_google_in_flyout',
-        'flyout_theme',
-        'flyout_show_drawer_title',
-        'flyout_show_business_name',
-        'flyout_show_address',
-        'flyout_show_rating_summary',
-        'flyout_show_review_photos',
-        'flyout_review_image_filter',
-        'flyout_show_author',
-        'flyout_show_date',
-        'flyout_show_review_text',
-        'flyout_show_write_review_button',
-        'flyout_show_ai_summary',
-        'flyout_bg',
-        'flyout_text',
-        'flyout_heading',
-        'flyout_border',
-        'flyout_button_bg',
-        'flyout_button_text',
-        'flyout_link',
-        'flyout_muted',
-        'flyout_star_color',
-    ];
-
     function applyPluginPanelPreviewOpts(previewOpts, formConfig) {
-        if (!previewOpts || !formConfig) {
-            return previewOpts;
-        }
-        PLUGIN_PANEL_PREVIEW_KEYS.forEach(function (key) {
-            if (Object.prototype.hasOwnProperty.call(formConfig, key)) {
-                previewOpts[key] = formConfig[key];
+        if (!previewOpts || !formConfig) return previewOpts;
+        // Panel options have their own inheritance and are not all appearance keys.
+        var panel = GrwiBuilder.reviewPanelConfig(formConfig);
+        Object.keys(panel).forEach(function (key) {
+            if (/^(flyout_|typo_flyout_|panel_button_)/.test(key) || key === 'review_panel_mode'
+                || key === 'review_click_action' || key === 'show_view_on_google_in_flyout') {
+                previewOpts[key] = panel[key];
             }
         });
         return previewOpts;
@@ -1338,6 +1343,7 @@
                 upgradeMessage: null
             });
             liveOpts.builderPreview = true;
+            GrwiPreviewOpts.watchAvatars($mount[0], reviews);
             GrwPreview.mount($mount[0], place, live.layout, liveOpts);
         } catch (e) {
             $mount.html('<p class="grw-hint">' + (i18n.previewFailed || 'Could not load preview.') + '</p>');
@@ -1359,6 +1365,7 @@
         var formConfig = collectConfigFromForm();
         var curated = GrwiBuilder.applyReviewCuration(reviews, formConfig);
         var mountOpts = buildPreviewMountOpts(layout, formConfig, curated);
+        GrwiPreviewOpts.watchAvatars($mount[0], curated);
 
         $mount.empty();
         try {
@@ -1565,6 +1572,10 @@
         updateSaveStatus();
 
         var payload = stripLockedAiSummaryFromPayload($.extend({}, collectConfigFromForm()));
+        // CSS belongs to the web builder. A published draft may need its saved
+        // styling carried forward, but the browser must never submit CSS edits.
+        var preserveWebCss = (payload.custom_css || '') !== ((editor.live_config || {}).custom_css || '');
+        delete payload.custom_css;
         var skipUiRefresh = !!options.skipUiRefresh;
         var onSuccess = typeof options.onSuccess === 'function' ? options.onSuccess : null;
         var onError = typeof options.onError === 'function' ? options.onError : null;
@@ -1575,6 +1586,7 @@
             embed_key: embedKey,
             layout: $root.data('layout') || '',
             config: JSON.stringify(payload),
+            preserve_web_css: preserveWebCss ? '1' : '',
             save_mode: options.saveMode || (previewFirstEnabled() ? 'auto' : ''),
             publish_plan_safe: options.publishPlanSafe ? '1' : '',
         }).done(function (response) {
@@ -1602,6 +1614,7 @@
             var nextEditor = response.data && response.data.editor;
             if (nextEditor) {
                 editor = ensureLayoutPickerOnEditor(nextEditor);
+                GrwiBuilder.normalizeReviewLimit(editor, false);
                 if (nextEditor.config) {
                     editorConfig = $.extend({}, nextEditor.config);
                     savedWidgetConfig = $.extend({}, nextEditor.config);
@@ -1634,7 +1647,7 @@
                     }
                 }
             } else {
-                savedWidgetConfig = $.extend({}, payload);
+                savedWidgetConfig = $.extend({}, savedWidgetConfig, payload);
                 editorConfig = $.extend({}, editorConfig, payload);
             }
             baselineSavedConfig();
@@ -1809,7 +1822,7 @@
 
     try {
         var bootParams = new URLSearchParams(window.location.search);
-        if (bootParams.get('tab') === 'options' && activeSection === 'settings') {
+        if (['options', 'settings'].indexOf(bootParams.get('tab')) >= 0 && activeSection === 'style') {
             syncSectionUrl(activeSection, 'replace');
         }
     } catch (e) { /* ignore */ }
@@ -1926,6 +1939,7 @@
         var $wrap = $(this).closest('[data-grwi-review-limit]');
         var key = $wrap.attr('data-grwi-review-limit');
         var mode = this.value;
+        followLayoutLimit = false;
         var planMax = parseInt($wrap.attr('data-grwi-review-limit-plan-max'), 10);
         var unlimited = $wrap.attr('data-grwi-review-limit-unlimited') === '1';
         var $customWrap = $wrap.find('.grw-review-limit-custom');
@@ -1958,10 +1972,11 @@
             setConfigFieldValue($hidden, maxVal);
             return;
         }
-        // Unlimited Max: clear the leftover custom count so preview/curation show all.
-        setConfigFieldValue($hidden, '');
+        // Max mode ignores the numeric value. Keep a finite fallback for the save schema.
+        setConfigFieldValue($hidden, GrwiBuilder.defaultReviewLimit(editor, currentPreviewLayout()));
     });
     $(document).on('input change', '[data-grwi-review-limit-custom]', function () {
+        followLayoutLimit = false;
         var key = this.getAttribute('data-grwi-review-limit-custom');
         var $wrap = $(this).closest('[data-grwi-review-limit]');
         var planMax = parseInt($wrap.attr('data-grwi-review-limit-plan-max'), 10);
@@ -2022,6 +2037,10 @@
                 this.setAttribute('aria-checked', this.checked ? 'true' : 'false');
             }
             return;
+        }
+        if (this.type === 'range' && this.hasAttribute('data-grwi-auto-range')) {
+            $('[data-config-key="' + this.getAttribute('data-config-key') + '"][data-grwi-auto-range]')
+                .removeAttr('data-grwi-auto-range aria-valuetext');
         }
         syncLinkedConfigKeys(this);
         syncDuplicateConfigKeyControls(this);
@@ -2131,8 +2150,8 @@
         var key = $(this).data('float-key');
         var value = $(this).data('float-value');
         $('[data-config-key="' + key + '"]').val(value);
-        $(this).closest('.grw-float-grid').find('.grw-float-chip').removeClass('is-selected');
-        $(this).addClass('is-selected');
+        $(this).closest('.grw-float-grid').find('.grw-float-chip').removeClass('is-selected').attr('aria-pressed', 'false');
+        $(this).addClass('is-selected').attr('aria-pressed', 'true');
         if (window.GrwiBuilder && typeof GrwiBuilder.syncFloatOffsetAxisIcons === 'function') {
             GrwiBuilder.syncFloatOffsetAxisIcons(value);
         }
@@ -2620,6 +2639,7 @@
                     ? GrwiBuilder.isFeedLayoutKey(layoutKey)
                     : String(layoutKey).indexOf('feed_') === 0);
 
+            var previousLimit = collectConfigFromForm();
             $root.attr('data-layout', layoutKey).data('layout', layoutKey);
             if (!editor.builder) {
                 editor.builder = {};
@@ -2635,6 +2655,10 @@
                 editor.builder.layout = layoutKey;
                 editor.builder.layout_label = layoutLabel;
             }
+            editor.config.max_reviews_mode = followLayoutLimit ? 'custom' : previousLimit.max_reviews_mode;
+            editor.config.max_reviews = followLayoutLimit
+                ? GrwiBuilder.defaultReviewLimit(editor, layoutKey) : previousLimit.max_reviews;
+            GrwiBuilder.normalizeReviewLimit(editor, false);
             editorConfig = $.extend({}, editor.config || editorConfig || {});
             if (previewPayload) {
                 previewPayload.layout = layoutKey;
@@ -3908,314 +3932,15 @@
             }
         });
 
-        function layoutGalleryPreviewMeta() {
-            var meta = (editor.builder && editor.builder.preview) || {};
-            // Capabilities demo is the same payload the dashboard create picker uses.
-            if (!meta.layout_picker_demo && cfg.layoutPreviewDemo) {
-                meta = $.extend({}, meta, {
-                    layout_picker_demo: cfg.layoutPreviewDemo,
-                    demo_place: (cfg.layoutPreviewDemo && cfg.layoutPreviewDemo.place) || meta.demo_place,
-                });
-            }
-            return meta;
-        }
-
-        function layoutGalleryDemo() {
-            var meta = layoutGalleryPreviewMeta();
-            return meta.layout_picker_demo || cfg.layoutPreviewDemo || {};
-        }
-
-        function layoutGalleryDemoPlace() {
-            var demo = layoutGalleryDemo();
-            var place = demo.place || (layoutGalleryPreviewMeta().demo_place) || {};
-            // GrwPreview requires business_name (not only name) — match dashboard create picker.
-            return {
-                place_id: place.place_id || '',
-                business_name: place.business_name || place.name || 'Demo Business',
-                formatted_address: place.formatted_address || place.location_label || '',
-                location_label: place.location_label || place.formatted_address || '',
-                rating: place.rating != null ? place.rating : 4.9,
-                review_count: place.review_count != null ? place.review_count : 128,
-            };
-        }
-
-        function layoutGalleryDemoReviews() {
-            var reviews = layoutGalleryDemo().reviews;
-            return Array.isArray(reviews) ? reviews.slice(0, 6) : [];
-        }
-
-        function layoutGalleryPresentationFor(layout) {
-            var key = String(layout || '');
-            if (key === 'feed_masonry') {
-                return { preview_variant: 'examples-masonry', masonry_show_all: true };
-            }
-            if (key === 'feed_slider') {
-                return { showcase_rows: 1 };
-            }
-            if (key === 'feed_grid') {
-                return {
-                    preview_variant: 'examples',
-                    showcase_rows: 2,
-                    demo_photos: 'selective',
-                    max_reviews: 8,
-                };
-            }
-            if (key === 'feed_list') {
-                return { max_reviews: 3 };
-            }
-            return null;
-        }
-
-        function layoutGalleryThumbnailReviews(layout, feedReviewCount) {
-            switch (String(layout || '')) {
-                case 'feed_list': return Math.min(feedReviewCount, 2);
-                case 'feed_grid': return 8;
-                case 'feed_slider': return 8;
-                case 'feed_carousel': return Math.min(feedReviewCount, 4);
-                default: return feedReviewCount;
-            }
-        }
-
-        function layoutGalleryFeedFitScale(layout) {
-            // Same pads as dashboard create-flow thumbs (admin.js layoutCardFeedFitScale).
-            switch (String(layout || '')) {
-                case 'feed_grid': return 0.88;
-                case 'feed_list': return 0.76;
-                case 'feed_slider': return 0.74;
-                case 'feed_carousel': return 0.88;
-                case 'feed_masonry': return 0.88;
-                default: return 0.88;
-            }
-        }
-
-        function layoutGalleryRecipeFor(layout) {
-            var key = String(layout || '');
-            var demo = layoutGalleryDemo();
-            var configs = demo.configs || {};
-            var reviews = layoutGalleryDemoReviews();
-            var feedReviewCount = reviews.length > 0 ? reviews.length : 6;
-            var cfgCount = parseInt((configs[key] || {}).feed_initial_review_count, 10);
-            if (isFinite(cfgCount) && cfgCount > 0) {
-                feedReviewCount = cfgCount;
-            }
-
-            if (key.indexOf('feed_') === 0) {
-                feedReviewCount = layoutGalleryThumbnailReviews(key, feedReviewCount);
-                switch (key) {
-                    case 'feed_list': return { mode: 'feed', width: 540, reviews: feedReviewCount };
-                    case 'feed_grid': return { mode: 'feed', width: 960, reviews: feedReviewCount };
-                    case 'feed_masonry': return { mode: 'feed', width: 1000, reviews: feedReviewCount };
-                    case 'feed_carousel': return { mode: 'feed', width: 560, reviews: feedReviewCount };
-                    case 'feed_slider': return { mode: 'feed', width: 1400, reviews: feedReviewCount };
-                    case 'feed_review_ribbon': return { mode: 'feed', width: 880, reviews: feedReviewCount };
-                    case 'feed_mini_slider': return { mode: 'feed', width: 740, reviews: feedReviewCount };
-                    case 'feed_reputation_snapshot': return { mode: 'feed', width: 590, reviews: 4 };
-                    case 'feed_review_mosaic': return { mode: 'feed', width: 960, reviews: 6 };
-                    case 'feed_photo_spotlight': return { mode: 'feed', width: 940, reviews: 3 };
-                    case 'feed_classic_carousel': return { mode: 'feed', width: 960, reviews: feedReviewCount };
-                    case 'feed_classic_slider': return { mode: 'feed', width: 740, reviews: 6 };
-                    case 'feed_classic_list': return { mode: 'feed', width: 740, reviews: 3 };
-                    case 'feed_classic_grid': return { mode: 'feed', width: 1090, reviews: 6 };
-                    case 'feed_classic_masonry': return { mode: 'feed', width: 1090, reviews: 6 };
-                    default: return { mode: 'feed', width: 540, reviews: feedReviewCount };
-                }
-            }
-
-            switch (key) {
-                case 'sticker_light': return { mode: 'container', width: 200 };
-                case 'sticker_bold': return { mode: 'container', width: 200 };
-                case 'sticker_tag': return { mode: 'container', width: 220 };
-                case 'sticker_pill': return { mode: 'container', width: 280 };
-                case 'sticker_ribbon': return { mode: 'container', width: 380 };
-                case 'badge_card': return { mode: 'intrinsic', width: 300 };
-                case 'badge_compact': return { mode: 'intrinsic', width: 340 };
-                case 'badge_inline': return { mode: 'intrinsic', width: 460 };
-                case 'badge_avatar': return { mode: 'intrinsic', width: 380, reviews: 8 };
-                case 'badge_inline_reviews': return { mode: 'intrinsic', width: 420 };
-                case 'badge_essential': return { mode: 'intrinsic', width: 320 };
-                case 'badge_text_rating': return { mode: 'intrinsic', width: 360 };
-                case 'badge_stacked': return { mode: 'intrinsic', width: 280 };
-                case 'badge_micro_strip': return { mode: 'intrinsic', width: 520 };
-                case 'badge_review_request': return { mode: 'container', width: 480, reviews: 4 };
-                default: return { mode: 'intrinsic' };
-            }
-        }
-
-        function layoutGalleryVisualRoot(target) {
-            return target.querySelector('.grw-sticker-shape')
-                || target.querySelector('.grw-pill-chip')
-                || target.querySelector('.lf-request')
-                || target.querySelector('.og-ribbon')
-                || target.querySelector('.grw-mini-slider')
-                || target.querySelector('.grw-rs-widget')
-                || target.querySelector('.grw-mosaic')
-                || target.querySelector('.og-story')
-                || target.querySelector('.grw-preview-classic-carousel')
-                || target.querySelector('.lf-feed')
-                || target.querySelector('.grw-avatar-proof')
-                || target.querySelector('.grw-badge')
-                || target.querySelector('.grw-mock')
-                || target.firstElementChild
-                || target;
-        }
-
-        function layoutGalleryMeasureBox(mock) {
-            var boxW = mock.clientWidth;
-            var boxH = mock.clientHeight;
-            if (boxW && boxH) {
-                return { boxW: boxW, boxH: boxH };
-            }
-            var preview = mock.closest('.grw-layout-card__preview');
-            if (preview) {
-                boxW = boxW || preview.clientWidth;
-                boxH = boxH || preview.clientHeight;
-            }
-            return { boxW: boxW, boxH: boxH };
-        }
-
-        /**
-         * Plugin Layout-tab only. Mirrors dashboard admin.js layoutCardFit — pixel
-         * translate + origin 0,0. Do not call web builder fit helpers (different CSS).
-         */
-        function fitLayoutCard(mockEl) {
-            if (!mockEl) {
-                return;
-            }
-            var stage = mockEl.querySelector('[data-grw-layout-stage]');
-            var target = mockEl.querySelector('[data-grw-layout-target]');
-            if (!stage || !target) {
-                return;
-            }
-            var recipe = mockEl.__grwLayoutRecipe || { mode: 'intrinsic' };
-
-            stage.style.transform = 'none';
-            var measured = layoutGalleryMeasureBox(mockEl);
-            var boxW = measured.boxW;
-            var boxH = measured.boxH;
-            if (!boxW || !boxH) {
-                return;
-            }
-
-            if (recipe.mode === 'feed') {
-                var natW = stage.offsetWidth;
-                var natH = stage.scrollHeight || stage.offsetHeight;
-                if (!natW || !natH) {
-                    return;
-                }
-                var layoutKey = mockEl.getAttribute('data-layout') || '';
-                var fitPad = layoutGalleryFeedFitScale(layoutKey);
-                var scale = Math.min((boxW * fitPad) / natW, (boxH * 0.94) / natH);
-                if (!isFinite(scale) || scale <= 0) {
-                    scale = 0.1;
-                }
-                scale = Math.min(scale, 1);
-                var scaledW = natW * scale;
-                var scaledH = natH * scale;
-                var tx = (boxW - scaledW) / 2;
-                var ty = natH * scale <= boxH ? (boxH - scaledH) / 2 : 0;
-                stage.style.left = '0px';
-                stage.style.top = '0px';
-                stage.style.transformOrigin = '0 0';
-                stage.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + scale + ')';
-                return;
-            }
-
-            var widget = layoutGalleryVisualRoot(target);
-            var stageRect = stage.getBoundingClientRect();
-            var wRect = widget.getBoundingClientRect();
-            var natW2 = wRect.width;
-            var natH2 = wRect.height;
-            if (!natW2 || !natH2) {
-                return;
-            }
-            var s = Math.min((boxW * 0.94) / natW2, (boxH * 0.9) / natH2);
-            if (!isFinite(s) || s <= 0) {
-                s = 0.1;
-            }
-            s = Math.min(s, 1);
-            var wx = wRect.left - stageRect.left;
-            var wy = wRect.top - stageRect.top;
-            stage.style.left = '0px';
-            stage.style.top = '0px';
-            stage.style.transformOrigin = '0 0';
-            var tx2 = (boxW / 2) - s * (wx + natW2 / 2);
-            var ty2 = (boxH / 2) - s * (wy + natH2 / 2);
-            stage.style.transform = 'translate(' + tx2 + 'px, ' + ty2 + 'px) scale(' + s + ')';
+        function fitLayoutCard(mock) {
+            if (window.GrwiPreviewOpts) GrwiPreviewOpts.fitThumbnail(mock);
         }
 
         function mountOneLayoutCard(mockEl) {
-            if (!mockEl || mockEl.getAttribute('data-grw-preview-mounted') === '1') {
-                return;
-            }
-            var stage = mockEl.querySelector('[data-grw-layout-stage]');
-            var target = mockEl.querySelector('[data-grw-layout-target]');
-            var layout = mockEl.getAttribute('data-layout') || 'badge_card';
-            var theme = mockEl.getAttribute('data-preview-theme') || 'light';
-            if (!stage || !target || !window.GrwPreview || !window.GrwiPreviewOpts) {
-                return;
-            }
-
-            var recipe = layoutGalleryRecipeFor(layout);
-            mockEl.__grwLayoutRecipe = recipe;
-            // GrwPreview.mount replaces className — keep target class so admin.css display:block survives.
-            target.setAttribute('data-preview-wrapper-class', 'grw-layout-card__target');
-
-            if (recipe.mode === 'feed' || recipe.mode === 'container') {
-                stage.style.width = recipe.width + 'px';
-            } else {
-                stage.style.width = recipe.width ? (recipe.width + 'px') : 'max-content';
-                stage.style.minWidth = recipe.width ? (recipe.width + 'px') : '';
-            }
-
-            var demoReviews = layoutGalleryDemo().reviews;
-            var reviews = Array.isArray(demoReviews) && demoReviews.length ? demoReviews : layoutGalleryDemoReviews();
-            var reviewCount = recipe.reviews || 0;
-            var mountReviews = reviewCount > 0 ? reviews.slice(0, reviewCount) : reviews.slice(0, 1);
-            var filledClass = recipe.mode === 'feed'
-                ? 'w-full min-w-0 text-left'
-                : (layout === 'badge_review_request'
-                    ? 'w-full min-w-0'
-                    : (recipe.mode === 'container'
-                        ? 'w-full min-w-0 flex items-center justify-center'
-                        : 'w-max max-w-full inline-block'));
-
-            var previewMeta = layoutGalleryPreviewMeta();
-            var opts = GrwiPreviewOpts.buildLayoutPickerPreviewOpts({
-                layout: layout,
-                theme: theme,
-                previewMeta: previewMeta,
-                previewDemo: previewMeta.layout_picker_demo || cfg.layoutPreviewDemo,
-                reviews: mountReviews,
-                maxReviews: reviewCount > 0 ? reviewCount : Math.min(mountReviews.length || 3, 6),
-                filledClass: filledClass,
-                presentation: layoutGalleryPresentationFor(layout),
-            });
-            if (layout === 'feed_grid' || layout === 'feed_masonry' || layout === 'feed_slider') {
-                opts.feed_columns = 4;
-            }
-
-            try {
-                GrwPreview.mount(target, layoutGalleryDemoPlace(), layout, opts);
-                mockEl.setAttribute('data-grw-preview-mounted', '1');
-                target.querySelectorAll('a, button, [href], [role="button"], [tabindex]').forEach(function (el) {
-                    el.setAttribute('tabindex', '-1');
-                });
-                fitLayoutCard(mockEl);
-                requestAnimationFrame(function () { fitLayoutCard(mockEl); });
-                // Second frame: fonts/images can change intrinsic size after first paint.
-                requestAnimationFrame(function () {
-                    requestAnimationFrame(function () { fitLayoutCard(mockEl); });
-                });
-                target.querySelectorAll('img').forEach(function (img) {
-                    if (img.complete) {
-                        return;
-                    }
-                    img.addEventListener('load', function () { fitLayoutCard(mockEl); }, { once: true });
-                    img.addEventListener('error', function () { fitLayoutCard(mockEl); }, { once: true });
-                });
-            } catch (err) {
-                /* ignore mount failures for gallery thumbs */
-            }
+            if (!mockEl || mockEl.getAttribute('data-grw-preview-mounted') === '1' || !window.GrwiPreviewOpts) return;
+            var meta = (editor.builder && editor.builder.preview) || {};
+            var demo = cfg.layoutPreviewDemo || meta.layout_picker_demo;
+            GrwiPreviewOpts.mountThumbnail(mockEl, demo);
         }
 
         function mountLayoutGalleryPreviews() {

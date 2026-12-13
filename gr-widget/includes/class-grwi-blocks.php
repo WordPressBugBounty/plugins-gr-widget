@@ -10,7 +10,8 @@ class GRWI_Blocks
             return;
         }
 
-        add_action('init', [self::class, 'register_block']);
+        // init_components already runs on init. Register before that hook finishes.
+        self::register_block();
         add_action('enqueue_block_editor_assets', [self::class, 'editor_assets']);
     }
 

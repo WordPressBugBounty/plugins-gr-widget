@@ -2,9 +2,9 @@
 Contributors: grwidget
 Tags: google reviews, google reviews widget, google reviews embed, business reviews, testimonials
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,7 +112,7 @@ New installations require the explicit connection consent above. Existing instal
 
 = Where should I add custom CSS? =
 
-Use WordPress’s native Additional CSS tools for site-level CSS. The plugin provides structured colour, font, spacing, border and display controls and does not accept arbitrary CSS, JavaScript or PHP. Saving a widget through the plugin clears any custom CSS stored for that widget by older releases. If you used that feature, move your styling to WordPress before saving the widget again.
+Use WordPress’s Additional CSS tools for site-wide styles. Manage any widget-specific CSS in the GR Widget web builder. The WordPress plugin provides colour, font, spacing, border and display controls. Resetting the appearance in WordPress leaves your web-builder CSS in place.
 
 
 = Do I need a GR Widget account? =
@@ -173,14 +173,25 @@ In Elementor, the Shortcode or HTML widget may show `[grwi_widget …]` as plain
 
 == Screenshots ==
 
-1. Search for your Google Business listing and choose a layout to create your Google reviews widget — no API keys
-2. Settings tab — set display mode, alignment, width and spacing with a live preview
-3. Style tab — choose a light or dark theme and font family while the live preview updates
-4. Reviews tab — choose how many Google reviews to show, then link an account for more
-5. Customise tab — match your brand with colours, Google logo options, spacing and more
-6. Install tab — copy the shortcode or HTML embed code to place the widget on your site
+1. Create your first Google reviews widget in WordPress — find your business, choose a layout, and make it yours. No Google sign-in or API key required. Includes free and paid layout previews.
+2. Layout tab — choose a layout and see your Google reviews in a live preview. Includes free and paid layouts.
+3. Reviews tab — choose which reviews to show and set a display limit. Sorting and filters are paid features on Site and above.
+4. Style tab — choose a light or dark theme and font family. Advanced layout and spacing controls are paid features on Site and above.
+5. Customize tab (Paid feature — Site and above) — fine-tune your widget’s appearance, colours, typography, labels and spacing.
+6. Review Panel tab — let visitors explore your Google reviews. Reviewer profile photos and customer review photos shown are paid features.
+7. Language tab — match your website’s language automatically, or choose a language for the widget’s interface. Available on every plan.
+8. SEO tab (Paid feature — Business and Agency) — review and rating schema controls, a search-result example and setup guidance. Search-result eligibility is not guaranteed.
+9. Install tab — copy your WordPress shortcode or HTML embed and add your Google reviews to your website.
+10. Badges & ratings — explore compact rating layouts. Includes free and paid layouts; Avatar review badge and reviewer profile photos shown are paid features.
+11. Carousels & sliders — showcase customer feedback. Includes free and paid layouts; Classic Carousel, Carousel feed and reviewer profile photos shown are paid features.
+12. Grids & lists — explore grid, list and masonry layouts. Includes free and paid layouts; Classic Masonry, Masonry feed, Review mosaic and photos shown are paid features.
+13. Review highlights — Signature showcase is included with a free account. Review ribbon, Reputation snapshot, Photo spotlight and photos shown are paid features.
+14. Stickers — Classic and Tag stickers are free options; Bold, Accent bar and Pill stickers are paid features.
+15. Collect reviews — invite customers to leave a Google review with the free Review request layout. Reviewer profile photos shown are a paid feature.
 
 == External services ==
+
+The GR Widget dashboard shows public install and review totals from the [WordPress.org Plugin Directory](https://wordpress.org/plugins/gr-widget/). Once a widget exists, opening the dashboard can refresh these totals through api.wordpress.org. Results are cached for five minutes. The request identifies the plugin and its version and includes no widget content or account information. [WordPress.org privacy policy](https://wordpress.org/about/privacy/).
 
 This plugin uses GRWidget.com as an external SaaS service. Installing or activating the plugin alone does **not** register your site or contact GRWidget.com. When you explicitly choose **Connect this website to GRWidget.com** on the plugin setup screen, you authorise site registration (including the site URL and plugin version) and the service interactions described below. A hosted account is not required for the initial free tier, but connecting the site to the hosted service is required to search businesses and create widgets.
 
@@ -262,6 +273,17 @@ This plugin uses GRWidget.com as an external SaaS service. Installing or activat
 This plugin does not load third-party advertising or analytics trackers on your public site. Scripts and styles for wp-admin UI (except the GRWidget.com connections above) are bundled in the plugin. Upgrade and account links open GRWidget.com in your browser only when you click them.
 
 == Changelog ==
+
+= 1.2.9 =
+* Updated the WordPress builder to match the web builder, with clearer icons, headings and spacing across the tabs.
+* Choose your widget theme and adjust Placement & visibility on the Style tab for supported layouts. Switch the Google logo on or off from its heading.
+* Choose which reviews to show with the updated Reviews tab. New widgets start with a custom display limit of 10 reviews, or 12 for Grid and Masonry layouts, within your plan’s allowance.
+* Fixed dashboard previews for Stacked Rating and other layouts, and restored missing reviewer photos.
+* Improved Google logo sizing and button spacing in Review Panel previews.
+* Fixed an issue that could ask you to upgrade when publishing a free widget with its default styling.
+* Fixed a problem that could prevent the GR Widget block appearing in the WordPress editor.
+* Manage widget-specific custom CSS in the web builder. Existing styles are preserved when you edit a widget in WordPress.
+* Keep your existing widgets, shortcodes and connection when updating.
 
 = 1.2.8 =
 * Added dedicated Dutch (Belgium) and Dutch (Netherlands) language choices.
@@ -381,6 +403,9 @@ This plugin does not load third-party advertising or analytics trackers on your 
 * Tested compatibility up to WordPress 7.0, improved template and uninstall compatibility checks, refreshed preview styles correctly and documented handling of WordPress widget areas.
 
 == Upgrade Notice ==
+
+= 1.2.9 =
+Updated the builder, fixed layout previews and restored the GR Widget block in the editor. Existing widgets and connections stay in place.
 
 = 1.2.8 =
 Choose Dutch for Belgium or the Netherlands, with clearer widget translations and regional language detection. Existing widgets and your connection stay in place.

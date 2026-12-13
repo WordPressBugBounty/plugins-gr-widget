@@ -146,22 +146,90 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
         && $grwi_review_ask_status !== 'dismissed'
         && $grwi_review_ask_status !== 'reviewed'
         && ! ($grwi_review_ask_status === 'later' && $grwi_review_ask_until > time());
+    $grwi_review_stats = $grwi_widget_count > 0 ? GRWI_Admin::review_stats() : null;
+    $grwi_review_ask_title = isset($grwi_review_stats['reviews']) && (int) $grwi_review_stats['reviews'] === 0
+        ? __('Could you write our first review?', 'gr-widget')
+        : __('How is GR Widget working for you?', 'gr-widget');
+    $grwi_review_url = 'https://wordpress.org/support/plugin/gr-widget/reviews/#new-post';
+    $grwi_render_review_illustration = static function (): void {
+        ?>
+        <svg class="grwi-review-art" viewBox="0 0 88 88" width="88" height="88" fill="none" aria-hidden="true" focusable="false">
+            <rect x="2" y="2" width="84" height="84" rx="24" fill="#E8F0FF"/>
+            <path d="M32 20h33a12 12 0 0 1 12 12v13a12 12 0 0 1-12 12h-3v9a1 1 0 0 1-1.7.7L49 57H32a12 12 0 0 1-12-12V32a12 12 0 0 1 12-12Z" fill="#ABC7FF"/>
+            <path d="M22 29h33a10 10 0 0 1 10 10v13a10 10 0 0 1-10 10H37L25.8 72a1 1 0 0 1-1.8-.7V62h-2a10 10 0 0 1-10-10V39a10 10 0 0 1 10-10Z" fill="#FFF" stroke="#3763B6" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M25 43h18m-18 8h13" stroke="#92ACE1" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="m45 51-1.8 7.2 7.2-1.8 17.1-17.1a2.7 2.7 0 0 0 0-3.8l-1.5-1.5a2.7 2.7 0 0 0-3.8 0L45 51Z" fill="#4273DC" stroke="#FFF" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="m60 37 5.3 5.3" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="72" cy="72" r="2.5" fill="#8EAEEC"/>
+            <circle cx="14" cy="19" r="2" fill="#8EAEEC"/>
+        </svg>
+        <?php
+    };
+    $grwi_render_review_progress = static function () use ($grwi_review_stats): void {
+        if (! is_array($grwi_review_stats) || ! isset($grwi_review_stats['installs'], $grwi_review_stats['reviews'])) {
+            return;
+        }
+        $installs = max(0, (int) $grwi_review_stats['installs']);
+        $reviews = max(0, (int) $grwi_review_stats['reviews']);
+        $milestone = 0;
+        foreach ([1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000] as $target) {
+            if ($reviews < $target) {
+                $milestone = $target;
+                break;
+            }
+        }
+        $progress = $milestone ? (int) round(100 * $reviews / $milestone) : 0;
+        ?>
+        <div class="grwi-review-progress">
+            <div class="grwi-review-progress__counts">
+                <span class="grwi-review-progress__count">
+                    <strong><?php echo esc_html(number_format_i18n($installs)); ?><?php echo $installs > 0 ? '+' : ''; ?></strong>
+                    <span><?php esc_html_e('Active installs', 'gr-widget'); ?></span>
+                </span>
+                <span class="grwi-review-progress__count">
+                    <strong data-grwi-review-count="<?php echo esc_attr((string) $reviews); ?>"><?php echo esc_html(number_format_i18n($reviews)); ?></strong>
+                    <span><?php echo esc_html(_n('WordPress.org review', 'WordPress.org reviews', $reviews, 'gr-widget')); ?></span>
+                </span>
+            </div>
+            <?php if ($milestone) : ?>
+                <div class="grwi-review-progress__milestone">
+                    <div class="grwi-review-progress__track" role="progressbar" aria-label="<?php esc_attr_e('WordPress.org review milestone', 'gr-widget'); ?>" aria-valuemin="0" aria-valuemax="<?php echo esc_attr((string) $milestone); ?>" aria-valuenow="<?php echo esc_attr((string) $reviews); ?>">
+                        <span class="grwi-review-progress__fill" style="--grwi-review-progress: <?php echo esc_attr((string) $progress); ?>%"></span>
+                    </div>
+                    <p class="grwi-review-progress__target">
+                        <?php
+                        printf(
+                            /* translators: %s: number of reviews in the next WordPress.org review milestone. */
+                            esc_html(_n('Next milestone · %s review', 'Next milestone · %s reviews', $milestone, 'gr-widget')),
+                            esc_html(number_format_i18n($milestone))
+                        );
+                        ?>
+                    </p>
+                </div>
+            <?php endif; ?>
+        </div>
+        <?php
+    };
     ?>
     <?php if ($grwi_show_review_ask) : ?>
         <section class="grwi-review-ask" id="grwi-review-ask" aria-labelledby="grwi-review-ask-title">
-            <span class="grwi-review-ask__logo" aria-hidden="true"><span class="dashicons dashicons-wordpress"></span></span>
+            <?php $grwi_render_review_illustration(); ?>
             <div class="grwi-review-ask__copy">
                 <h2 id="grwi-review-ask-title" class="grwi-review-ask__title">
-                    <?php esc_html_e('How\'s GR Widget working for you?', 'gr-widget'); ?>
+                    <?php echo esc_html($grwi_review_ask_title); ?>
                 </h2>
-                <p class="grwi-review-ask__text"><?php esc_html_e('If you have used GR Widget, we welcome your honest review on WordPress.org, whether positive or critical. Your experience helps other users and helps us improve.', 'gr-widget'); ?></p>
+                <p class="grwi-review-ask__text"><?php esc_html_e('How do you use GR Widget on your site? A few words about your experience can help someone choosing a plugin.', 'gr-widget'); ?></p>
+                <?php $grwi_render_review_progress(); ?>
             </div>
             <div class="grwi-review-ask__actions">
-                <a class="grwi-review-ask__leave" data-grwi-review-ask="review" href="https://wordpress.org/support/plugin/gr-widget/reviews/#new-post" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Leave a review', 'gr-widget'); ?></a>
+                <a class="grwi-review-action grwi-review-ask__leave" data-grwi-review-ask="review" href="<?php echo esc_url($grwi_review_url); ?>" target="_blank" rel="noopener noreferrer">
+                    <?php esc_html_e('Write a WordPress.org review', 'gr-widget'); ?>
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true" focusable="false"><path d="M7 3.5h5.5V9m0-5.5-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
                 <button type="button" class="grwi-review-ask__later" data-grwi-review-ask="later"><?php esc_html_e('Maybe later', 'gr-widget'); ?></button>
                 <button type="button" class="grwi-review-ask__dismiss" data-grwi-review-ask="dismiss"><?php esc_html_e('Dismiss', 'gr-widget'); ?></button>
-                <button type="button" class="grwi-review-ask__close" data-grwi-review-ask="dismiss" aria-label="<?php esc_attr_e('Dismiss', 'gr-widget'); ?>">&times;</button>
             </div>
+            <button type="button" class="grwi-review-ask__close" data-grwi-review-ask="dismiss" aria-label="<?php esc_attr_e('Dismiss review reminder', 'gr-widget'); ?>">&times;</button>
         </section>
     <?php endif; ?>
 
@@ -1355,16 +1423,17 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
             <?php if ($grwi_widget_count > 0) : ?>
             <section class="grw-wp-review" aria-labelledby="grwi-wp-review-heading">
                 <div class="grw-wp-review__head">
-                    <span class="grw-wp-review__logo" aria-hidden="true"><span class="dashicons dashicons-wordpress"></span></span>
-                    <div class="grw-wp-review__head-copy">
-                        <h3 id="grwi-wp-review-heading" class="grw-wp-review__title"><?php esc_html_e('Share your GR Widget experience', 'gr-widget'); ?></h3>
-                    </div>
+                    <?php $grwi_render_review_illustration(); ?>
+                    <h3 id="grwi-wp-review-heading" class="grw-wp-review__title"><?php esc_html_e('Share your GR Widget experience', 'gr-widget'); ?></h3>
                 </div>
-                <p class="grw-wp-review__text"><?php esc_html_e('Whether your experience has been positive or critical, your honest review helps other users and helps us improve GR Widget.', 'gr-widget'); ?></p>
-                <a class="grw-wp-review__btn" href="https://wordpress.org/support/plugin/gr-widget/reviews/#new-post" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Leave a WordPress review', 'gr-widget'); ?></a>
+                <p class="grw-wp-review__text"><?php esc_html_e('Tell other WordPress users what it’s like to use GR Widget, in your own words.', 'gr-widget'); ?></p>
+                <?php $grwi_render_review_progress(); ?>
+                <a class="grwi-review-action grw-wp-review__btn" href="<?php echo esc_url($grwi_review_url); ?>" target="_blank" rel="noopener noreferrer">
+                    <?php esc_html_e('Write a WordPress.org review', 'gr-widget'); ?>
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true" focusable="false"><path d="M7 3.5h5.5V9m0-5.5-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
                 <p class="grw-wp-review__feedback">
                     <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v6.2a1.5 1.5 0 0 1-1.5 1.5H8.2L4.5 16.8V13.7H4A1.5 1.5 0 0 1 2.5 12.2V6A1.5 1.5 0 0 1 4 4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-                    <?php esc_html_e('Have a suggestion?', 'gr-widget'); ?>
                     <a href="https://grwidget.com/community/c/wordpress-plugin" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Send us feedback', 'gr-widget'); ?></a>
                 </p>
             </section>

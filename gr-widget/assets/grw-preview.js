@@ -1,5 +1,5 @@
 (function(global){
-'use strict';if(global.GrwI18n)return;var source={"rating.rated_excellent":"RATED EXCELLENT","rating.excellent_caps":"EXCELLENT","rating.great_caps":"GREAT","rating.very_good_caps":"VERY GOOD","rating.good_caps":"GOOD","rating.excellent":"Excellent","rating.great":"Great","rating.good":"Good","rating.rated":"Rated","reviews.google_reviews":"Google Reviews","reviews.google_reviews_lower":"Google reviews","reviews.google_review":"Google review","reviews.review":"Review","reviews.reviews":"Reviews","reviews.review_lower":"review","reviews.reviews_lower":"reviews","reviews.read_more":"Read more","reviews.read_less":"Read less","reviews.full":"Read full review","reviews.full_arrow":"Read full review ↗","reviews.full_short":"Full review ↗","reviews.full_the":"Read the full review","reviews.show_more":"Show more","reviews.show_less":"Show less","reviews.load_more":"Load more","reviews.view_all":"View all reviews","reviews.write_review":"Write a review","reviews.write_google":"Write a Google review","reviews.review_us":"Review us on Google","reviews.view_google":"View on Google","reviews.our_google":"Our Google reviews","reviews.posted":"Posted on Google","reviews.photos":"Review photos","reviews.photo":"Review photo","reviews.details":"Review details","reviews.customer":"Customer review","reviews.customers":"Customer reviews","reviews.no_reviews":"No reviews to display","reviews.no_reviews_yet":"No reviews to show yet.","reviews.recently":"Recently","reviews.title":"What our customers say","reviews.see_people":"See what people are saying","reviews.person":"The person behind the rating","reviews.people":"People behind the rating","reviews.voices":"Different voices.","reviews.experience":"A shared experience.","reviews.excerpt":"Google review excerpt","reviews.quote_thread":"Google review quote thread","reviews.showcase":"Google review showcase","reviews.mosaic":"Review mosaic","reviews.snapshot":"Customer review snapshot","reviews.compact":"Compact Google rating and customer portraits","reviews.panel":"Google reviews panel","reviews.popup":"Google reviews popup","reviews.close_panel":"Close reviews panel","reviews.close_customers":"Close customer reviews","reviews.close_full":"Close full review","reviews.close_pocket":"Close pocket review","reviews.close_customer":"Close customer review","reviews.close_up":"Close reviews ↑","reviews.read":"Read reviews","reviews.ribbon":"Expandable review ribbon","reviews.customer_photos":"Customer photo stories","reviews.verified":"Verified","reviews.verified_review":"Verified review","navigation.previous":"Previous","navigation.next":"Next","navigation.close":"Close","navigation.previous_photo":"Previous photo","navigation.next_photo":"Next photo","navigation.close_photo":"Close photo","navigation.previous_review":"Previous review","navigation.next_review":"Next review","navigation.previous_reviews":"Previous reviews","navigation.next_reviews":"Next reviews","navigation.scroll_left":"Scroll reviews left","navigation.scroll_right":"Scroll reviews right","navigation.previous_mini":"Previous mini review","navigation.next_mini":"Next mini review","navigation.choose_mini":"Choose mini review","navigation.choose_customer":"Choose a customer review","navigation.choose_quote":"Choose a customer quote","navigation.previous_customer":"Previous customer review","navigation.next_customer":"Next customer review","navigation.choose_pocket":"Choose a pocket review","navigation.previous_pocket":"Previous pocket review","navigation.next_pocket":"Next pocket review","navigation.previous_story":"Previous customer story","navigation.next_story":"Next customer story","navigation.choose_story":"Choose a customer story","navigation.previous_classic":"Previous classic slider review","navigation.next_classic":"Next classic slider review","navigation.choose_classic":"Choose classic slider review","photos.closer":"A closer look","request.headline":"Your experience matters.","request.body":"Tell us how we did.\nYour honest feedback helps others choose.","request.footer":"Customer words, in their own words.","ai.title":"AI Summary","ai.title_lower":"AI summary","ai.themes":"Key themes","branding.powered_by":"Powered by","branding.powered_by_grw":"Powered by GR Widget","state.loading":"Loading…","state.loading_dots":"Loading...","state.loading_reviews":"Loading reviews…","error.domain":"This widget isn't authorised for this domain. Add it in your GR Widget dashboard.","error.inactive":"This widget is inactive. Upgrade to activate it in your GR Widget dashboard.","error.network":"This widget couldn't be loaded. Check the connection and try again.","error.placeholder":"This embed is still using a placeholder key. Copy the install code from your saved widget.","error.display":"This widget couldn't be displayed.","reviews.count":{"one":"{count} review","other":"{count} reviews"},"reviews.count_title":{"one":"{count} Review","other":"{count} Reviews"},"reviews.google_count":{"one":"{count} Google review","other":"{count} Google reviews"},"reviews.google_count_title":{"one":"{count} Google Review","other":"{count} Google Reviews"},"reviews.on_google_count":{"one":"{count} Review on Google","other":"{count} Reviews on Google"},"reviews.based_on":{"one":"Based on {count} review","other":"Based on {count} reviews"},"reviews.based_on_title":{"one":"Based on {count} Review","other":"Based on {count} Reviews"},"reviews.based_on_google":{"one":"Based on {count} Google review","other":"Based on {count} Google reviews"},"navigation.show_review":"Show review {index}","navigation.show_page":"Show review page {index}","navigation.show_mini":"Show mini review {index}","navigation.show_classic":"Show classic slider review {index}","navigation.show_author":"Show review by {author}","navigation.peek_author":"Peek at {author}","reviews.by_author":"Review by {author}","photos.from_author":"Photo from {author}","rating.out_of":"{rating} out of 5","photos.index":"Photo {index} of {count}","reviews.based_prefix":"Based on","reviews.on":"on","reviews.on_google":"reviews on","reviews.read_prefix":"Read","reviews.from":"From the reviews","reviews.reviewer":"Reviewer","navigation.show":"Show","navigation.next_review_prefix":"Next review","navigation.show_review_prefix":"Show review by","navigation.peek_prefix":"Peek at","reviews.by_prefix":"Review by","photos.from_prefix":"Photo from","photos.enlarge_prefix":"Enlarge photo from","navigation.show_mini_prefix":"Show mini review","navigation.show_classic_prefix":"Show classic slider review","navigation.show_page_prefix":"Show review page","builder.upgrade":"Upgrade to Site","builder.hide_branding":"Hide GR Widget branding in preview","builder.remove_branding":"Remove branding","builder.continue":"Continue editing","builder.no_public":"No public Google reviews are available to preview for this business.","builder.no_match":"No reviews match this filter. Try lowering the minimum rating or clearing keywords.","builder.all_hidden":"All reviews are hidden. Restore some in Reviews to show them here.","builder.search":"Search for your business to see a live-style preview","builder.find":"Find your business","builder.search_google":"Search Google","builder.businesses":"Your businesses","rating.rated_prefix":"RATED","rating.on_google":"ON GOOGLE","rating.stars":"{rating} out of 5 stars","reviews.author_label":"{author} review","reviews.author_photo":"Photo from {author}'s review","reviews.peek_author":"Peek at {author}'s review","reviews.pocket_author":"Show {author}'s pocket review","reviews.live_position":"Review {index} of {count}","rating.open_customers":"Rated {rating} from Google reviews. Open customer reviews","state.preview_error":"Preview could not be rendered. Try refreshing the page.","time.now":"now","time.yesterday":"yesterday","time.last_week":"last week","time.last_month":"last month","time.last_year":"last year","time.ago_second":{"one":"{count} second ago","other":"{count} seconds ago"},"time.ago_minute":{"one":"{count} minute ago","other":"{count} minutes ago"},"time.ago_hour":{"one":"{count} hour ago","other":"{count} hours ago"},"time.ago_day":{"one":"{count} day ago","other":"{count} days ago"},"time.ago_week":{"one":"{count} week ago","other":"{count} weeks ago"},"time.ago_month":{"one":"{count} month ago","other":"{count} months ago"},"time.ago_year":{"one":"{count} year ago","other":"{count} years ago"},"navigation.go_to_review":"Go to review {index}","reviews.read_sample":"Read {author}'s sample review","reviews.noun":{"one":"review","other":"reviews"},"reviews.reviewer_lower":"reviewer","defaults.ai_summary_pill_label":"AI","reviews.on_google_noun":{"one":"review on","other":"reviews on"},"reviews.hide":"Hide reviews","defaults.rated_excellent_google":"Rated EXCELLENT on Google","defaults.flyout_master":"Flyout Master","ai.generated_summary":"AI Generated Summary","ai.summary_caps":"AI SUMMARY","reviews.read_author":"Read {author}'s review","reviews.read_story":"Read {author}'s full story","rating.rated_value":"RATED {label}","rating.rated_google":"RATED {label} ON GOOGLE","reviews.on_google_prefix":{"one":"{count} review on","other":"{count} reviews on"}};var catalogueVersion="dcbdc7b3cf367fa9";var supportedLocales=["en","nl-NL","nl-BE","fr","de","es","it","pt","pl","uk","ar","zh","ja","tr","sv","da","nb","fi","cs","ro","hu","el"];var localeLayoutCss="/* Localized mobile copy may wrap. ID specificity overrides generated rules without assigning or changing customer IDs or saved styling. */\n@media(max-width:480px){\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-badge-content-cluster,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker-ribbon__cluster{min-width:0!important;flex-wrap:wrap!important;flex-shrink:1!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-badge,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-badge-label,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-badge-count,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) [data-grw-typo-role=\"rating_label\"],:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) [data-grw-typo-role=\"review_count\"]{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-badge-body,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-feed-header__stats,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-feed-header__meta{min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;flex-shrink:1!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-placement-shell,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-embed,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-typo-root{max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-embed,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-typo-root{width:100%!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-feed-header,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-feed-title,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-feed-count,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-primary,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-source,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-source>div>span{max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;flex-wrap:wrap!important;flex-shrink:1!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-button,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-copy,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-button>span,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-copy>span,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker-ribbon__content,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker-ribbon__rating-row{max-width:100%!important;min-width:0!important;white-space:normal!important;flex-wrap:wrap!important;flex-shrink:1!important;box-sizing:border-box!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .og-story-label,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .og-story-count-label,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-rating-label-responsive,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-rating-label-v{max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;flex-shrink:1!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) small:has(.og-story-value){max-width:100%!important;min-width:0!important;flex-wrap:wrap!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"])>.grw-placement-shell[data-grw-display-mode=\"inline\"]{width:100%!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-lf,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-button strong,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-stars-with-count{min-width:0!important;max-width:100%!important;white-space:normal!important;flex-wrap:wrap!important;flex-shrink:1!important;box-sizing:border-box!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"])>.grw-placement-shell[data-grw-display-mode=\"inline\"]{display:block!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-button strong,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-copy span{overflow-wrap:anywhere!important;}\n}\n@media(max-width:480px){:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-lf:has(>.lf-review-button){display:block!important;}}\n\n@media(max-width:480px){:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker-ribbon,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker-ribbon__body{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}}\n";var localeAliases={"nl":"nl-NL","no":"nb"};var localeDirections={"en":"ltr","nl":"ltr","nl-NL":"ltr","nl-BE":"ltr","fr":"ltr","de":"ltr","es":"ltr","it":"ltr","pt":"ltr","pl":"ltr","uk":"ltr","ar":"rtl","zh":"ltr","ja":"ltr","tr":"ltr","sv":"ltr","da":"ltr","nb":"ltr","fi":"ltr","cs":"ltr","ro":"ltr","hu":"ltr","el":"ltr"};var activeRoots=new Map();var catalogues={ en: source },pending={},contexts=new WeakMap(),configContexts=new WeakMap();var bindings=new Set(),descriptors=[],tokenCache=new Map();var nonce=String(Math.random()).slice(2),tokenPattern=new RegExp('\\uE000'+nonce+':(\\d+)\\uE001','g');var script=document.currentScript,serviceOrigin=script && script.src && typeof URL==='function' ? new URL(script.src,(global.location && global.location.href)|| 'https://grwidget.com/').origin :((global.location && global.location.origin)|| 'https://grwidget.com');var catalogueBase=(script && script.getAttribute('data-grw-i18n-base'))|| serviceOrigin+'/v1/i18n/';function normalize(value){
+'use strict';if(global.GrwI18n)return;var source={"rating.rated_excellent":"RATED EXCELLENT","rating.excellent_caps":"EXCELLENT","rating.great_caps":"GREAT","rating.very_good_caps":"VERY GOOD","rating.good_caps":"GOOD","rating.excellent":"Excellent","rating.great":"Great","rating.good":"Good","rating.rated":"Rated","reviews.google_reviews":"Google Reviews","reviews.google_reviews_lower":"Google reviews","reviews.google_review":"Google review","reviews.review":"Review","reviews.reviews":"Reviews","reviews.review_lower":"review","reviews.reviews_lower":"reviews","reviews.read_more":"Read more","reviews.read_less":"Read less","reviews.full":"Read full review","reviews.full_arrow":"Read full review ↗","reviews.full_short":"Full review ↗","reviews.full_the":"Read the full review","reviews.show_more":"Show more","reviews.show_less":"Show less","reviews.load_more":"Load more","reviews.view_all":"View all reviews","reviews.write_review":"Write a review","reviews.write_google":"Write a Google review","reviews.review_us":"Review us on Google","reviews.view_google":"View on Google","reviews.our_google":"Our Google reviews","reviews.posted":"Posted on Google","reviews.photos":"Review photos","reviews.photo":"Review photo","reviews.details":"Review details","reviews.customer":"Customer review","reviews.customers":"Customer reviews","reviews.no_reviews":"No reviews to display","reviews.no_reviews_yet":"No reviews to show yet.","reviews.recently":"Recently","reviews.title":"What our customers say","reviews.see_people":"See what people are saying","reviews.person":"The person behind the rating","reviews.people":"People behind the rating","reviews.voices":"Different voices.","reviews.experience":"A shared experience.","reviews.excerpt":"Google review excerpt","reviews.quote_thread":"Google review quote thread","reviews.showcase":"Google review showcase","reviews.mosaic":"Review mosaic","reviews.snapshot":"Customer review snapshot","reviews.compact":"Compact Google rating and customer portraits","reviews.panel":"Google reviews panel","reviews.popup":"Google reviews popup","reviews.close_panel":"Close reviews panel","reviews.close_customers":"Close customer reviews","reviews.close_full":"Close full review","reviews.close_pocket":"Close pocket review","reviews.close_customer":"Close customer review","reviews.close_up":"Close reviews ↑","reviews.read":"Read reviews","reviews.ribbon":"Expandable review ribbon","reviews.customer_photos":"Customer photo stories","reviews.verified":"Verified","reviews.verified_review":"Verified review","navigation.previous":"Previous","navigation.next":"Next","navigation.close":"Close","navigation.previous_photo":"Previous photo","navigation.next_photo":"Next photo","navigation.close_photo":"Close photo","navigation.previous_review":"Previous review","navigation.next_review":"Next review","navigation.previous_reviews":"Previous reviews","navigation.next_reviews":"Next reviews","navigation.scroll_left":"Scroll reviews left","navigation.scroll_right":"Scroll reviews right","navigation.previous_mini":"Previous mini review","navigation.next_mini":"Next mini review","navigation.choose_mini":"Choose mini review","navigation.choose_customer":"Choose a customer review","navigation.choose_quote":"Choose a customer quote","navigation.previous_customer":"Previous customer review","navigation.next_customer":"Next customer review","navigation.choose_pocket":"Choose a pocket review","navigation.previous_pocket":"Previous pocket review","navigation.next_pocket":"Next pocket review","navigation.previous_story":"Previous customer story","navigation.next_story":"Next customer story","navigation.choose_story":"Choose a customer story","navigation.previous_classic":"Previous classic slider review","navigation.next_classic":"Next classic slider review","navigation.choose_classic":"Choose classic slider review","photos.closer":"A closer look","request.headline":"Your experience matters.","request.body":"Tell us how we did.\nYour honest feedback helps others choose.","request.footer":"Customer words, in their own words.","ai.title":"AI Summary","ai.title_lower":"AI summary","ai.themes":"Key themes","branding.powered_by":"Powered by","branding.powered_by_grw":"Powered by GR Widget","state.loading":"Loading…","state.loading_dots":"Loading...","state.loading_reviews":"Loading reviews…","error.domain":"This widget isn't authorised for this domain. Add it in your GR Widget dashboard.","error.inactive":"This widget is inactive. Upgrade to activate it in your GR Widget dashboard.","error.network":"This widget couldn't be loaded. Check the connection and try again.","error.placeholder":"This embed is still using a placeholder key. Copy the install code from your saved widget.","error.display":"This widget couldn't be displayed.","reviews.count":{"one":"{count} review","other":"{count} reviews"},"reviews.count_title":{"one":"{count} Review","other":"{count} Reviews"},"reviews.google_count":{"one":"{count} Google review","other":"{count} Google reviews"},"reviews.google_count_title":{"one":"{count} Google Review","other":"{count} Google Reviews"},"reviews.on_google_count":{"one":"{count} Review on Google","other":"{count} Reviews on Google"},"reviews.based_on":{"one":"Based on {count} review","other":"Based on {count} reviews"},"reviews.based_on_title":{"one":"Based on {count} Review","other":"Based on {count} Reviews"},"reviews.based_on_google":{"one":"Based on {count} Google review","other":"Based on {count} Google reviews"},"navigation.show_review":"Show review {index}","navigation.show_page":"Show review page {index}","navigation.show_mini":"Show mini review {index}","navigation.show_classic":"Show classic slider review {index}","navigation.show_author":"Show review by {author}","navigation.peek_author":"Peek at {author}","reviews.by_author":"Review by {author}","photos.from_author":"Photo from {author}","rating.out_of":"{rating} out of 5","photos.index":"Photo {index} of {count}","reviews.based_prefix":"Based on","reviews.on":"on","reviews.on_google":"reviews on","reviews.read_prefix":"Read","reviews.from":"From the reviews","reviews.reviewer":"Reviewer","navigation.show":"Show","navigation.next_review_prefix":"Next review","navigation.show_review_prefix":"Show review by","navigation.peek_prefix":"Peek at","reviews.by_prefix":"Review by","photos.from_prefix":"Photo from","photos.enlarge_prefix":"Enlarge photo from","navigation.show_mini_prefix":"Show mini review","navigation.show_classic_prefix":"Show classic slider review","navigation.show_page_prefix":"Show review page","builder.upgrade":"Upgrade to Site","builder.hide_branding":"Hide GR Widget branding in preview","builder.remove_branding":"Remove branding","builder.continue":"Continue editing","builder.no_public":"No public Google reviews are available to preview for this business.","builder.no_match":"No reviews match this filter. Try lowering the minimum rating or clearing keywords.","builder.all_hidden":"All reviews are hidden. Restore some in Reviews to show them here.","builder.search":"Search for your business to see a live-style preview","builder.find":"Find your business","builder.search_google":"Search Google","builder.businesses":"Your businesses","rating.rated_prefix":"RATED","rating.on_google":"ON GOOGLE","rating.stars":"{rating} out of 5 stars","reviews.author_label":"{author} review","reviews.author_photo":"Photo from {author}'s review","reviews.peek_author":"Peek at {author}'s review","reviews.pocket_author":"Show {author}'s pocket review","reviews.live_position":"Review {index} of {count}","rating.open_customers":"Rated {rating} from Google reviews. Open customer reviews","state.preview_error":"Preview could not be rendered. Try refreshing the page.","time.now":"now","time.yesterday":"yesterday","time.last_week":"last week","time.last_month":"last month","time.last_year":"last year","time.ago_second":{"one":"{count} second ago","other":"{count} seconds ago"},"time.ago_minute":{"one":"{count} minute ago","other":"{count} minutes ago"},"time.ago_hour":{"one":"{count} hour ago","other":"{count} hours ago"},"time.ago_day":{"one":"{count} day ago","other":"{count} days ago"},"time.ago_week":{"one":"{count} week ago","other":"{count} weeks ago"},"time.ago_month":{"one":"{count} month ago","other":"{count} months ago"},"time.ago_year":{"one":"{count} year ago","other":"{count} years ago"},"navigation.go_to_review":"Go to review {index}","reviews.read_sample":"Read {author}'s sample review","reviews.noun":{"one":"review","other":"reviews"},"reviews.reviewer_lower":"reviewer","defaults.ai_summary_pill_label":"AI","reviews.on_google_noun":{"one":"review on","other":"reviews on"},"reviews.hide":"Hide reviews","defaults.rated_excellent_google":"Rated EXCELLENT on Google","defaults.flyout_master":"Flyout Master","ai.generated_summary":"AI Generated Summary","ai.summary_caps":"AI SUMMARY","reviews.read_author":"Read {author}'s review","reviews.read_story":"Read {author}'s full story","rating.rated_value":"RATED {label}","rating.rated_google":"RATED {label} ON GOOGLE","reviews.on_google_prefix":{"one":"{count} review on","other":"{count} reviews on"},"ai.read_summary":"Read summary","ai.updated_automatically":"Updated automatically from Google reviews","ai.generating":"Writing AI summary…"};var catalogueVersion="f3c3dd8fa289ea3b";var supportedLocales=["en","nl-NL","nl-BE","fr","de","es","it","pt","pl","uk","ar","zh","ja","tr","sv","da","nb","fi","cs","ro","hu","el"];var localeLayoutCss="/* Localized mobile copy may wrap. ID specificity overrides generated rules without assigning or changing customer IDs or saved styling. */\n@media(max-width:480px){\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-badge-content-cluster,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker-ribbon__cluster{min-width:0!important;flex-wrap:wrap!important;flex-shrink:1!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-badge,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-badge-label,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-badge-count,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) [data-grw-typo-role=\"rating_label\"],:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) [data-grw-typo-role=\"review_count\"]{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-badge-body,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-feed-header__stats,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-feed-header__meta{min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;flex-shrink:1!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-placement-shell,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-embed,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-typo-root{max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-embed,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-typo-root{width:100%!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-feed-header,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-feed-title,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-feed-count,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-primary,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-source,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-source>div>span{max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;flex-wrap:wrap!important;flex-shrink:1!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-button,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-copy,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-button>span,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-copy>span,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker-ribbon__content,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker-ribbon__rating-row{max-width:100%!important;min-width:0!important;white-space:normal!important;flex-wrap:wrap!important;flex-shrink:1!important;box-sizing:border-box!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .og-story-label,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .og-story-count-label,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-rating-label-responsive,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-rating-label-v{max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;flex-shrink:1!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) small:has(.og-story-value){max-width:100%!important;min-width:0!important;flex-wrap:wrap!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"])>.grw-placement-shell[data-grw-display-mode=\"inline\"]{width:100%!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-lf,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-button strong,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-stars-with-count{min-width:0!important;max-width:100%!important;white-space:normal!important;flex-wrap:wrap!important;flex-shrink:1!important;box-sizing:border-box!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"])>.grw-placement-shell[data-grw-display-mode=\"inline\"]{display:block!important;}\n:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-button strong,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .lf-review-copy span{overflow-wrap:anywhere!important;}\n}\n@media(max-width:480px){:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-lf:has(>.lf-review-button){display:block!important;}}\n\n@media(max-width:480px){:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker-ribbon,:is(#grw-localized-layout,[data-grw-i18n-root])[lang]:not([lang=\"en\"]) .grw-sticker-ribbon__body{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}}\n";var localeAliases={"nl":"nl-NL","no":"nb"};var localeDirections={"en":"ltr","nl":"ltr","nl-NL":"ltr","nl-BE":"ltr","fr":"ltr","de":"ltr","es":"ltr","it":"ltr","pt":"ltr","pl":"ltr","uk":"ltr","ar":"rtl","zh":"ltr","ja":"ltr","tr":"ltr","sv":"ltr","da":"ltr","nb":"ltr","fi":"ltr","cs":"ltr","ro":"ltr","hu":"ltr","el":"ltr"};var activeRoots=new Map();var catalogues={ en: source },pending={},contexts=new WeakMap(),configContexts=new WeakMap();var bindings=new Set(),descriptors=[],tokenCache=new Map();var nonce=String(Math.random()).slice(2),tokenPattern=new RegExp('\\uE000'+nonce+':(\\d+)\\uE001','g');var script=document.currentScript,serviceOrigin=script && script.src && typeof URL==='function' ? new URL(script.src,(global.location && global.location.href)|| 'https://grwidget.com/').origin :((global.location && global.location.origin)|| 'https://grwidget.com');var catalogueBase=(script && script.getAttribute('data-grw-i18n-base'))|| serviceOrigin+'/v1/i18n/';function normalize(value){
 var tag=String(value || '').trim().replace(/_/g,'-').toLowerCase();var exact=supportedLocales.find(function(code){ return code.toLowerCase()===tag;});if(exact)return exact;if(/^nl-(?:[a-z]{4}-)?be(?:-|$)/.test(tag))return 'nl-BE';var base=tag.split('-')[0],alias=localeAliases[tag] || localeAliases[base];return alias ||(supportedLocales.indexOf(base)>=0 ? base : '');}
 function documentLocale(){ return document.documentElement.getAttribute('lang')|| '';}
 function locale(ctx){
@@ -30,8 +30,23 @@ return '\uE000'+nonce+':'+id+'\uE001';}
 function msg(key,params){ if(!source[key])throw new Error('Unknown widget translation key: '+key);return token({ key: key,params: params || {} });}
 function number(value,decimals){ return token({ number: Number(value)|| 0,decimals: decimals });}
 function relative(value){ return token({ relative: String(value || '')});}
+function reviewDate(timestamp,style,format){ return token({ reviewDate: Number(timestamp),style: style==='calendar' ? 'calendar' : 'relative',format: format || 'long' });}
+function formatReviewDate(d,code){
+var date=new Date(d.reviewDate*1000);if(!Number.isFinite(date.getTime()))return '';if(d.style==='calendar'){
+if(d.format==='iso')return date.toISOString().slice(0,10);if(d.format==='uk' || d.format==='us'){
+var day=String(date.getUTCDate()).padStart(2,'0'),month=String(date.getUTCMonth()+1).padStart(2,'0'),year=String(date.getUTCFullYear()).padStart(4,'0');return(d.format==='uk' ? day+'/'+month : month+'/'+day)+'/'+year;}
+var options=d.format==='numeric' ? {year:'numeric',month:'2-digit',day:'2-digit'} : {year:'numeric',month:d.format==='short' ? 'short' : 'long',day:'numeric'};options.timeZone='UTC';try { return new Intl.DateTimeFormat(code,options).format(date);} catch(error){ return date.toISOString().slice(0,10);}
+}
+var seconds=(date.getTime()-Date.now())/1000,absolute=Math.abs(seconds),unit='second',divisor=1;if(absolute>=31536000){ unit='year';divisor=31536000;}
+else if(absolute>=2592000){ unit='month';divisor=2592000;}
+else if(absolute>=604800){ unit='week';divisor=604800;}
+else if(absolute>=86400){ unit='day';divisor=86400;}
+else if(absolute>=3600){ unit='hour';divisor=3600;}
+else if(absolute>=60){ unit='minute';divisor=60;}
+var amount=Math.trunc(seconds/divisor);try { return new Intl.RelativeTimeFormat(code,{numeric:'auto'}).format(amount,unit);} catch(error){ return date.toISOString().slice(0,10);}
+}
 function renderDescriptor(d,ctx){
-var code=locale(ctx);if(d.key)return translate(d.key,d.params,ctx);if(Object.prototype.hasOwnProperty.call(d,'number'))return formatNumber(d.number,code,d.decimals);var text=d.relative,match=text.match(/^(?:a|an|(\d+))\s+(second|minute|hour|day|week|month|year)s?\s+ago$/i);if(match){
+var code=locale(ctx);if(d.key)return translate(d.key,d.params,ctx);if(Object.prototype.hasOwnProperty.call(d,'reviewDate'))return formatReviewDate(d,code);if(Object.prototype.hasOwnProperty.call(d,'number'))return formatNumber(d.number,code,d.decimals);var text=d.relative,match=text.match(/^(?:a|an|(\d+))\s+(second|minute|hour|day|week|month|year)s?\s+ago$/i);if(match){
 var amount=match[1]===undefined ? 1 : Number(match[1]),unit=match[2].toLowerCase();if(Intl.RelativeTimeFormat.supportedLocalesOf([code]).length)return new Intl.RelativeTimeFormat(code,{ numeric: 'auto' }).format(-amount,unit);if(amount===1 && ['day','week','month','year'].indexOf(unit)>=0)return translate(unit==='day' ? 'time.yesterday' : 'time.last_'+unit,{},ctx);return translate('time.ago_'+unit,{ count: amount },ctx);}
 if(/^(just now|a moment ago)$/i.test(text))return translate('time.now',{},ctx);return text;}
 function resolve(value,ctx){ return String(value==null ? '' : value).replace(tokenPattern,function(_,id){ return renderDescriptor(descriptors[Number(id)],ctx);});}
@@ -209,10 +224,184 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
   }
   global.addEventListener('languagechange', refresh);
   global.addEventListener('grwidget:localechange', refresh);
-  global.GrwI18n = { msg: msg, rich: rich, number: number, relative: relative, resolve: resolve, markup: markup, value: translate, normalize: normalize, locale: locale, configure: configure, inherit: inherit, html: html, text: text, nodeText: nodeText, attribute: attribute, insert: insert, replace: replace, defaults: defaults, countLabel: countLabel, load: load, refresh: refresh, context: context };
+  global.GrwI18n = { msg: msg, rich: rich, number: number, relative: relative, reviewDate: reviewDate, resolve: resolve, markup: markup, value: translate, normalize: normalize, locale: locale, configure: configure, inherit: inherit, html: html, text: text, nodeText: nodeText, attribute: attribute, insert: insert, replace: replace, defaults: defaults, countLabel: countLabel, load: load, refresh: refresh, context: context };
 })(typeof globalThis !== 'undefined' && globalThis.document ? globalThis : window);
 
 /* GRW_I18N_END */
+/* GRW_REVIEW_TEXT_START */
+(function (global) {
+    'use strict';
+    if (global.GrwReviewText) return;
+
+    const inlineText = [
+        '.grw-showcase-excerpt', '.grw-list-review__text', '.lf-text',
+        '.grw-carousel-slide__quote > p', '.grw-preview-carousel-slide__quote > p',
+        '.grw-classic-carousel-card__text', '.og-ribbon-card-text', '.og-ribbon-review blockquote',
+        '.grw-ss-quote', 'blockquote[data-rs-quote]',
+    ].join(',');
+    const dedicatedText = '.og-story-quote blockquote,.grw-mini-slider-text,.grw-qt-quote,.grw-mosaic-quote blockquote';
+    const legacyActions = '.grw-feed-read-more,.lf-more,.grw-classic-carousel-card__more,.og-ribbon-more';
+    const mainText = inlineText + ',' + dedicatedText;
+    const state = new WeakMap();
+    let nextId = 0;
+
+    function mode(config) {
+        const value = config && config.review_text_mode;
+        return value === 'truncate' || value === 'full' ? value : '';
+    }
+
+    function inlineEnabled(config, layout) {
+        if (config.review_text_inline_more === 'on') return true;
+        if (config.review_text_inline_more === 'off') return false;
+        if (config.show_read_more === false || config.show_read_more === '0' || config.show_read_more === 0) return false;
+        const key = ({
+            feed_grid: 'showcase', feed_slider: 'showcase',
+            feed_classic_carousel: 'classic_carousel', feed_signature_showcase: 'signature_showcase',
+        })[layout];
+        return !key || (config[key + '_show_read_more'] !== false && config[key + '_show_read_more'] !== '0' && config[key + '_show_read_more'] !== 0);
+    }
+
+    function putStyle(doc) {
+        if (doc.getElementById('grw-review-text-rules')) return;
+        const style = doc.createElement('style');
+        style.id = 'grw-review-text-rules';
+        style.textContent = [
+            '[data-grw-review-text-action]{display:block;border:0;padding:0;margin:var(--grw-gap-inner,6px) 0 0;background:transparent;',
+            'color:var(--grw-color-link,currentColor);font:inherit;font-size:var(--grw-font-size-link,.875em);font-weight:var(--grw-font-weight-link,600);',
+            'text-align:inherit;text-decoration:underline;text-underline-offset:.16em;cursor:pointer}',
+            '[data-grw-review-text-action][hidden],[data-grw-review-text-mode] .grw-review-photos--placeholder,',
+            '[data-grw-review-text-legacy-action]{display:none!important}',
+            '[data-grw-review-text-row] :is(.grw-showcase-track--grid,.grw-preview-showcase-track--grid,.grw-preview-showcase-track--examples,.lf-grid){',
+            'align-items:stretch!important;grid-auto-rows:auto!important}',
+            '[data-grw-review-text-row] :is(.grw-showcase-track--grid,.grw-preview-showcase-track--grid,.grw-preview-showcase-track--examples,.lf-grid) > *{',
+            'height:auto!important;max-height:none!important;align-self:stretch!important}',
+        ].join('');
+        doc.head.append(style);
+    }
+
+    function clamp(text, lines) {
+        text.style.setProperty('display', lines ? '-webkit-box' : 'block', 'important');
+        text.style.setProperty('-webkit-box-orient', 'vertical', 'important');
+        text.style.setProperty('-webkit-line-clamp', lines ? String(lines) : 'none', 'important');
+        text.style.setProperty('overflow', lines ? 'hidden' : 'visible', 'important');
+        text.style.setProperty('max-height', 'none', 'important');
+        text.style.setProperty('text-overflow', 'clip', 'important');
+    }
+
+    function overflows(text) {
+        if (!text.clientWidth || !text.clientHeight) return false;
+        if (text.scrollHeight > text.clientHeight + 1) return true;
+        // Some clamped elements report only the visible height as scrollHeight.
+        const height = text.clientHeight;
+        const saved = text.style.cssText;
+        clamp(text, 0);
+        const natural = text.clientHeight;
+        text.style.cssText = saved;
+        return natural > height + 1;
+    }
+
+    function isDedicated(text, layout) {
+        return text.matches(dedicatedText)
+            || Boolean(text.closest('button,a'))
+            || layout === 'feed_signature_showcase';
+    }
+
+    function mount(root, config, layout, i18n) {
+        const previous = state.get(root);
+        if (previous) previous();
+        const setting = mode(config);
+        root.toggleAttribute('data-grw-review-text-mode', Boolean(setting));
+        root.toggleAttribute('data-grw-review-text-row', setting === 'truncate'
+            && (layout === 'feed_grid' || layout === 'feed_classic_grid'));
+        if (!setting) return;
+        const doc = root.ownerDocument;
+        const view = doc.defaultView;
+        putStyle(doc);
+        const lines = setting === 'truncate' ? Math.max(1, Math.min(12, Number.parseInt(config.review_text_max_lines, 10) || 3)) : 0;
+        const canExpand = lines > 0 && inlineEnabled(config, layout);
+        const useRootLanguage = config.builderPreview || config.marketingPreview || config.layoutPickerPreview
+            || Number(config.builder_appearance_revision) >= 13;
+        const buttons = new Map();
+        const restored = new Map();
+        let pending = 0;
+
+        function refresh() {
+            pending = 0;
+            const texts = Array.from(root.querySelectorAll(mainText)).filter(text => {
+                const overlay = text.closest('.grw-reviews-drawer-root,.grw-og-dialog,.grw-photo-lightbox');
+                return !text.closest('.grw-ai-summary-card') && (!overlay || overlay.contains(root));
+            });
+            const active = new Set(texts);
+            for (const [text, button] of buttons) {
+                if (!active.has(text)) {
+                    button.remove();
+                    buttons.delete(text);
+                    restored.delete(text);
+                }
+            }
+            for (const text of texts) {
+                if (!restored.has(text)) restored.set(text, text.style.cssText);
+                const card = text.closest('[data-grw-review],.lf-card,.og-ribbon-review,.grw-feed-review-card,.grw-classic-carousel-card');
+                if (card && !isDedicated(text, layout)) {
+                    card.querySelectorAll(legacyActions).forEach(action => action.setAttribute('data-grw-review-text-legacy-action', ''));
+                }
+                let button = buttons.get(text);
+                if (canExpand && !isDedicated(text, layout) && !button) {
+                    button = doc.createElement('button');
+                    button.type = 'button';
+                    button.hidden = true;
+                    button.setAttribute('data-grw-review-text-action', '');
+                    button.setAttribute('aria-expanded', 'false');
+                    if (!text.id) text.id = 'grw-review-text-' + (++nextId);
+                    button.setAttribute('aria-controls', text.id);
+                    if (useRootLanguage) text.after(button);
+                    i18n.text(button, i18n.msg('reviews.read_more'), useRootLanguage ? null : config);
+                    button.onclick = function (event) {
+                        event.stopPropagation();
+                        const open = button.getAttribute('aria-expanded') !== 'true';
+                        button.setAttribute('aria-expanded', String(open));
+                        i18n.text(button, i18n.msg(open ? 'reviews.read_less' : 'reviews.read_more'), useRootLanguage ? null : config);
+                        clamp(text, open ? 0 : lines);
+                        if (!open) button.hidden = !overflows(text);
+                    };
+                    if (!useRootLanguage) text.after(button);
+                    buttons.set(text, button);
+                }
+                const open = button && button.getAttribute('aria-expanded') === 'true';
+                clamp(text, open ? 0 : lines);
+                if (button) button.hidden = !open && !overflows(text);
+            }
+            for (const text of restored.keys()) {
+                if (!active.has(text)) restored.delete(text);
+            }
+        }
+
+        function schedule() {
+            if (!pending) pending = view.requestAnimationFrame(refresh);
+        }
+
+        const resize = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(schedule) : null;
+        const mutations = new view.MutationObserver(schedule);
+        refresh();
+        mutations.observe(root, { childList: true, characterData: true, subtree: true });
+        resize?.observe(root);
+        doc.fonts?.addEventListener('loadingdone', schedule);
+        state.set(root, function () {
+            mutations.disconnect();
+            resize?.disconnect();
+            doc.fonts?.removeEventListener('loadingdone', schedule);
+            if (pending) view.cancelAnimationFrame(pending);
+            for (const button of buttons.values()) button.remove();
+            for (const [text, style] of restored) text.style.cssText = style;
+            root.querySelectorAll('[data-grw-review-text-legacy-action]').forEach(action =>
+                action.removeAttribute('data-grw-review-text-legacy-action'));
+            state.delete(root);
+        });
+    }
+
+    global.GrwReviewText = { mode, mount };
+})(globalThis);
+/* GRW_REVIEW_TEXT_END */
 (function () {
   var L = (typeof globalThis !== 'undefined' && globalThis.GrwI18n) || window.GrwI18n;
     const GOOGLE_SVG = '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>';
@@ -230,6 +419,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
     const MARKETING_DEMO_SELECTIVE_PHOTOS = {"1":["https:\/\/images.unsplash.com\/photo-1565299624946-b28f40a0ae38?auto=format\u0026fit=crop\u0026w=480\u0026h=480\u0026q=80"],"4":["https:\/\/images.unsplash.com\/photo-1517248135467-4c7edcad34c4?auto=format\u0026fit=crop\u0026w=480\u0026h=480\u0026q=80","https:\/\/images.unsplash.com\/photo-1555396273-367ea4eb4db5?auto=format\u0026fit=crop\u0026w=480\u0026h=480\u0026q=80","https:\/\/images.unsplash.com\/photo-1600585154340-be6161a56a0c?auto=format\u0026fit=crop\u0026w=480\u0026h=480\u0026q=80","https:\/\/images.unsplash.com\/photo-1600607687939-ce8a6c25118c?auto=format\u0026fit=crop\u0026w=480\u0026h=480\u0026q=80","https:\/\/images.unsplash.com\/photo-1595526114035-0d45ed16cfbf?auto=format\u0026fit=crop\u0026w=480\u0026h=480\u0026q=80"]};
     const MARKETING_DEMO_SELECTIVE_TEXT = ["From the moment we walked in,the team made us feel welcome. The service was attentive without being pushy,and every detail of our visit felt thoughtfully handled. We left impressed and already planning our next trip back.","The pasta carbonara was incredible \u2014 creamy,rich,and perfectly al dente. We snapped a quick photo of the plate before finishing every bite. Easily the best Italian we have tried in the area.","Professional,punctual,and genuinely skilled. They explained every step clearly,kept the workspace tidy,and the finished result exceeded what we expected from the reviews online. Would recommend to anyone nearby.","We have tried several places in town and this one stands out. Great atmosphere,fair prices,and staff who remember returning customers. The whole experience felt polished from start to finish.","Stunning dining room with beautiful natural light. We photographed the wine wall,our anniversary dessert,the bread basket,the cocktail menu,and the view from our table. Attentive staff made it a memorable evening.","Quick response times and clear communication throughout. The quality of work speaks for itself \u2014 you can tell they take pride in what they do. An easy five-star experience for our whole family.","Clean,modern,and well run. We appreciated how organized everything was and how friendly the front-of-house team was. A reliable choice whether you are visiting for the first time or the tenth.","Exceeded expectations on every front: welcoming staff,smooth booking,and an experience worth sharing with friends. This is exactly the kind of local business you want to support and return to."];
     const GRW_THEME_CHROME = {"light":{"theme":"light","primary_color":"#0f172a","widget_border_color":"#e2e8f0","widget_bg_color":"#ffffff","feed_card_bg_color":"#ffffff","feed_card_meta_bg_color":"#ffffff","badge_bg_color":"#ffffff","feed_header_bg":"#f8fafc","sticker_bg_color":"#ffffff","sticker_bg_gradient_from":"#ffffff","sticker_bg_gradient_to":"#f8fafc","sticker_tag_body_bg_color":"#ffffff","google_logo_bg_color":"#f1f5f9","typo_rating_label_color":"#334155","flyout_theme":"light","flyout_bg":"#ffffff","flyout_text":"#334155","flyout_heading":"#0f172a","flyout_border":"#e2e8f0","flyout_button_bg":"#1a73e8","flyout_button_text":"#ffffff","flyout_link":"#1a73e8","flyout_muted":"#64748b","flyout_star_color":"#FBBC04"},"dark":{"theme":"dark","primary_color":"#f1f5f9","widget_border_color":"#475569","widget_bg_color":"#12141c","feed_card_bg_color":"#222838","feed_card_meta_bg_color":"#222838","badge_bg_color":"#252a3a","feed_header_bg":"#1a1f2e","sticker_bg_color":"#252a3a","sticker_bg_gradient_from":"#1e2130","sticker_bg_gradient_to":"#12141c","sticker_tag_body_bg_color":"#252a3a","google_logo_bg_color":"#1e293b","typo_rating_label_color":"#94a3b8","flyout_theme":"dark","flyout_bg":"#0f1117","flyout_text":"#f8fafc","flyout_heading":"#f8fafc","flyout_border":"#2a3142","flyout_button_bg":"#1a73e8","flyout_button_text":"#ffffff","flyout_link":"#93c5fd","flyout_muted":"#94a3b8","flyout_star_color":"#FBBC04"}};
+    const GRW_AUDIT_DARK_SEED_RULES = {"widget_bg_color":{"default":"#12141c","seeds":["#ffffff","#fff","#f8fafc","#fafbfd","#f1f5f9","#f4f7fb","#fffbeb","#eff6ff"]},"feed_card_bg_color":{"default":"#222838","seeds":["#ffffff","#fff","#f8fafc","#fafbfd","#f1f5f9","#f4f7fb","#fffbeb","#eff6ff"]},"feed_card_meta_bg_color":{"default":"#222838","seeds":["#ffffff","#fff","#f8fafc","#fafbfd","#f1f5f9","#f4f7fb","#fffbeb","#eff6ff"]},"badge_bg_color":{"default":"#252a3a","seeds":["#ffffff","#fff","#f8fafc","#fafbfd","#f1f5f9","#f4f7fb","#fffbeb","#eff6ff"]},"feed_header_bg":{"default":"#1a1f2e","seeds":["#ffffff","#fff","#f8fafc","#fafbfd","#f1f5f9","#f4f7fb","#fffbeb","#eff6ff"]},"sticker_bg_color":{"default":"#252a3a","seeds":["#ffffff","#fff","#f8fafc","#fafbfd","#f1f5f9","#f4f7fb","#fffbeb","#eff6ff"]},"sticker_bg_gradient_from":{"default":"#1e2130","seeds":["#ffffff","#fff","#f8fafc","#fafbfd","#f1f5f9","#f4f7fb","#fffbeb","#eff6ff"]},"sticker_bg_gradient_to":{"default":"#12141c","seeds":["#ffffff","#fff","#f8fafc","#fafbfd","#f1f5f9","#f4f7fb","#fffbeb","#eff6ff"]},"sticker_tag_body_bg_color":{"default":"#252a3a","seeds":["#ffffff","#fff","#f8fafc","#fafbfd","#f1f5f9","#f4f7fb","#fffbeb","#eff6ff"]},"google_logo_bg_color":{"default":"#1e293b","seeds":["#ffffff","#fff","#f8fafc","#fafbfd","#f1f5f9","#f4f7fb","#fffbeb","#eff6ff"]},"primary_color":{"default":"#f1f5f9","seeds":["#0f172a","#111827","#18202e","#1f2937","#202b3b","#243244","#24354c","#263142","#334155","#425775","#475569","#4c596c","#697688","#6b7280","#7b8390","#7b8794"]},"typo_business_name_color":{"default":"#f8fafc","seeds":["#0f172a","#111827","#18202e","#1f2937","#202b3b","#243244","#24354c","#263142","#334155","#425775","#475569","#4c596c","#697688","#6b7280","#7b8390","#7b8794"]},"typo_showcase_title_color":{"default":"#f8fafc","seeds":["#0f172a","#111827","#18202e","#1f2937","#202b3b","#243244","#24354c","#263142","#334155","#425775","#475569","#4c596c","#697688","#6b7280","#7b8390","#7b8794"]},"typo_review_text_color":{"default":"#f8fafc","seeds":["#0f172a","#111827","#18202e","#1f2937","#202b3b","#243244","#24354c","#263142","#334155","#425775","#475569","#4c596c","#697688","#6b7280","#7b8390","#7b8794"]},"typo_review_author_color":{"default":"#e2e8f0","seeds":["#0f172a","#111827","#18202e","#1f2937","#202b3b","#243244","#24354c","#263142","#334155","#425775","#475569","#4c596c","#697688","#6b7280","#7b8390","#7b8794"]},"typo_rating_value_color":{"default":"#f8fafc","seeds":["#0f172a","#111827","#18202e","#1f2937","#202b3b","#243244","#24354c","#263142","#334155","#425775","#475569","#4c596c","#697688","#6b7280","#7b8390","#7b8794"]},"typo_rating_label_color":{"default":"#94a3b8","seeds":["#0f172a","#111827","#18202e","#1f2937","#202b3b","#243244","#24354c","#263142","#334155","#425775","#475569","#4c596c","#697688","#6b7280","#7b8390","#7b8794"]},"typo_review_count_color":{"default":"#cbd5e1","seeds":["#0f172a","#111827","#18202e","#1f2937","#202b3b","#243244","#24354c","#263142","#334155","#425775","#475569","#4c596c","#697688","#6b7280","#7b8390","#7b8794"]},"typo_review_date_color":{"default":"#94a3b8","seeds":["#0f172a","#111827","#18202e","#1f2937","#202b3b","#243244","#24354c","#263142","#334155","#425775","#475569","#4c596c","#697688","#6b7280","#7b8390","#7b8794"]}};
     const GRW_GOOGLE_LOGO_SIZE_MIN = 12;
     const GRW_GOOGLE_LOGO_SIZE_MAX = 96;
     const GRW_GOOGLE_LOGO_BOX_MIN = 24;
@@ -314,6 +504,10 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
     function ribbonShellBackgroundStyle(opts, t, shellBg) {
         const bg = shellBg || resolvedStickerShellBg(opts, t, '#fff', '#252a3a');
         const accent = ribbonAccentColorCss(opts);
+        if (usesBuilderAuditAppearance(opts)) {
+            const stripe = accent.indexOf('gradient(') >= 0 ? accent : 'linear-gradient(' + accent + ',' + accent + ')';
+            return stripe + ' 0 0/4px 100% no-repeat,' + bg;
+        }
         if (accent.indexOf('gradient(') >= 0) {
             return accent + ' 0 0/4px 100% no-repeat,linear-gradient(to right,' + bg + ' 0,' + bg + ' 100%)';
         }
@@ -370,7 +564,11 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             if (shouldSwap) {
                 // A stored dark slice that is still the light chrome seed is not a
                 // custom colour. Follow dark chrome so the card and shell stay readable.
-                if (theme === 'dark' && darkChrome[key] && darkThemeIgnoresLightChromeSeed({ theme: 'dark', layout: opts.layout }, key, next)) {
+                const rule = usesBuilderAuditAppearance(opts) && GRW_AUDIT_DARK_SEED_RULES[key];
+                const normalized = String(next).trim().toLowerCase();
+                if (theme === 'dark' && rule && themeChromeValuesMatch(next, lightRef) && rule.seeds.includes(normalized)) {
+                    opts[key] = rule.default;
+                } else if (theme === 'dark' && darkChrome[key] && darkThemeIgnoresLightChromeSeed({ theme: 'dark', layout: opts.layout }, key, next)) {
                     opts[key] = darkChrome[key];
                 } else {
                     opts[key] = next;
@@ -382,6 +580,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
 
     function applyThemeChrome(opts) {
         opts = opts || {};
+        if (opts.builderPreview && opts.builderThemeResolved) return opts;
         const theme = opts.theme === 'dark' ? 'dark' : (opts.theme === 'transparent' ? 'transparent' : 'light');
         opts.theme = theme;
         if (theme === 'transparent') {
@@ -479,8 +678,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
     function scopeCustomCss(css) {
         css = sanitizeCustomCss(css);
         if (!css) return '';
-        
-        
+
+
         if (css.indexOf('{') === -1) {
             return '.grw-widget-root{' + css.replace(/;?\s*$/, '') + ';}';
         }
@@ -693,7 +892,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
 
     function layoutShowsOpt(opts, layout, element) {
         if (!opts) return true;
-        
+
         if (element === 'author_avatar') {
             return true;
         }
@@ -1012,7 +1211,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
                 css += scoped(layout, slides, ['', ' .grw-carousel-slide__quote', ' .grw-preview-carousel-slide__quote', ' .grw-feed-review-card__date']) + '{text-align:' + text + '!important;}';
                 css += scoped(layout, slides, [' .grw-carousel-slide__quote>p', ' .grw-preview-carousel-slide__quote>p']) + '{text-align:' + text + '!important;}';
                 if (layout === 'feed_carousel') {
-                    
+
                     css += scoped(layout, slides, [' .grw-carousel-slide__quote', ' .grw-preview-carousel-slide__quote']) + '{display:flex!important;flex-direction:column!important;align-items:stretch!important;}';
                     css += scoped(layout, slides, [' .grw-carousel-slide__quote>p', ' .grw-preview-carousel-slide__quote>p']) + '{align-self:' + items + '!important;box-sizing:border-box!important;min-width:0!important;width:max(0px,calc(100% - var(--grw-review_card_text-margin-left,0px) - var(--grw-review_card_text-margin-right,0px)))!important;}';
                 }
@@ -1451,9 +1650,9 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         };
     }
 
-    
-    
-    
+
+
+
     function drawerHeaderReviewCountColor(opts) {
         opts = opts || {};
         const custom = sanitizeTypoColor(opts.typo_flyout_review_count_color);
@@ -1535,7 +1734,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         const googleLinkRole = flyoutTypoRole(opts, 'flyout_google_link', 'flyout_button');
         panel.style.setProperty('--grw-font-size-flyout-rating-label', sanitizeTypoSize(opts && opts['typo_' + ratingLabelRole + '_size'], ratingLabelRole));
         panel.style.setProperty('--grw-font-weight-flyout-rating-label', String(sanitizeTypoWeight(opts && opts['typo_' + ratingLabelRole + '_weight']) || 600));
-        
+
         panel.style.setProperty('--grw-color-flyout-rating-label', resolveTypoColor(opts, ratingLabelRole, flyoutSem) || colors.heading || '#0f172a');
         panel.style.setProperty('--grw-font-size-flyout-review-count', sanitizeTypoSize(opts && opts['typo_' + reviewCountRole + '_size'], reviewCountRole));
         panel.style.setProperty('--grw-font-weight-flyout-review-count', String(sanitizeTypoWeight(opts && opts['typo_' + reviewCountRole + '_weight']) || 400));
@@ -1649,7 +1848,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             return resolvedShellBgCssValue(opts, t);
         }
         const custom = opts && opts.feed_header_bg ? String(opts.feed_header_bg).trim() : '';
-        const headerSeed = custom && darkThemeIgnoresLightChromeSeed(opts, 'feed_header_bg', custom);
+        const resolvedAuditTheme = usesBuilderAuditAppearance(opts) && opts.builderThemeResolved;
+        const headerSeed = custom && !resolvedAuditTheme && darkThemeIgnoresLightChromeSeed(opts, 'feed_header_bg', custom);
         if (!headerSeed && isMulticolourColor(custom)) return multicolourBackgroundCss();
         if (custom && !headerSeed) {
             const css = cssColorString(custom, '');
@@ -1697,7 +1897,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         if (!opts) return '';
         const raw = String(opts[key] || '').trim();
         if (!raw) return '';
-        if (darkThemeIgnoresLightChromeSeed(opts, key, raw)) return '';
+        if (!(opts.builderPreview && opts.builderThemeResolved) && darkThemeIgnoresLightChromeSeed(opts, key, raw)) return '';
         if (isMulticolourColor(raw)) return multicolourBackgroundCss();
         return cssColorString(raw, '');
     }
@@ -2092,8 +2292,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
                 el.style.setProperty(name, value);
                 patched = true;
             });
-            
-            
+
+
             el.style.setProperty('gap', feedHeaderGapPx(opts) + 'px', 'important');
             el.style.setProperty('row-gap', feedHeaderGapPx(opts) + 'px', 'important');
             patched = true;
@@ -2102,10 +2302,10 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         host.querySelectorAll('.grw-feed-header,header.grw-feed-header,header.lf-feed-header').forEach(function (header) {
             const parent = header.parentElement;
             if (!parent) return;
-            
-            
-            
-            
+
+
+
+
             parent.style.setProperty('--grw-feed-header-gap', gap);
             patched = true;
         });
@@ -2117,9 +2317,9 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         const dark = theme === 'dark';
         const base = 'box-sizing:border-box;background:' + feedHeaderBackgroundFromOpts(opts, theme) + ';color:' + (dark ? '#f8fafc' : FEED_HEADER_TEXT) + ';';
         if (isSeparatedFeedHeader(opts)) {
-            
-            
-            
+
+
+
             return feedHeaderBoxCssVars(opts, theme) + base + feedHeaderBoxInlineStyle(opts, theme);
         }
         return base + 'border-bottom:1px solid ' + (dark ? 'rgba(255,255,255,.08)' : 'rgba(15,23,42,.08)') + ';';
@@ -2759,7 +2959,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
 
     let typoScopeCounter = 0;
 
-    
+
     function typoScopeIdTaken(id) {
         if (typeof document === 'undefined') return false;
         return !!(document.querySelector('[data-grw-typo-scope="' + id + '"]')
@@ -2792,8 +2992,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         const sem = typoSemantics(theme, opts);
         let custom = sanitizeTypoColor(opts && opts['typo_' + role + '_color']);
         const themeName = String(theme || (opts && opts.theme) || '').toLowerCase();
-        
-        
+
+
         if (custom && themeName === 'dark' && isGenericLightTypoSeed(custom)) custom = '';
         if (custom === 'multicolour') return typoColorInlineDecl(GOOGLE_BLUE);
         if (custom) return typoColorInlineDecl(custom);
@@ -2801,8 +3001,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             const panelText = sanitizeTypoColor(opts && opts.flyout_button_text);
             if (panelText && panelText !== 'multicolour') return typoColorInlineDecl(panelText);
         }
-        
-        
+
+
         const semantic = typoColorSemantic(role);
         if (semantic === 'fg') {
             return 'color:var(--grw-text-primary,' + sem.fg + ')!important;-webkit-text-fill-color:var(--grw-text-primary,' + sem.fg + ')!important;';
@@ -3078,7 +3278,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         return '16px';
     }
 
-    
+
     function sanitizeWidgetBorderRadius(value, layout, fallback) {
         const key = String(layout || '');
         const def = fallback || layoutDefaultBorderRadius(key);
@@ -3163,8 +3363,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
     }
 
     function layoutSupportsFullWidth(layout) {
-        
-        
+
+
         return String(layout || '') === 'badge_inline' || !isIntrinsicLayoutFamily(layout);
     }
 
@@ -3188,6 +3388,10 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         opts = opts || {};
         layout = layout || opts.layout || '';
         const mode = resolvedWidgetWidthMode(opts, layout);
+        if (usesBuilderAuditAppearance(opts) && mode === 'auto') {
+            if (layout === 'badge_pocket_proof') return 'width:348px!important;min-width:0!important;max-width:100%!important;';
+            if (layout === 'feed_classic_slider' || layout === 'feed_classic_masonry') return 'width:100%!important;min-width:0!important;max-width:100%!important;';
+        }
         if (mode === 'full') {
             return 'width:100%;max-width:100%;';
         }
@@ -3267,9 +3471,9 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             if (custom && custom !== 'auto') {
                 const ml = normalizeWidgetMargin(opts.widget_margin_left);
                 const mr = normalizeWidgetMargin(opts.widget_margin_right);
-                
-                
-                
+
+
+
                 host.style.setProperty('width', custom, 'important');
                 host.style.setProperty('max-width', '100%', 'important');
                 host.style.setProperty('box-sizing', 'border-box', 'important');
@@ -3301,7 +3505,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             return;
         }
         if (isIntrinsicLayoutFamily(layout)) {
-            host.style.setProperty('width', 'fit-content', 'important');
+            const width = usesBuilderAuditAppearance(opts) && layout === 'badge_pocket_proof' ? '348px' : 'fit-content';
+            host.style.setProperty('width', width, 'important');
             host.style.setProperty('max-width', '100%', 'important');
             const align = normalizeWidgetAlign(opts.widget_align);
             if (align === 'center') {
@@ -3350,8 +3555,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             if (custom && custom !== 'auto') {
                 const pixelWidth = /^(\d+(?:\.\d+)?)px$/i.test(String(custom));
                 if (pixelWidth) {
-                    
-                    
+
+
                     shell.style.setProperty('width', custom, 'important');
                     shell.style.setProperty('max-width', '100%', 'important');
                     shell.style.setProperty('min-width', '0', 'important');
@@ -3489,16 +3694,34 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             style += 'right:' + x + 'px;left:auto;';
             style += 'transform:none;';
         } else {
-            style += 'left:50%;right:auto;';
-            style += 'transform:translateX(calc(-50%+' + x + 'px));';
+            if (usesBuilderAuditAppearance(opts)) {
+                style += 'left:50%;right:auto;transform:translateX(-50%);margin-left:min(25%,' + x + 'px)!important;';
+            } else {
+                style += 'left:50%;right:auto;';
+                style += 'transform:translateX(calc(-50%+' + x + 'px));';
+            }
         }
         return style;
+    }
+
+    function widgetAuditFloatingWidthStyle(opts, layout) {
+        const mode = resolvedWidgetWidthMode(opts, layout);
+        const custom = normalizeWidgetWidth(opts.widget_width_custom || opts.widget_width);
+        const anchor = normalizeWidgetFloatPosition(opts.widget_float_position);
+        const offset = normalizeWidgetFloatOffset(opts.widget_float_offset_x);
+        const centered = anchor.endsWith('-center');
+        const available = centered ? 'max(50%,calc(100% - ' + (offset * 2) + 'px))' : 'calc(100% - ' + offset + 'px)';
+        let width = mode === 'full' || (mode === 'custom' && custom !== 'auto') ? (mode === 'full' ? '100%' : custom) : 'fit-content';
+        if (width === 'fit-content' && layout === 'badge_pocket_proof') width = '348px';
+        if (width === 'fit-content' && layout === 'badge_review_request') width = '480px';
+        return 'box-sizing:border-box;width:' + width + '!important;min-width:0!important;max-width:' + available + '!important;';
     }
 
     function widgetPlacementShellStyle(opts, layout) {
         layout = migrateLayoutOpt(layout || (opts && opts.layout) || '', opts);
         const floatStyle = widgetFloatPositionStyle(opts, layout);
         if (floatStyle) {
+            if (usesBuilderAuditAppearance(opts)) return floatStyle + widgetAuditFloatingWidthStyle(opts, layout);
             const widthStyle = widgetWidthStyle(opts, layout);
             if (layout === 'sticker_ribbon') {
                 return floatStyle + 'display:table;line-height:0;overflow:visible;background:transparent;box-sizing:border-box;' + widthStyle;
@@ -3538,7 +3761,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         return widgetPlacementShellStyle(opts, layout);
     }
 
-    
+
     function feedInnerShellMaxWidth(opts, layout) {
         return '100%';
     }
@@ -3582,7 +3805,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-feed-header__text,.grw-feed-header__cluster{min-width:0!important;}';
     }
 
-    
+
     function feedScopedHeaderSel() {
         return '.grw-embed[data-grw-layout^="feed_"] .grw-feed-header,' +
             '[data-grw-marketing-preview][data-layout^="feed_"] .grw-feed-header,' +
@@ -3624,14 +3847,14 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
     }
 
     function grwContainerQueryCss() {
-        return '.grw-embed:not([data-grw-layout^="badge_"]):not([data-grw-layout^="sticker_"]):not([data-grw-marketing-preview] .grw-embed):not([data-wb-builder-preview] .grw-embed),.grw-typo-root:not(:has(.grw-badge--rating-card)):not(:has(.grw-badge--inline)):not(:has(.grw-badge--compact)):not(:has(.grw-avatar-proof)):not(:has(.grw-compact-badge)):not(:has(.grw-sticker)):not([data-grw-marketing-preview] .grw-typo-root):not([data-wb-builder-preview] .grw-typo-root),[data-grw-marketing-preview]:not([data-layout^="badge_"]):not([data-layout^="sticker_"]),[data-wb-builder-preview][data-layout]:not([data-layout^="badge_"]):not([data-layout^="sticker_"]):not([data-grw-layout-picker-preview]),[data-grw-layout-picker-preview][data-layout^="feed_"],#grwi-customize-preview-mount[data-layout^="feed_"],[data-grw-marketing-preview][data-layout^="badge_"]:not([data-layout="badge_card"]):not([data-layout="badge_compact"]):not([data-layout="badge_inline"]):not([data-layout="badge_avatar"]){container-type:inline-size;container-name:grw-widget;}' +
+        return '.grw-embed:not([data-grw-layout^="badge_"]):not([data-grw-layout^="sticker_"]):not([data-grw-marketing-preview] .grw-embed):not([data-wb-builder-preview] .grw-embed),.grw-typo-root:not([data-grw-layout="badge_reviews_button"]):not([data-grw-layout="badge_avatar"]):not(:has(.grw-badge--rating-card)):not(:has(.grw-badge--inline)):not(:has(.grw-badge--compact)):not(:has(.grw-avatar-proof)):not(:has(.grw-compact-badge)):not(:has(.grw-sticker)):not([data-grw-marketing-preview] .grw-typo-root):not([data-wb-builder-preview] .grw-typo-root),[data-grw-marketing-preview]:not([data-layout^="badge_"]):not([data-layout^="sticker_"]),[data-wb-builder-preview][data-layout]:not([data-layout^="badge_"]):not([data-layout^="sticker_"]):not([data-grw-layout-picker-preview]),[data-grw-layout-picker-preview][data-layout^="feed_"],#grwi-customize-preview-mount[data-layout^="feed_"],[data-grw-marketing-preview][data-layout^="badge_"]:not([data-layout="badge_card"]):not([data-layout="badge_compact"]):not([data-layout="badge_inline"]):not([data-layout="badge_avatar"]):not([data-layout="badge_reviews_button"]){container-type:inline-size;container-name:grw-widget;}' +
             grwMasonryContainerCss() +
             '.grw-reviews-grid{display:grid!important;width:100%!important;box-sizing:border-box!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;}' +
             '.grw-showcase-track--grid,.grw-preview-showcase-track--grid,.grw-preview-showcase-track--examples{display:grid!important;grid-template-columns:repeat(var(--grw-feed-columns,3),minmax(0,1fr))!important;padding-top:var(--grw-padding-top,var(--grw-padding-y,14px))!important;padding-bottom:var(--grw-padding-bottom,var(--grw-padding-y,14px))!important;padding-left:var(--grw-padding-left,var(--grw-padding-x,22px))!important;padding-right:var(--grw-padding-right,var(--grw-padding-x,22px))!important;width:100%!important;box-sizing:border-box!important;overflow:visible!important;align-items:start!important;grid-auto-rows:auto!important;}' +
             '.grw-showcase-track--grid>.grw-showcase-card,.grw-showcase-track--grid>.grw-feed-review-card,.grw-preview-showcase-track--grid>.grw-preview-showcase-card,.grw-preview-showcase-track--grid>.grw-feed-review-card,.grw-preview-showcase-track--examples>.grw-preview-showcase-card,.grw-preview-showcase-track--examples>.grw-feed-review-card,.grw-showcase-track--grid>.grw-ai-summary-card,.grw-preview-showcase-track--grid>.grw-ai-summary-card,.grw-preview-showcase-track--examples>.grw-ai-summary-card{width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;max-height:var(--grw-grid-card-h,none)!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;margin-bottom:0!important;box-sizing:border-box!important;}' +
             '.grw-showcase-track--grid>.grw-feed-review-card.grw-feed-review-card--expanded,.grw-preview-showcase-track--grid>.grw-feed-review-card.grw-feed-review-card--expanded,.grw-preview-showcase-track--examples>.grw-feed-review-card.grw-feed-review-card--expanded,.grw-showcase-track--grid>.grw-ai-summary-card.grw-feed-review-card--expanded,.grw-preview-showcase-track--grid>.grw-ai-summary-card.grw-feed-review-card--expanded,.grw-preview-showcase-track--examples>.grw-ai-summary-card.grw-feed-review-card--expanded{height:auto!important;max-height:none!important;overflow:visible!important;align-self:start!important;}' +
             '.grw-showcase-track--grid .grw-feed-review-card__body,.grw-preview-showcase-track--grid .grw-feed-review-card__body,.grw-preview-showcase-track--examples .grw-feed-review-card__body{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important;}' +
-            
+
             '.grw-showcase-track--grid .grw-showcase-excerpt,.grw-preview-showcase-track--grid .grw-showcase-excerpt,.grw-preview-showcase-track--examples .grw-showcase-excerpt{flex:0 0 auto!important;min-height:0!important;}' +
             '.grw-showcase-track--grid .grw-feed-review-card__grow,.grw-preview-showcase-track--grid .grw-feed-review-card__grow,.grw-preview-showcase-track--examples .grw-feed-review-card__grow{display:none!important;}' +
             '.grw-showcase-track--grid .grw-feed-review-card__footer,.grw-preview-showcase-track--grid .grw-feed-review-card__footer,.grw-preview-showcase-track--examples .grw-feed-review-card__footer{flex:0 0 auto!important;margin-top:auto!important;}' +
@@ -3770,19 +3993,19 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         return 'var(--grw-feed-header-padding-top,var(--grw-padding-y,14px)) var(--grw-feed-header-padding-right,var(--grw-padding-x,22px)) var(--grw-feed-header-padding-bottom,var(--grw-padding-y,14px)) var(--grw-feed-header-padding-left,var(--grw-padding-x,22px))';
     }
 
-    
+
     function feedShellRootSelectors() {
         return '.grw-widget:not(.grw-pill-chip.grw-sticker):not(.grw-badge):not(:has(>.grw-badge)):not(:has(>.grw-google-tracer.grw-badge)):not([data-grw-layout="badge_review_request"]):not([data-grw-layout="badge_reviews_button"]),.grw-widget-shell,' +
             '.grw-mock.grw-preview-showcase,.grw-mock.grw-preview-carousel,.grw-mock.grw-widget-shell,' +
             '.grw-mock.overflow-hidden:not(.grw-badge):not(.grw-pill-chip)';
     }
 
-    
+
     function feedShellPaddingRootSelectors() {
         return mapSelectorList(feedShellRootSelectors(), ':not(.og-ribbon):not([data-grw-layout="feed_classic_grid"])');
     }
 
-    
+
     function mapSelectorList(selectors, suffix) {
         return String(selectors || '').split(',').map(function (sel) {
             sel = sel.trim();
@@ -3790,7 +4013,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         }).filter(Boolean).join(',');
     }
 
-    
+
     function prefixSelectorList(prefix, selectors) {
         return String(selectors || '').split(',').map(function (sel) {
             sel = sel.trim();
@@ -3869,7 +4092,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '[data-grw-header-style="separated"]>.grw-feed-main>.grw-showcase-shell,[data-grw-header-style="separated"]>.grw-feed-main>.grw-showcase-body,[data-grw-header-style="separated"]>.grw-feed-main>.grw-preview-showcase-body{padding-top:0!important;}';
     }
 
-    
+
     function fullWidthInlineFeedHostCompatCss() {
         return '.elementor-widget-html:has(.grwidget-embed),.elementor-widget-html:has([data-grwidget-key]),.elementor-widget-html:has([data-grwidget]),.elementor-widget-shortcode:has(.grwidget-embed),.elementor-widget-shortcode:has([data-grwidget-key]),.elementor-widget-shortcode:has([data-grwidget]){width:100%!important;max-width:100%!important;}' +
             '.elementor-widget-html:has(.grwidget-embed)>.elementor-widget-container,.elementor-widget-html:has([data-grwidget-key])>.elementor-widget-container,.elementor-widget-html:has([data-grwidget])>.elementor-widget-container,.elementor-widget-shortcode:has(.grwidget-embed)>.elementor-widget-container,.elementor-widget-shortcode:has([data-grwidget-key])>.elementor-widget-container,.elementor-widget-shortcode:has([data-grwidget])>.elementor-widget-container{width:100%!important;max-width:100%!important;box-sizing:border-box!important;}';
@@ -3880,7 +4103,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         var sliderTrack = '[data-grw-showcase-slider="1"] .grw-preview-showcase-track--carousel,[data-grw-marketing-preview][data-layout="feed_slider"] .grw-preview-showcase-track--carousel,.grw-embed[data-grw-layout="feed_slider"] .grw-showcase-track--carousel';
         var sliderCardW = 'var(--grw-slider-card-w,min(272px,78vw))';
         return '[data-grw-showcase-slider="1"].grw-preview-showcase,[data-grw-showcase-slider="1"].grw-mock.grw-preview-showcase,[data-grw-marketing-preview][data-layout="feed_slider"] .grw-preview-showcase,.grw-embed[data-grw-layout="feed_slider"] .grw-widget{overflow:visible!important;}' +
-            
+
             '[data-grw-showcase-slider="1"] .grw-preview-showcase-shell.grw-preview-showcase-body,[data-grw-marketing-preview][data-layout="feed_slider"] .grw-preview-showcase-shell.grw-preview-showcase-body,.grw-embed[data-grw-layout="feed_slider"] .grw-widget:has(>.grw-feed-header)>.grw-showcase-shell.grw-showcase-slider-shell,.grw-embed[data-grw-layout="feed_slider"] .grw-showcase-shell.grw-showcase-slider-shell{overflow:visible!important;min-width:0!important;max-width:100%!important;padding-top:0!important;padding-bottom:var(--grw-gap-inner,6px)!important;padding-left:var(--grw-padding-left,var(--grw-padding-x,22px))!important;padding-right:var(--grw-padding-right,var(--grw-padding-x,22px))!important;box-sizing:border-box!important;}' +
             '[data-grw-showcase-slider="1"] .grw-preview-showcase-viewport--carousel,.grw-embed[data-grw-layout="feed_slider"] .grw-showcase-viewport.grw-showcase-slider-viewport{overflow-x:auto!important;overflow-y:hidden!important;min-width:0!important;max-width:100%!important;-webkit-overflow-scrolling:auto!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;-ms-overflow-style:none!important;padding-top:var(--grw-padding-left,var(--grw-padding-x,22px))!important;padding-bottom:var(--grw-gap-inner,6px)!important;padding-left:0!important;padding-right:0!important;position:relative!important;scroll-padding-left:0!important;scroll-padding-right:0!important;}' +
             '[data-grw-showcase-slider="1"] .grw-preview-showcase-viewport--carousel::-webkit-scrollbar,.grw-embed[data-grw-layout="feed_slider"] .grw-showcase-viewport.grw-showcase-slider-viewport::-webkit-scrollbar{display:none!important;height:0!important;}' +
@@ -3931,8 +4154,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '[data-grw-marketing-preview][data-layout="feed_carousel"] .grw-preview-carousel-next,' +
             '[data-wb-builder-preview][data-layout="feed_carousel"] .grw-preview-carousel-next,' +
             '#grwi-customize-preview-mount[data-layout="feed_carousel"] .grw-preview-carousel-next';
-        
-        
+
+
         return '@container grw-widget (max-width:480px){' +
             viewport + '{padding-left:max(var(--grw-padding-left,var(--grw-padding-x,22px)),36px)!important;padding-right:max(var(--grw-padding-right,var(--grw-padding-x,22px)),36px)!important;}' +
             prev + '{left:4px!important;right:auto!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;}' +
@@ -3946,10 +4169,10 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
     }
 
     function carouselFeedSpacingCss() {
-        
-        
-        
-        
+
+
+
+
         return '.grw-mock.grw-preview-carousel,.grw-embed[data-grw-layout="feed_carousel"] .grw-widget{overflow:visible!important;}' +
             '.grw-preview-carousel-body,.grw-preview-carousel-viewport,.grw-embed[data-grw-layout="feed_carousel"] .grw-carousel-viewport{overflow:visible!important;padding-top:var(--grw-gap-inner,6px)!important;padding-bottom:var(--grw-gap-inner,6px)!important;padding-left:var(--grw-padding-left,var(--grw-padding-x,22px))!important;padding-right:var(--grw-padding-right,var(--grw-padding-x,22px))!important;min-height:0!important;height:auto!important;position:relative!important;}' +
             '.grw-preview-carousel-track,.grw-embed[data-grw-layout="feed_carousel"] .grw-carousel-track{overflow:visible!important;padding:var(--grw-gap-element,14px)0!important;position:relative!important;}' +
@@ -3957,7 +4180,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-preview-carousel-dots,.grw-embed[data-grw-layout="feed_carousel"] .grw-carousel-dots{padding:0 var(--grw-padding-x,22px) var(--grw-gap-inner,6px)!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:6px!important;}' +
             '.grw-preview-carousel-dots button,.grw-embed[data-grw-layout="feed_carousel"] .grw-carousel-dots button{' + carouselPaginationDotButtonCss() + '}' +
             '.grw-preview-carousel-btn,.grw-preview-carousel-prev,.grw-preview-carousel-next,.grw-embed[data-grw-layout="feed_carousel"] .grw-carousel-prev,.grw-embed[data-grw-layout="feed_carousel"] .grw-carousel-next{top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;z-index:20!important;}' +
-            feedCarouselNavMobileCss();
+            feedCarouselNavMobileCss() + carouselPaginationTouchCss();
     }
 
     function classicCarouselRootSel() {
@@ -3967,8 +4190,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
     function classicCarouselStackedCss(prefix) {
         const p = prefix ? String(prefix) + ' ' : '';
         const column = '{flex-flow:column nowrap!important;gap:0!important;align-items:stretch!important;}';
-        
-        
+
+
         const shellColumn =
             p + '.grw-placement-shell[data-grw-width-mode="full"]>.grw-embed>.grw-widget.grw-preview-classic-carousel:not(.grw-pill-chip),' +
             p + '.grw-placement-shell[data-grw-width-mode="custom"]>.grw-embed>.grw-widget.grw-preview-classic-carousel:not(.grw-pill-chip),' +
@@ -3998,7 +4221,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             p + '[data-grw-header-style="separated"] .grw-classic-carousel-badge{margin:0!important;}';
     }
 
-    
+
     function classicCarouselDesktopRowCss() {
         const row = '{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:46px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;align-self:stretch!important;overflow:visible!important;}';
         const inner = '{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:46px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important;}';
@@ -4215,7 +4438,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
 
     function elementMarginRulesCss() {
         const pairs = [
-            
+
             ['logo', '.grw-feed-header__logo,.grw-drawer-header__logo,.grw-sticker-classic__logo,.grw-sticker-bold__logo,.grw-sticker-tag__logo,.grw-sticker-pill__logo,.grw-compact-google,[data-grw-spacing="logo"]'],
             ['rating_label', '.grw-badge-label,.grw-pill-label,.grw-feed-header__label,.grw-sticker-classic__label,.grw-sticker-bold__label,.grw-sticker-tag__label,.grw-sticker-pill .grw-pill-label,.grw-sticker-pill__label,.grw-avatar-proof-rating>strong,.grw-compact-badge>strong,.grw-compact-source>strong,[data-grw-spacing="rating_label"]'],
             ['rating_value', '.grw-badge-value,.grw-pill-value,.grw-sticker-classic__content>strong,.grw-sticker-bold__content>strong,.grw-sticker-tag__value,.grw-sticker-tag__header>strong,.grw-sticker-pill__rating-row>.grw-badge-value,.grw-sticker-pill .grw-badge-value,.lf-review-score,.grw-compact-badge>b,.grw-avatar-proof-score,[data-grw-spacing="rating_value"]'],
@@ -4243,7 +4466,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         pairs.forEach(function (pair) {
             css += pair[1] + '{margin-top:' + elementMarginSideVar(pair[0], 'top') + '!important;margin-bottom:' + elementMarginSideVar(pair[0], 'bottom') + '!important;margin-left:' + elementMarginSideVar(pair[0], 'left') + '!important;margin-right:' + elementMarginSideVar(pair[0], 'right') + '!important;}';
         });
-        
+        css += '.grw-feed-header__logo:has([data-grw-current-logo]),.grw-drawer-header__logo:has([data-grw-current-logo]),.grw-sticker-classic__logo:has([data-grw-current-logo]),.grw-sticker-bold__logo:has([data-grw-current-logo]),.grw-sticker-tag__logo:has([data-grw-current-logo]),.grw-sticker-pill__logo:has([data-grw-current-logo]),.grw-compact-google:has([data-grw-current-logo]),[data-grw-spacing="logo"]:has([data-grw-current-logo]){margin:0!important;}';
+
         css += '.grw-feed-review-card__stars:not(.grw-carousel-slide__stars),[data-grw-spacing="card_stars"]{margin-top:' + elementMarginSideVar('card_stars', 'top', 'stars') + '!important;margin-bottom:' + elementMarginSideVar('card_stars', 'bottom', 'stars') + '!important;margin-left:' + elementMarginSideVar('card_stars', 'left', 'stars') + '!important;margin-right:' + elementMarginSideVar('card_stars', 'right', 'stars') + '!important;}';
         css += '.grw-preview-carousel .grw-feed-header__stars,.grw-embed[data-grw-layout="feed_carousel"] .grw-feed-header__stars,.grw-mock.grw-preview-carousel .grw-feed-header__stars{margin-top:' + elementMarginSideVar('header_stars', 'top') + '!important;margin-bottom:' + elementMarginSideVar('header_stars', 'bottom') + '!important;margin-left:' + elementMarginSideVar('header_stars', 'left') + '!important;margin-right:' + elementMarginSideVar('header_stars', 'right') + '!important;}';
         return css;
@@ -4413,7 +4637,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             desc(' .grw-sticker-tag__body') + '{color:#f8fafc!important;}' +
             desc(' .grw-sticker-tag .grw-stars-with-count span:last-child') + '{color:#94a3b8!important;}' +
             desc(' .grw-widget-shell') + '{box-shadow:0 8px 32px rgba(0,0,0,.42),0 0 0 1px rgba(148,163,184,.2)!important;}' +
-            
+
             desc(' .grw-feed-read-more') + ',' +
             desc(' .grw-classic-carousel-card__more') + ',' +
             desc(' .grw-showcase-read-more') + ',' +
@@ -4424,14 +4648,14 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             desc(' .grw-showcase-read-more:hover') + ',' +
             desc(' .grw-lf .lf-more:hover') + ',' +
             desc(' .og-ribbon-more:hover') + '{color:var(--grw-color-link,#bfdbfe)!important;}' +
-            
+
             desc(' .grw-pill-chip.grw-sticker:has(.grw-sticker-classic)') + ',' +
             desc(' .grw-pill-chip.grw-sticker:has(.grw-sticker-bold)') + ',' +
             desc(' .grw-google-tracer.grw-pill-chip.grw-sticker:has(.grw-sticker-classic)') + ',' +
             desc(' .grw-google-tracer.grw-pill-chip.grw-sticker:has(.grw-sticker-bold)') + '{background:transparent!important;background-color:transparent!important;box-shadow:none!important;border:none!important;}' +
             desc(' .grw-google-tracer.grw-pill-chip.grw-sticker:has(.grw-sticker-classic)>.grw-google-tracer-inner') + ',' +
             desc(' .grw-google-tracer.grw-pill-chip.grw-sticker:has(.grw-sticker-bold)>.grw-google-tracer-inner') + '{background:transparent!important;background-color:transparent!important;box-shadow:none!important;}' +
-            
+
             desc(' .grw-compact-badge--stacked .grw-compact-source>strong') + '{color:#e2e8f0!important;}' +
             desc(' .grw-rs-label-text') + ',' +
             desc(' .grw-rs-proof-footer .grw-rs-footer-rating>span:last-child') + ',' +
@@ -4441,10 +4665,10 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             desc(' .grw-compact-badge--text [data-grw-spacing="rating_label"]') + ',' +
             desc(' .grw-compact-badge--micro>strong') + ',' +
             desc(' .grw-compact-badge--micro [data-grw-spacing="rating_label"]') + '{color:#e2e8f0!important;}' +
-            
+
             desc(' .grw-mosaic-score [data-grw-google-logo-slot]') + ',' +
             desc(' .grw-mosaic-score [data-grw-google-logo-slot] .grw-google-mark-wrap') + '{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;}' +
-            
+
             desc(' .grw-ss-quote') + ',' +
             desc(' .grw-ss-credit strong') + ',' +
             desc(' .grw-ss-source strong') + ',' +
@@ -4465,21 +4689,21 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         const ring = 'calc(var(--grw-sticker-ring,6px) + var(--grw-sticker-inner-inset,7px))';
         const ringMask = 'radial-gradient(farthest-side,transparent calc(100% - ' + ring + '),#000 calc(100% - ' + ring + ' + 0.5px))';
         return root + '{--grw-text-primary:#0f172a;--grw-text-muted:#334155;}' +
-            
+
             desc(' .grw-sticker-classic') + '{background:transparent!important;background-color:transparent!important;}' +
             desc(' .grw-sticker-classic__inner') + '{inset:0!important;background:conic-gradient(from 212deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75% 100%)!important;background-color:transparent!important;-webkit-mask-image:' + ringMask + '!important;mask-image:' + ringMask + '!important;}' +
             desc(' .grw-sticker-classic__label') + '{color:var(--grw-color-rating-label,#1A73E8)!important;}' +
             desc(' .grw-sticker-classic__content>strong') + '{color:var(--grw-color-rating-value,#0f172a)!important;}' +
             desc(' .grw-sticker-classic__count') + ',' +
             desc(' .grw-sticker-classic__count .grw-stars-count-inline') + '{color:var(--grw-color-review-count,#334155)!important;}' +
-            
+
             desc(' .grw-ai-summary-card__sheen') + '{mix-blend-mode:normal!important;opacity:.28!important;}' +
             desc(' .grw-ai-summary-card__excerpt') + '{-webkit-mask-image:none!important;mask-image:none!important;}' +
             desc(' .grw-ai-summary-card__excerpt:has(+.grw-feed-read-more:not([hidden]))') + ',' +
             desc(' .grw-ai-summary-card__excerpt.grw-excerpt-fade') + '{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 1.15em),transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 1.15em),transparent 100%)!important;}' +
             desc(' .grw-feed-read-more') + '{color:var(--grw-color-link,#1a56bb)!important;}' +
             desc(' .grw-feed-read-more:hover') + '{color:#174ea6!important;}' +
-            
+
             desc(' .og-story-source strong') + '{color:var(--grw-text-primary,#26374e)!important;}' +
             desc(' .og-story-source small') + ',' +
             desc(' .og-story-count-label') + '{color:var(--grw-color-review-count,#334155)!important;}' +
@@ -4558,7 +4782,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-embed .grw-list-review-photos .grw-review-photos__img,.grw-typo-root .grw-list-review-photos .grw-review-photos__img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;display:block!important;}';
     }
 
-    
+
     function embedOnlySpacingCss(selectorRules) {
         return '@scope(body:not(.wb-page))to(#builder){' + String(selectorRules || '') + '}';
     }
@@ -4579,13 +4803,13 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         return opts;
     }
 
-    
+
     function layoutPickerPreviewCssRoot(extraSelector) {
         extraSelector = extraSelector || '';
         return '.wb-layout-card__mock' + extraSelector + ',.grw-layout-card__mock' + extraSelector + ',[data-grw-layout-picker-preview]' + extraSelector;
     }
 
-    
+
     function layoutPickerPreviewClickShieldCss() {
         const selectors = [
             '[data-grw-drawer-trigger]',
@@ -4599,7 +4823,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         }).join(',') + '{pointer-events:none!important;cursor:default!important;}';
     }
 
-    
+
     function layoutPickerPreviewDescendant(scopeSelector, descendantSelector) {
         scopeSelector = scopeSelector || '';
         descendantSelector = descendantSelector || '';
@@ -4608,7 +4832,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             ',[data-grw-layout-picker-preview]' + scopeSelector + ' ' + descendantSelector;
     }
 
-    
+
     function layoutCardPreviewDescendant(scopeSelector, descendantSelector) {
         scopeSelector = scopeSelector || '';
         descendantSelector = descendantSelector || '';
@@ -4682,7 +4906,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             bp + '[data-grw-width-mode="custom"]{container-type:inline-size!important;container-name:grw-widget!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}' +
             bpMount + '[data-layout^="feed_"]:not([data-grw-width-mode="custom"]){container-type:inline-size!important;container-name:grw-widget!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;align-self:stretch!important;}' +
             bpMount + '[data-layout^="feed_"][data-grw-width-mode="custom"]{container-type:inline-size!important;container-name:grw-widget!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}' +
-            
+
             bpNestedContainers + '{container-type:normal!important;container-name:none!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}' +
             bp + ' .grw-placement-shell[data-grw-width-mode="full"],' + bpMount + '[data-layout^="feed_"] .grw-placement-shell[data-grw-width-mode="full"]{max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}' +
             bp + ' .grw-placement-shell[data-grw-width-mode="custom"],' + bpMount + '[data-layout^="feed_"] .grw-placement-shell[data-grw-width-mode="custom"]{max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}' +
@@ -4708,20 +4932,20 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             bp + ' .grw-preview-showcase-track--examples,' +
             bp + ' .grw-reviews-grid,' +
             bp + ' .grw-masonry-columns{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}' +
-            
+
             bp + ' .grw-preview-showcase-body:has(.grw-preview-showcase-viewport--examples){padding:0!important;}' +
             bp + ' .grw-preview-showcase-viewport--examples{padding:0!important;}' +
             bp + ' .grw-preview-showcase-track--examples{padding-top:var(--grw-padding-top,var(--grw-padding-y,14px))!important;padding-bottom:var(--grw-padding-bottom,var(--grw-padding-y,14px))!important;padding-left:var(--grw-padding-left,var(--grw-padding-x,22px))!important;padding-right:var(--grw-padding-right,var(--grw-padding-x,22px))!important;}' +
-            
+
             bp + '[data-layout="feed_grid"] .grw-preview-showcase-track--examples .grw-review-photos--placeholder{flex-shrink:0!important;width:100%!important;aspect-ratio:1/1!important;background:transparent!important;visibility:hidden!important;pointer-events:none!important;}';
     }
 
-    
+
     function layoutPickerPreviewFeedWidthCss() {
         const lp = '[data-grw-layout-picker-preview][data-layout^="feed_"]';
         const lpNested = lp + ' .grw-typo-root,' + lp + ' .grw-embed,' + lp + ' .grw-widget-shell,' +
             lp + ' .grw-mock,' + lp + ' .grw-preview-showcase,' + lp + ' .grw-preview-carousel';
-        
+
         return lp + '{display:block!important;container-type:inline-size!important;container-name:grw-widget!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;align-self:stretch!important;}' +
             lpNested + '{container-type:normal!important;container-name:none!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}' +
             lp + ' .grw-placement-shell{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;}' +
@@ -4743,7 +4967,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             layoutPickerPreviewGridCardCss();
     }
 
-    
+
     function layoutPickerPreviewGridCardCss() {
         const root = '[data-grw-layout-picker-preview][data-layout="feed_grid"],.wb-layout-card__mock[data-layout="feed_grid"],.grw-layout-card__mock[data-layout="feed_grid"]';
         const track = root + ' .grw-preview-showcase-track--examples,' +
@@ -4759,7 +4983,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             root + ' .grw-feed-review-card__footer{flex:0 0 auto!important;flex-shrink:0!important;}';
     }
 
-    
+
     function builderPreviewFeedPaddingCss() {
         const bp = '.wb-preview-root [data-wb-builder-preview][data-layout^="feed_"]';
         const padX = 'var(--grw-padding-left,var(--grw-padding-x,22px))';
@@ -4789,7 +5013,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         }).join(',');
     }
 
-    
+
     function marketingPreviewFeedWidthCss() {
         const mp = marketingMountSelector();
         return mp + '{container-type:inline-size!important;container-name:grw-widget!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}' +
@@ -4799,7 +5023,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             marketingMountDescendant('.grw-placement-shell .grw-widget') + ',' + marketingMountDescendant('.grw-placement-shell .grw-mock') + ',' + marketingMountDescendant('.grw-placement-shell .grw-widget-shell') + ',' + marketingMountDescendant('.grw-placement-shell .grw-preview-showcase') + ',' + marketingMountDescendant('.grw-placement-shell .grw-preview-carousel') + '{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}';
     }
 
-    
+
     function marketingPreviewFeedPaddingCss() {
         const feedShell = '.grw-widget:not(.grw-pill-chip.grw-sticker):not(.grw-badge):not(:has(>.grw-badge)):not(:has(>.grw-google-tracer.grw-badge)),.grw-widget-shell,.grw-mock.grw-preview-showcase,.grw-mock.grw-preview-carousel,.grw-mock.grw-widget-shell,.grw-mock.overflow-hidden:not(.grw-badge):not(.grw-pill-chip)';
         const shellWithHeader = feedShell.split(',').map(function (sel) {
@@ -4829,7 +5053,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         const padInnerY = 'var(--grw-gap-inner,6px)';
         return marketingMountSelector() + '{padding:0!important;}' +
             marketingMountDescendant(embedListOrCarousel) + '{padding:0!important;}' +
-            
+
             '[data-grw-marketing-preview][data-layout="feed_slider"] .grw-embed.grw-widget,' +
             '[data-grw-marketing-preview][data-layout="feed_slider"] .grw-embed,' +
             '[data-grw-marketing-preview][data-layout="feed_slider"] .grw-mock.grw-preview-showcase{padding-left:0!important;padding-right:0!important;}' +
@@ -4858,7 +5082,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             carouselSlide + '{padding-top:' + padInnerY + '!important;padding-bottom:' + padYBottom + '!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important;}';
     }
 
-    
+
     function builderPreviewMasonryCss() {
         const pickerMock = '.wb-layout-card__mock[data-layout="feed_masonry"],.grw-layout-card__mock[data-layout="feed_masonry"],.wb-layout-card__mock[data-layout="feed_grid"],.grw-layout-card__mock[data-layout="feed_grid"]';
         const pickerStage = pickerMock + ' [data-grw-layout-stage],' +
@@ -4868,7 +5092,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             pickerStage + '{container-type:inline-size!important;container-name:grw-widget!important;box-sizing:border-box!important;}';
     }
 
-    
+
     function builderPreviewLayoutPickerCss() {
         const card = '[data-layout="badge_card"]';
         const compact = '[data-layout="badge_compact"]';
@@ -4881,8 +5105,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             lp(card, '.grw-badge--rating-card:not(.grw-google-tracer)') + '{width:max-content!important;max-width:none!important;}' +
             lp(card, '.grw-google-tracer.grw-badge--rating-card') + '{width:max-content!important;max-width:none!important;min-width:max-content!important;}' +
             lp(compact, '.grw-typo-root') + ',' + lp(inline, '.grw-typo-root') + '{width:fit-content!important;max-width:none!important;min-width:max-content!important;}' +
-            lp('[data-layout="badge_avatar"]', '.grw-typo-root') + ',' + lp('[data-layout="badge_avatar"]', '.grw-placement-shell') + '{width:fit-content!important;max-width:none!important;min-width:max-content!important;}' +
-            lp('[data-layout="badge_avatar"]', '.grw-avatar-proof') + '{width:max-content!important;max-width:none!important;min-width:max-content!important;flex-shrink:0!important;}' +
+            lp('[data-layout="badge_avatar"]', '.grw-typo-root') + ',' + lp('[data-layout="badge_avatar"]', '.grw-placement-shell') + '{width:fit-content!important;max-width:100%!important;min-width:0!important;}' +
+            lp('[data-layout="badge_avatar"]', '.grw-avatar-proof') + '{width:max-content!important;max-width:100%!important;min-width:0!important;flex-shrink:0!important;}' +
             lp(compact, '.grw-badge.grw-badge--compact') + ',' + lp(inline, '.grw-badge.grw-badge--inline') + '{width:fit-content!important;max-width:none!important;min-width:max-content!important;flex-shrink:0!important;}' +
             lp(compact, '.grw-badge.grw-badge--compact .grw-badge-body') + ',' + lp(compact, '.grw-badge.grw-badge--compact .grw-badge-compact-body') + ',' + lp(inline, '.grw-badge.grw-badge--inline .grw-badge-body') + ',' + lp(inline, '.grw-badge.grw-badge--inline .grw-badge-inline-body') + '{min-width:max-content!important;width:max-content!important;flex:0 0 auto!important;flex-shrink:0!important;}' +
             lp(compact, '.grw-rating-label-v--short') + ',' + lp(inline, '.grw-rating-label-v--short') + '{display:inline!important;}' +
@@ -4905,7 +5129,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             lp(compact, '.grw-badge--compact .grw-badge-rating-row>.grw-badge-stars') + ',' +
             lp(compact, '.grw-badge--compact .grw-badge-rating-row>.grw-stars-with-count') + ',' +
             lp(compact, '.grw-badge--compact .grw-badge-rating-row>.grw-badge-count') + '{flex-shrink:0!important;white-space:nowrap!important;}' +
-            
+
             lp(compact, '.grw-badge--compact:not(.grw-badge-compact--labeled):not(.grw-google-tracer)') + '{padding:' + spacingShellPaddingValue() + '!important;gap:8px!important;}' +
             lp(compact, '.grw-badge--compact.grw-badge-compact--labeled:not(.grw-google-tracer)') + '{padding:' + spacingShellPaddingValue() + '!important;}' +
             lp(compact, '.grw-google-tracer.grw-badge.grw-badge--compact:not(.grw-badge-compact--labeled)') + '{display:inline-flex!important;align-items:center!important;}' +
@@ -4929,7 +5153,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             layoutPickerPreviewClickShieldCss();
     }
 
-    
+
     function layoutPickerPreviewTailwindFallbackCss() {
         const lpd = layoutPickerPreviewDescendant;
         const lpc = layoutCardPreviewDescendant;
@@ -4943,7 +5167,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             lpd('', '.text-left') + '{text-align:left!important;}' +
             lpd('', '.rounded-full') + '{border-radius:9999px!important;}' +
             lpd('', 'img.rounded-full') + '{border-radius:50%!important;object-fit:cover!important;aspect-ratio:1/1!important;flex-shrink:0!important;max-width:none!important;}' +
-            
+
             lpd('', '.w-3') + '{width:12px!important;}' + lpd('', '.h-3') + '{height:12px!important;}' +
             lpd('', '.w-4') + '{width:16px!important;}' + lpd('', '.h-4') + '{height:16px!important;}' +
             lpd('', '.w-7') + '{width:28px!important;}' + lpd('', '.h-7') + '{height:28px!important;}' +
@@ -4974,7 +5198,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-layout-card__preview--theme-light .grw-layout-card__mock .bg-white' + '{background:var(--grw-shell-bg,#fff)!important;}';
     }
 
-    
+
     function layoutPickerPreviewStickerCss() {
         const lpd = layoutPickerPreviewDescendant;
         const lpc = layoutCardPreviewDescendant;
@@ -4997,7 +5221,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-layout-card__preview:has([data-layout^="sticker_"]){overflow:visible!important;}';
     }
 
-    
+
     function layoutPickerPreviewFeedPaddingCss() {
         const lp = '[data-grw-layout-picker-preview][data-layout^="feed_"],.grw-layout-card__mock[data-layout^="feed_"]';
         const padX = 'var(--grw-padding-left,var(--grw-padding-x,22px))';
@@ -5016,7 +5240,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             lp + '[data-layout="feed_carousel"] .grw-preview-carousel-dots{padding:0 ' + padX + ' ' + padInnerY + '!important;}';
     }
 
-    
+
     function layoutPickerPreviewWidgetBgCss() {
         const lpc = layoutCardPreviewDescendant;
         const lpd = layoutPickerPreviewDescendant;
@@ -5114,14 +5338,14 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         [wrap, stage].forEach(function (el) {
             if (!el) return;
             el.scrollLeft = 0;
-            
+
         });
         const mount = (typeof window.getBuilderPreviewEl === 'function' ? window.getBuilderPreviewEl() : null)
             || document.querySelector('.wb-preview-root>[data-wb-builder-preview]');
         if (mount) mount.style.marginLeft = '';
     }
 
-    
+
     const AI_SUMMARY_STAR_GRADIENT = 'linear-gradient(135deg,#93C5FD 0%,#60A5FA 32%,#3B82F6 64%,#1D4ED8 100%)';
     const AI_SUMMARY_STAR_GRADIENT_DARK = 'linear-gradient(135deg,#DBEAFE 0%,#BFDBFE 30%,#93C5FD 62%,#60A5FA 100%)';
     const AI_SUMMARY_STAR_GRADIENT_DECL = '--grw-ai-star-gradient:' + AI_SUMMARY_STAR_GRADIENT + ';';
@@ -5130,7 +5354,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
     function aiSummaryStarColorOverride(opts) {
         const raw = String((opts && opts.ai_summary_star_color) || '').trim();
         if (!raw) return '';
-        
+
         return /^(?:#[0-9a-fA-F]{3,8}|rgba?\([\d\s.,%]+\))$/.test(raw) ? raw : '';
     }
 
@@ -5213,7 +5437,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-ai-summary-card--no-typing .grw-ai-summary-card__word{animation:none!important;opacity:1!important;filter:none!important;transform:none!important;}' +
             '.grw-masonry-columns .grw-ai-summary-card{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;display:block;width:100%;margin-bottom:var(--grw-gap-element,14px)!important;}' +
             '.grw-showcase-track>.grw-ai-summary-card{flex:0 0 auto;scroll-snap-align:start;}' +
-            
+
             '.grw-showcase-track--carousel>.grw-ai-summary-card,.grw-preview-showcase-track--carousel>.grw-ai-summary-card{width:var(--grw-slider-card-w,min(272px,78vw))!important;min-width:var(--grw-slider-card-w,min(272px,78vw))!important;max-width:var(--grw-slider-card-w,min(272px,78vw))!important;flex:0 0 var(--grw-slider-card-w,min(272px,78vw))!important;margin-bottom:0!important;align-self:stretch!important;height:auto!important;box-sizing:border-box!important;scroll-snap-align:start;}' +
             '.grw-showcase-track--carousel>.grw-ai-summary-card .grw-ai-summary-card__frame,.grw-preview-showcase-track--carousel>.grw-ai-summary-card .grw-ai-summary-card__frame{height:100%!important;display:flex!important;flex-direction:column!important;}' +
             '.grw-showcase-track--carousel>.grw-ai-summary-card .grw-ai-summary-card__inner,.grw-preview-showcase-track--carousel>.grw-ai-summary-card .grw-ai-summary-card__inner{flex:1 1 auto!important;height:100%!important;display:flex!important;flex-direction:column!important;}' +
@@ -5347,13 +5571,14 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-sticker-ribbon .grw-stars-with-count{align-items:baseline!important;flex-wrap:nowrap!important;white-space:nowrap!important;flex-shrink:0!important;}' +
             '.grw-pill-chip.grw-sticker .grw-stars-with-count{align-items:baseline!important;}' +
             '.grw-sticker-ribbon .grw-sticker-stars,.grw-sticker-ribbon .grw-badge-count{white-space:nowrap!important;flex-shrink:0!important;}' +
-            
+
             '.grw-google-tracer.grw-badge>.grw-google-tracer-inner{gap:var(--grw-gap-element,14px)!important;padding:' + spacingShellPaddingValue() + '!important;display:inline-flex!important;align-items:center!important;width:auto;min-width:max-content;max-width:100%;box-sizing:border-box;}' +
-            
+
             '.grw-google-tracer.grw-widget:not(.grw-badge):not(.grw-pill-chip)>.grw-google-tracer-inner,' +
             '.grw-google-tracer.grw-mock:not(.grw-badge):not(.grw-pill-chip)>.grw-google-tracer-inner,' +
             '.grw-google-tracer.grw-widget-shell>.grw-google-tracer-inner{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:0!important;gap:0!important;box-sizing:border-box!important;}' +
             googleTracerBorderCss() +
+            '.grw-placement-shell[data-grw-width-mode="auto"]>.grw-embed:is([data-grw-layout="badge_avatar"],[data-grw-layout="badge_inline_reviews"],[data-grw-layout="badge_micro_strip"]){max-width:100%!important;}' +
             '.grw-placement-shell[data-grw-width-mode="custom"]>.grw-embed,.grw-placement-shell[data-grw-width-mode="full"]>.grw-embed{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;display:block!important;}' +
             feedInnerShellStretchCss() +
             '.grw-placement-shell[data-grw-width-mode="custom"] .grw-pill-chip.grw-sticker.grw-pill-chip--ribbon,.grw-placement-shell[data-grw-width-mode="full"] .grw-pill-chip.grw-sticker.grw-pill-chip--ribbon{width:100%!important;max-width:100%!important;min-width:0!important;display:flex!important;}' +
@@ -5415,14 +5640,14 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             inlineBadgeResponsiveLogoCss() +
             '.grw-badge.grw-badge--compact:not(.grw-google-tracer){padding:' + spacingShellPaddingValue() + '!important;gap:var(--grw-gap-element,6px)!important;}' +
             '.grw-badge.grw-badge--compact.grw-badge-compact--labeled:not(.grw-google-tracer){padding:' + spacingShellPaddingValue() + '!important;}' +
-            
+
             '.grw-google-tracer.grw-badge.grw-badge--compact:not(.grw-badge-compact--labeled)>.grw-google-tracer-inner{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:var(--grw-gap-element,6px)!important;padding:' + spacingShellPaddingValue() + '!important;}' +
             '.grw-google-tracer.grw-badge.grw-badge--compact.grw-badge-compact--labeled>.grw-google-tracer-inner{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:' + spacingShellPaddingValue() + '!important;}' +
             
             '.grw-embed[data-grw-layout="badge_compact"],.grw-typo-root:has(>.grw-badge.grw-badge--compact),.grw-typo-root:has(>.grw-google-tracer.grw-badge--compact),' +
             '.wb-preview-root>[data-wb-builder-preview][data-layout="badge_compact"]:not([data-grw-layout-picker-preview]).grw-typo-root,.wb-preview-root>[data-wb-builder-preview][data-layout="badge_compact"]:not([data-grw-layout-picker-preview]).grw-embed,' +
             '[data-grw-marketing-preview][data-layout="badge_compact"] .grw-typo-root{padding:0!important;padding-top:0!important;padding-right:0!important;padding-bottom:0!important;padding-left:0!important;}' +
-            
+
             '.grw-embed[data-grw-layout="badge_compact"],.grw-typo-root:has(>.grw-badge.grw-badge--compact),.grw-typo-root:has(>.grw-google-tracer.grw-badge--compact),' +
             '.wb-preview-root>[data-wb-builder-preview][data-layout="badge_compact"]:not([data-grw-layout-picker-preview]).grw-typo-root,[data-grw-marketing-preview][data-layout="badge_compact"] .grw-typo-root' +
             '{display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:fit-content!important;max-width:100%!important;}' +
@@ -5432,7 +5657,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-embed[data-grw-layout="badge_compact"][data-grw-content-align="right"],.grw-typo-root[data-grw-content-align="right"]:has(>.grw-badge.grw-badge--compact),' +
             '.grw-typo-root[data-grw-content-align="right"]:has(>.grw-google-tracer.grw-badge--compact),' +
             '.wb-preview-root>[data-wb-builder-preview][data-layout="badge_compact"]:not([data-grw-layout-picker-preview]).grw-typo-root[data-grw-content-align="right"]{align-items:flex-end!important;}' +
-            
+
             '.grw-embed[data-grw-layout="badge_compact"]:has(>.grw-branding),' +
             '.grw-typo-root:has(>.grw-badge.grw-badge--compact):has(>.grw-branding),' +
             '.grw-typo-root:has(>.grw-google-tracer.grw-badge--compact):has(>.grw-branding),' +
@@ -5453,7 +5678,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             feedShellWithHeaderSelectors() + '{padding:0!important;padding-top:0!important;padding-right:0!important;padding-bottom:0!important;padding-left:0!important;}' +
             feedShellPaddingChildSelectors() + '{padding-left:var(--grw-padding-left,var(--grw-padding-x,22px))!important;padding-right:var(--grw-padding-right,var(--grw-padding-x,22px))!important;}' +
             mapSelectorList(feedShellWithHeaderSelectors(), '>.grw-masonry-columns') + '{padding-top:var(--grw-padding-top,var(--grw-padding-y,14px))!important;padding-bottom:var(--grw-padding-bottom,var(--grw-padding-y,14px))!important;margin-top:0!important;}' +
-            
+
             mapSelectorList(feedShellWithHeaderSelectors(), '>.grw-ai-summary-card') + '{padding-top:var(--grw-padding-top,var(--grw-padding-y,14px))!important;}' +
             mapSelectorList(feedShellWithHeaderSelectors(), '>.grw-preview-carousel-body') + ',' +
             mapSelectorList(feedShellWithHeaderSelectors(), '>.grw-preview-showcase-body') + ',' +
@@ -5465,7 +5690,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-grid-header,.grw-masonry-header{padding:0 0 var(--grw-gap-section,20px)!important;margin-bottom:var(--grw-gap-section,20px)!important;}' +
             '.grw-header-row{gap:var(--grw-gap-section,20px)!important;}' +
             '.grw-reviews-stack{display:flex!important;flex-direction:column!important;gap:var(--grw-gap-element,14px)!important;}' +
-            aiSummaryCardCss() +
+            aiSummaryCardCss() + aiSummaryReferenceCss() +
             '.grw-reviews-stack--list{gap:var(--grw-gap-element,14px)!important;}' +
             '.grw-list-review-item{padding:var(--grw-review-card-pad,18px)0!important;border-bottom:1px solid rgba(15,23,42,.08)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;}' +
             '.grw-list-review__layout{display:grid!important;grid-template-columns:1fr;align-items:center;justify-items:start;text-align:left;column-gap:12px;min-width:0;row-gap:10px!important;}' +
@@ -5503,7 +5728,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-feed-header,.grw-widget-shell>.grw-feed-header,.grw-mock.grw-preview-carousel>.grw-feed-header,.grw-mock.grw-preview-showcase>.grw-feed-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:' + spacingFeedHeaderPaddingValue() + '!important;box-sizing:border-box!important;}' +
             '.grw-feed-header{gap:var(--grw-gap-section,16px);}' +
             '.grw-feed-header__cluster{display:flex;align-items:center;gap:var(--grw-gap-element,12px);min-width:0;flex:1;}' +
-            
+
             '.grw-feed-header__text{min-width:0;display:flex;flex-direction:column;justify-content:center;align-self:center;}' +
             '.grw-feed-header__logo{display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:visible;line-height:0;align-self:center;}' +
             '.grw-google-wordmark,.grw-google-mark-wrap,.grw-google-mark,[data-grw-google-logo-slot]{overflow:visible!important;line-height:0;}' +
@@ -5564,7 +5789,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-list-review-item.grw-list-review__layout{row-gap:10px!important;}' +
             '.grw-theme-light .grw-review-card,.grw-theme-light .grw-preview-showcase-card,.grw-theme-light .grw-feed-review-card,.grw-theme-light .grw-grid-card,.grw-theme-light .grw-masonry-item{border:1px solid rgba(15,23,42,.06)!important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07)!important;background:var(--grw-feed-card-bg,#fff)!important;}' +
             '.grw-theme-dark .grw-review-card,.grw-theme-dark .grw-preview-showcase-card,.grw-theme-dark .grw-feed-review-card,.grw-theme-dark .grw-grid-card,.grw-theme-dark .grw-masonry-item,.grw-theme-dark .grw-showcase-card{border:1px solid rgba(255,255,255,.09)!important;box-shadow:0 2px 20px rgba(0,0,0,.32)!important;background:var(--grw-feed-card-bg,#222838)!important;}' +
-            
+
             '.grw-no-widget-border .grw-feed-review-card,.grw-no-widget-border .grw-review-card,.grw-no-widget-border .grw-preview-showcase-card,.grw-no-widget-border .grw-grid-card,.grw-no-widget-border .grw-masonry-item,.grw-no-widget-border .grw-list-review,.grw-no-widget-border .grw-showcase-card,' +
             '.grw-theme-light.grw-no-widget-border .grw-feed-review-card,.grw-theme-light.grw-no-widget-border .grw-review-card,.grw-theme-light.grw-no-widget-border .grw-preview-showcase-card,.grw-theme-light.grw-no-widget-border .grw-grid-card,.grw-theme-light.grw-no-widget-border .grw-masonry-item,' +
             '.grw-theme-dark.grw-no-widget-border .grw-feed-review-card,.grw-theme-dark.grw-no-widget-border .grw-review-card,.grw-theme-dark.grw-no-widget-border .grw-preview-showcase-card,.grw-theme-dark.grw-no-widget-border .grw-grid-card,.grw-theme-dark.grw-no-widget-border .grw-masonry-item,.grw-theme-dark.grw-no-widget-border .grw-showcase-card{border:none!important;border-width:0!important;}' +
@@ -5763,7 +5988,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             '.grw-mini-slider,' +
             '.wb-preview-root [data-wb-builder-preview][data-layout="feed_mini_slider"]';
         const token = '--grw-arrow-size:40px;--grw-arrow-gap:8px;--grw-arrow-inset:8px;--grw-arrow-clearance:56px;';
-        const classicToken = '--grw-arrow-size:36px;--grw-arrow-gap:0px;--grw-arrow-inset:-18px;--grw-arrow-clearance:0px;';
+        const classicToken = '--grw-arrow-size:36px;--grw-arrow-gap:0px;--grw-arrow-inset:0px;--grw-arrow-clearance:36px;';
         const miniToken = '--grw-arrow-size:32px;--grw-arrow-gap:8px;--grw-arrow-inset:0px;--grw-arrow-clearance:40px;';
         const carouselBody =
             mapSelectorList(feedShellWithHeaderSelectors(), '>.grw-preview-carousel-body') + ',' +
@@ -5804,8 +6029,8 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         );
         return '' +
             carouselRoots + '{' + token + '}' +
-            
-            
+
+
             '@container grw-widget (max-width:480px){' + carouselRoots + '{--grw-arrow-size:32px;--grw-arrow-inset:4px;--grw-arrow-clearance:36px;}}' +
             '@container grw-widget (max-width:360px){' + carouselRoots + '{--grw-arrow-size:28px;--grw-arrow-inset:4px;--grw-arrow-clearance:28px;}}' +
             carouselBody + '{box-sizing:border-box!important;padding-left:max(var(--grw-padding-left,var(--grw-padding-x,22px)),var(--grw-arrow-clearance,56px))!important;padding-right:max(var(--grw-padding-right,var(--grw-padding-x,22px)),var(--grw-arrow-clearance,56px))!important;}' +
@@ -5819,10 +6044,10 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
             classicRoots + '{' + classicToken + '}' +
             '.grw-classic-carousel-nav{display:block;position:relative;}' +
             '.grw-classic-carousel-viewport{box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;}' +
-            '.grw-classic-carousel-track{padding-left:0!important;padding-right:0!important;scroll-padding-inline:0;}' +
+            '.grw-classic-carousel-track{padding-inline:var(--grw-arrow-clearance,36px)!important;scroll-padding-inline:var(--grw-arrow-clearance,36px);}' +
             '.grw-classic-carousel-prev,.grw-classic-carousel-next{position:absolute!important;top:50%!important;transform:translateY(-50%)!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;}' +
-            '.grw-classic-carousel-prev{left:-18px!important;}' +
-            '.grw-classic-carousel-next{right:-18px!important;left:auto!important;}' +
+            '.grw-classic-carousel-prev{left:0!important;}' +
+            '.grw-classic-carousel-next{right:0!important;left:auto!important;}' +
             '[data-grw-marketing-preview][data-layout="feed_carousel"] .grw-preview-carousel-slide{padding-left:0!important;padding-right:0!important;}' +
             '[data-grw-marketing-preview][data-layout="feed_carousel"][data-preview-variant="gallery"] .grw-preview-carousel-slide{padding-left:2rem!important;padding-right:2rem!important;}' +
             marketingCarouselBody + ',' +
@@ -6157,6 +6382,13 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
   }
 
 
+    function carouselPaginationTouchCss() {
+        const selector = ':is(.grw-preview-carousel-dots,.grw-carousel-dots)';
+        const rules = selector + '{gap:0!important;flex-wrap:wrap!important;}' +
+            selector + '>button:nth-child(n),' + '.grw-typo-root .grw-slider-v2[data-slider-controls="1"] ' + selector + '>button:nth-child(n){width:max(24px,var(--grw-slider-dot-size,8px))!important;height:max(24px,var(--grw-slider-dot-size,8px))!important;min-width:24px!important;min-height:24px!important;max-width:none!important;max-height:none!important;padding:max(0px,calc((24px - var(--grw-slider-dot-size,8px))/2))!important;background-clip:content-box!important;}';
+        return '@media(max-width:480px){' + rules + '}@container grw-widget (max-width:480px){' + rules + '}';
+    }
+
     function carouselPaginationDotButtonCss() {
         return 'width:8px!important;height:8px!important;min-width:8px!important;min-height:8px!important;max-width:8px!important;max-height:8px!important;padding:0!important;margin:0!important;border:0!important;border-radius:9999px!important;line-height:0!important;box-shadow:none!important;appearance:none!important;-webkit-appearance:none!important;flex-shrink:0!important;box-sizing:border-box!important;display:block!important;font-size:0!important;overflow:hidden!important;';
     }
@@ -6223,6 +6455,13 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
 
     function googleLogoDimensions(opts, defaultSvgPx, defaultBoxPx) {
         const svgPx = resolvedGoogleLogoSvgPx(opts, defaultSvgPx);
+        if ((usesCurrentBuilderAppearance(opts, 2) || usesBuilderAuditAppearance(opts))) {
+            if (googleLogoStyleOpt(opts) === 'full') {
+                const width = Math.max(GRW_GOOGLE_LOGO_WORDMARK_WIDTH_MIN, Math.min(GRW_GOOGLE_LOGO_WORDMARK_WIDTH_MAX, Math.round(svgPx * GRW_GOOGLE_WORDMARK_ASPECT)));
+                return {svgPx:svgPx,svgWidth:width,svgHeight:svgPx,box:width+'px',boxHeight:svgPx+'px',isFull:true,inlineBadge:badgeStyleFromLayout(opts.layout)==='inline'};
+            }
+            return {svgPx:svgPx,box:svgPx+'px',isFull:false};
+        }
         if (googleLogoStyleOpt(opts) === 'full') {
             const svgHeight = svgPx;
             const svgWidth = Math.max(GRW_GOOGLE_LOGO_WORDMARK_WIDTH_MIN, Math.min(GRW_GOOGLE_LOGO_WORDMARK_WIDTH_MAX, Math.round(svgHeight * GRW_GOOGLE_WORDMARK_ASPECT)));
@@ -6417,8 +6656,17 @@ function stickerTagTracerInnerBottomRadiusCss(){
 const w='var(--grw-tracer-width,var(--grw-widget-border-width,3px))';return 'calc(20px - '+w+')';}
 function stickerTagTracerShellCss(){
 const tagTracer='.grw-google-tracer.grw-pill-chip.grw-sticker:not(.grw-pill-chip--ribbon):has(>.grw-google-tracer-inner>.grw-sticker-tag)';const inner=tagTracer+'>.grw-google-tracer-inner';const tag=inner+'>.grw-sticker-tag';const outer=stickerTagOuterRadiusCss();const innerR=stickerTagTracerInnerRadiusCss();const topR=stickerTagTracerInnerTopRadiusCss();const bottomR=stickerTagTracerInnerBottomRadiusCss();return tagTracer+'{border-radius:'+outer+'!important;}'+inner+'{border-radius:'+innerR+'!important;overflow:hidden!important;background:transparent!important;}'+tag+'{border-radius:inherit!important;background:transparent!important;}'+tag+'>.grw-sticker-tag__header{border-top-left-radius:'+topR+'!important;border-top-right-radius:'+topR+'!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;overflow:hidden!important;}'+tag+'>.grw-sticker-tag__body{border-bottom-left-radius:'+bottomR+'!important;border-bottom-right-radius:'+bottomR+'!important;border-top-left-radius:0!important;border-top-right-radius:0!important;overflow:hidden!important;}';}
+function usesCurrentBuilderAppearance(opts,revision){
+return !!(opts &&(opts.builderPreview || opts.marketingPreview || Number(opts.builder_appearance_revision)>=(revision || 1)));}
+function usesSvgCtaArrows(opts){
+return usesCurrentBuilderAppearance(opts,14)|| !!(opts && opts.layoutPickerPreview);}
+function ctaArrowHtml(opts){
+const arrow=usesSvgCtaArrows(opts)? '<svg class="grw-cta-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-.125em;width:1em;height:1em;flex:0 0 auto;"><path d="M7 17 17 7M7 7h10v10"></path></svg>'
+: '↗';return '<span aria-hidden="true">'+arrow+'</span>';}
+function usesBuilderAuditAppearance(opts){
+return usesCurrentBuilderAppearance(opts,13)|| !!(opts && opts.layoutPickerPreview);}
 function googleTracerBorderCss(){
-return '.grw-google-tracer.grw-badge>.grw-google-tracer-inner,.grw-google-tracer.grw-widget>.grw-google-tracer-inner{'+'border-radius:var(--grw-google-tracer-inner-radius,calc(var(--grw-widget-border-radius,16px) - var(--grw-tracer-width,var(--grw-widget-border-width,3px))))!important;'+'overflow:hidden!important;'+'}';}
+return '.grw-google-tracer--hollow{isolation:isolate;background:none!important;animation:none!important;}'+".grw-google-tracer--hollow::before{content:'';position:absolute;inset:0;box-sizing:border-box;border-radius:inherit;padding:var(--grw-tracer-width,var(--grw-widget-border-width,3px));background:linear-gradient(90deg,#4285F4 0%,#34A853 22%,#FBBC04 44%,#EA4335 66%,#4285F4 88%,#34A853 100%);background-size:220% 100%;animation:grw-google-tracer-shimmer 3s ease-in-out infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:-1;}"+'@media(prefers-reduced-motion:reduce){.grw-google-tracer--hollow::before{animation:none;}}'+'.grw-google-tracer.grw-badge>.grw-google-tracer-inner,.grw-google-tracer.grw-widget>.grw-google-tracer-inner{'+'border-radius:var(--grw-google-tracer-inner-radius,calc(var(--grw-widget-border-radius,16px) - var(--grw-tracer-width,var(--grw-widget-border-width,3px))))!important;'+'overflow:hidden!important;'+'}';}
 function feedShellBorderRadiusCss(){
 const r='var(--grw-widget-border-radius,18px)';const innerR='var(--grw-google-tracer-inner-radius,calc(var(--grw-widget-border-radius,16px) - var(--grw-tracer-width,var(--grw-widget-border-width,3px))))';const shells='.grw-widget:not(.grw-pill-chip.grw-sticker):not(.grw-badge):not(:has(>.grw-badge)):not(:has(>.grw-google-tracer.grw-badge)):not([data-grw-layout="badge_review_request"]):not([data-grw-layout="badge_reviews_button"]),.grw-widget-shell,'+'.grw-mock.grw-preview-showcase,.grw-mock.grw-preview-carousel,.grw-mock.grw-widget-shell,'+'.grw-mock.overflow-hidden:not(.grw-badge):not(.grw-pill-chip)';const shellsHas=shells.split(',').map(function(sel){
 return sel.trim()+':has(>.grw-feed-header)';}).join(',');const shellsNo=shells.split(',').map(function(sel){
@@ -6439,7 +6687,7 @@ return String(extraStyle || '').replace(/\bbackground(?:-color)?\s*:\s*[^;]+;?/g
 function wrapGoogleTracerShell(tag,className,outerExtraStyle,innerStyle,innerHtml,opts,defaultRadius,extraAttrs){
 extraAttrs=extraAttrs || '';if(!isGoogleTracerBorder(opts)){
 return '<'+tag+extraAttrs+(className ? ' class="' + className + '"' : '')+' style="' + outerExtraStyle + innerStyle + '">'+innerHtml+'</'+tag+'>';}
-injectGoogleTracerStyles();const tracerW=googleTracerWidth(opts);const outerR=googleTracerOuterRadius(opts,defaultRadius || '16px');const innerR=googleTracerInnerRadiusShorthand(outerR,tracerW);const split=googleTracerSplitShellClass(className);const tracerOuter='--grw-tracer-width:'+tracerW+';--grw-google-tracer-inner-radius:'+innerR+';--grw-google-tracer-outer-radius:'+outerR+';border-radius:'+outerR+';border:none;overflow:hidden;box-sizing:border-box;'+googleTracerStripOuterBackground(outerExtraStyle);const tracerInner='border:none;border-radius:var(--grw-google-tracer-inner-radius,'+innerR+');box-sizing:border-box;overflow:hidden;'+innerStyle;const outerCls=((split.outer ? split.outer+' ' : '')+'grw-google-tracer').trim();const innerCls=('grw-google-tracer-inner'+(split.innerChrome ? ' '+split.innerChrome : '')).trim();return '<'+tag+extraAttrs+' class="' + outerCls + '" style="' + tracerOuter + '">'+'<span class="' + innerCls + '" style="' + tracerInner + '">'+innerHtml+'</span></'+tag+'>';}
+injectGoogleTracerStyles();const tracerW=googleTracerWidth(opts);const outerR=googleTracerOuterRadius(opts,defaultRadius || '16px');const innerR=googleTracerInnerRadiusShorthand(outerR,tracerW);const split=googleTracerSplitShellClass(className);const tracerOuter='--grw-tracer-width:'+tracerW+';--grw-google-tracer-inner-radius:'+innerR+';--grw-google-tracer-outer-radius:'+outerR+';border-radius:'+outerR+';border:none;overflow:hidden;box-sizing:border-box;'+googleTracerStripOuterBackground(outerExtraStyle);const tracerInner='border:none;border-radius:var(--grw-google-tracer-inner-radius,'+innerR+');box-sizing:border-box;overflow:hidden;'+innerStyle;const outerCls=((split.outer ? split.outer+' ' : '')+'grw-google-tracer'+(usesCurrentBuilderAppearance(opts)? ' grw-google-tracer--hollow' : '')).trim();const innerCls=('grw-google-tracer-inner'+(split.innerChrome ? ' '+split.innerChrome : '')).trim();return '<'+tag+extraAttrs+' class="' + outerCls + '" style="' + tracerOuter + '">'+'<span class="' + innerCls + '" style="' + tracerInner + '">'+innerHtml+'</span></'+tag+'>';}
 function widgetShellStyle(opts,theme){
 const vars=widgetChromeCssVariables(opts,theme);const t=tokensFromOpts(Object.assign({ theme: theme ||(opts && opts.theme)},opts || {}));const widgetBg=shellBgOverride(opts)|| optionalHexOverride(opts,'widget_bg_color');const widgetBgResolved=widgetBg ||(t.dark ? '#12141c' : '#fff');if(isGoogleTracerBorder(opts)){
 return vars+'border:none;background:'+widgetBgResolved+';';}
@@ -6477,14 +6725,14 @@ return badgeStyleOpt(opts)==='inline' && googleLogoStyleOpt(opts)==='full';}
 function inlineBadgeResponsiveLogoCss(){
 return '.grw-google-logo-responsive{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;}'+'.grw-google-logo-responsive__wordmark,.grw-google-logo-responsive__icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;}'+'@media(min-width:1024px){.grw-google-logo-responsive__wordmark{display:inline-flex!important;}.grw-google-logo-responsive__icon{display:none!important;}}'+'@media(max-width:1023px){.grw-google-logo-responsive__wordmark{display:none!important;}.grw-google-logo-responsive__icon{display:inline-flex!important;}}';}
 function googleLogoSlotHtml(opts,t,svgInner,defaultSvgPx,defaultBoxPx){
-const dims=googleLogoDimensions(opts,defaultSvgPx || 22,defaultBoxPx || '40px');const chrome=googleLogoChrome(opts,t,dims);const svg=googleLogoSvgSized(svgInner || googleMarkSvgInner(opts),dims);let markInnerStyle='display:flex;align-items:center;justify-content:center;line-height:1;';if(chrome.borderInset>0){
+const current=usesCurrentBuilderAppearance(opts,2)|| usesBuilderAuditAppearance(opts);const dims=googleLogoDimensions(opts,defaultSvgPx || 22,defaultBoxPx || '40px');const chrome=googleLogoChrome(opts,t,dims);const svg=googleLogoSvgSized(svgInner || googleMarkSvgInner(opts),dims);let markInnerStyle='display:flex;align-items:center;justify-content:center;line-height:1;';if(chrome.borderInset>0){
 markInnerStyle+='padding:'+chrome.borderInset+'px;';}
-const markInner='<span class="grw-google-mark' + (dims.isFull ? ' grw-google-wordmark' : '') + '" data-grw-google-mark="1" style="' + markInnerStyle + '">'+svg+'</span>';if(!chrome.showBg && !chrome.showBorder)return markInner;const boxStyle=googleLogoExpandedBoxStyle(dims,chrome);const background=chrome.showBg ? chrome.bg : chrome.ringBg;let wrapStyle='display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;margin:0;'+boxStyle+'border-radius:'+chrome.radius+';background:'+background+';';if(chrome.bgPadding>0){
+const markInner='<span class="grw-google-mark' + (dims.isFull ? ' grw-google-wordmark' : '') + '" data-grw-google-mark="1" style="' + markInnerStyle + '">'+svg+'</span>';if(!chrome.showBg && !chrome.showBorder && !current)return markInner;const boxStyle=googleLogoExpandedBoxStyle(dims,chrome);const background=chrome.showBg ? chrome.bg :(current ? 'transparent' : chrome.ringBg);let wrapStyle=(current ? 'box-sizing:border-box;' : '')+'display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;margin:0;'+boxStyle+'border-radius:'+chrome.radius+';background:'+background+';';if(chrome.bgPadding>0){
 wrapStyle+='padding:'+chrome.bgPadding+'px;';} else {
 wrapStyle+='padding:0;';}
 if(chrome.showBorder){
 wrapStyle+='box-shadow:inset 0 0 0 '+chrome.borderPx+'px '+chrome.borderColor+';';}
-return '<span class="grw-google-mark-wrap flex items-center justify-center shrink-0' + (dims.isFull ? ' grw-google-wordmark' : '') + '" data-grw-google-mark-wrap="1" style="' + wrapStyle + '">'+markInner+'</span>';}
+return '<span class="grw-google-mark-wrap flex items-center justify-center shrink-0' + (dims.isFull ? ' grw-google-wordmark' : '') + '" data-grw-google-mark-wrap="1"'+(current ? ' data-grw-current-logo="1" data-grw-spacing="logo"' : '')+' style="' + wrapStyle + '">'+markInner+'</span>';}
 function googleLogoHtml(opts,t,svgInner,defaultSvgPx,defaultBoxPx){
 if(inlineBadgeLogoResponsive(opts)){
 const wordmarkHtml=googleLogoSlotHtml(opts,t,svgInner,defaultSvgPx,defaultBoxPx);const iconOpts=Object.assign({},opts,{ google_logo_style: 'icon' });const iconHtml=googleLogoSlotHtml(iconOpts,t,googleMarkSvgInner(iconOpts,'w-5 h-5'),defaultSvgPx,defaultBoxPx);return '<span class="grw-google-logo-responsive" data-grw-inline-badge-logo="1">'+'<span class="grw-google-logo-responsive__wordmark">'+wordmarkHtml+'</span>'+'<span class="grw-google-logo-responsive__icon">'+iconHtml+'</span>'+'</span>';}
@@ -6505,8 +6753,11 @@ function badgeAlignWrap(html){
 return html;}
 function ensurePreviewGoogleFont(opts){
 opts=opts || {};if(opts.font_source==='inherit')return;const builderCanvas=!!(opts.builderPreview && !opts.layoutPickerPreview);if(!builderCanvas && document.body && document.body.classList.contains('marketing-site'))return;const slug=normalizeFontPreset(opts.font_family_preset);if(slug==='system-ui' || previewGoogleFontsLoaded[slug])return;const family=GOOGLE_FONT_FAMILIES[slug];if(!family)return;previewGoogleFontsLoaded[slug]=true;const link=document.createElement('link');link.rel='stylesheet';link.href='https://fonts.googleapis.com/css2?family='+family+'&display=swap';L.attribute(link,'data-grw-preview-font',slug,opts);document.head.appendChild(link);}
+function injectAuditGeometryStyles(){
+if(typeof document==='undefined' || !document.head || document.querySelector('style[data-grw-audit-geometry]'))return;const style=document.createElement('style');style.setAttribute('data-grw-audit-geometry','1');const shell='[data-grw-audit-geometry]:is(#grw-audit-geometry,.grw-placement-shell)';style.textContent=[
+shell+' :is(.grw-pp-widget,.grw-mosaic,.grw-preview-classic-carousel:not(.grw-google-tracer),.grw-preview-classic-carousel.grw-google-tracer > .grw-google-tracer-inner){background:var(--grw-shell-bg,transparent)!important;}',shell+' .grw-mosaic{border-radius:var(--grw-widget-border-radius,18px);}',shell+' .grw-typo-root{min-width:0!important;box-sizing:border-box;}',shell+' :is(.grw-badge.grw-badge--inline:not(.grw-google-tracer),.grw-badge.grw-badge--inline.grw-google-tracer > .grw-google-tracer-inner,.grw-badge.grw-badge--rating-card:not(.grw-google-tracer),.grw-badge.grw-badge--rating-card.grw-google-tracer > .grw-google-tracer-inner){flex-wrap:wrap!important;}',shell+' :is(.grw-badge-card-body,.grw-badge-inline-body,.grw-badge-compact-body,.grw-avatar-proof-copy,.grw-sticker-ribbon__content){min-width:0!important;max-width:100%!important;flex:0 1 auto!important;}',shell+' :is(.grw-badge-inline-body,.grw-badge-rating-row,.grw-badge-card-score,.grw-stars-with-count,.grw-avatar-proof-scoreline,.grw-avatar-proof-rating,.grw-avatar-total,.grw-avatar-faces,.grw-compact-meta,.grw-stacked-scoreline){min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;}',shell+' .grw-avatar-proof-copy{grid-template-columns:minmax(0,1fr);}',shell+' :is(.grw-badge-label,.grw-badge-count,.grw-compact-meta,.grw-stars-count-inline,.grw-avatar-total,.grw-sticker-ribbon__count,.grw-sticker-tag__count,.grw-sticker-pill__count,.grw-sticker-pill__count > span,.grw-btn-label){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere;flex-shrink:1!important;}',shell+' :is(.grw-avatar-proof,.grw-compact-badge,.grw-sticker-shape,.grw-sticker-shape > .grw-google-tracer-inner){box-sizing:border-box;min-width:0!important;max-width:100%!important;}',shell+'[data-grw-width-mode="custom"]:has([data-grw-layout="sticker_ribbon"]){display:block!important;min-width:0!important;}',shell+'[data-grw-width-mode="custom"] > [data-grw-layout="sticker_ribbon"]{display:block!important;width:100%!important;}',shell+' :is(.grw-badge-content-cluster,.grw-sticker-ribbon__body,.grw-sticker-ribbon__cluster,.grw-sticker-ribbon__rating-row,.grw-sticker-pill__rating-row){min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;flex-shrink:1!important;}',shell+' :is(.grw-badge-card-body,.grw-badge-inline-body,.grw-badge-card-score,.grw-badge-content-cluster,.grw-mini-slider-bottom){display:flex!important;}',shell+' :is(.grw-expanded-order-flow,.grw-published-order-flow).grw-compact-badge:not(.grw-compact-badge--stacked){display:inline-flex!important;flex-wrap:wrap!important;white-space:normal!important;}',shell+' [data-grw-layout="feed_classic_carousel"]{container:grw-audit-classic-carousel / inline-size;}',shell+' :is(.grw-lf .lf-person,.grw-classic-carousel-card__identity,.grw-mini-slider-bottom){min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;}',shell+' :is(.grw-lf .lf-person > span,.grw-lf .lf-person .grw-review-date,.grw-classic-carousel-card__date,.grw-classic-carousel-card__name,.grw-mini-slider-name,.grw-sticker-pill__label,.grw-sticker-ribbon__label){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere;}','@container grw-widget (max-width:280px){'+shell+' .grw-mini-slider-review{padding-inline:clamp(6px,4cqi,18px);}'+shell+' :is(.grw-mini-slider,.lf-classic-body){grid-template-columns:minmax(0,max-content) minmax(0,1fr) minmax(0,max-content)!important;}'+'}',shell+' :is(.grw-mini-slider-arrow,.lf-classic-body > .lf-arrow){max-width:100%!important;padding:0!important;justify-self:center;}',shell+' .lf-feed-header :is(.lf-source,.lf-source > div,.lf-source > div > span){min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;}','@container grw-audit-classic-carousel (max-width:380px){'+shell+' :is(.grw-preview-classic-carousel,.grw-preview-classic-carousel.grw-google-tracer > .grw-google-tracer-inner){flex-direction:column!important;align-items:stretch!important;gap:14px!important;}'+shell+' .grw-preview-classic-carousel :is(.lf-feed-header,.grw-classic-carousel-badge,.lf-source,.lf-source > div,.lf-source > div > span){width:100%!important;max-width:100%!important;min-width:0!important;flex-wrap:wrap!important;}'+shell+' .grw-preview-classic-carousel :is(.lf-feed-title,.lf-feed-count,.lf-primary){white-space:normal!important;max-width:100%!important;}'+'}',].join('');document.head.appendChild(style);}
 function wrapTypoRoot(html,opts,theme,className){
-const layout=migrateLayoutOpt((opts && opts.layout)|| '',opts);const mode=resolvedWidgetWidthMode(opts,layout);const shellStyle=widgetPlacementShellStyle(opts,layout);const intrinsicFamily=isIntrinsicLayoutFamily(layout);const minWidthClass=(opts && opts.builderPreview && intrinsicFamily)? '' : ' min-w-0';const innerCls='grw-embed grw-widget grw-widget-root grw-typo-root'+minWidthClass+widgetChromeExtraClass(opts)+(className ? ' '+className : '');const innerStyle=typographyCssVariables(opts,theme)+';'+widgetChromeCssVariables(opts,theme)+';'+embedTypoRootBorderStyle(opts)+widgetInnerEmbedWidthStyle(opts,layout)+typoFontFamilyDecl(opts)+'font-family:var(--grw-font-family);';const layoutAttr=layout ? ' data-grw-layout="' + esc(layout) + '"' : '';const displayMode=isFloatingDisplayMode(opts)? 'floating' : 'inline';return '<div class="grw-placement-shell" data-grw-width-mode="' + esc(mode) + '" data-grw-display-mode="' + esc(displayMode) + '"'+widgetFloatHideMobileShellAttr(opts)+' style="' + shellStyle + '">'+'<div class="' + innerCls + '" data-grw-preview-theme="' + esc(theme || (opts && opts.theme) || 'light') + '"'+layoutAttr+contentAlignAttr(opts,layout)+' style="' + innerStyle + '">'+html+'</div></div>';}
+const auditGeometry=usesBuilderAuditAppearance(opts);if(auditGeometry)injectAuditGeometryStyles();const layout=migrateLayoutOpt((opts && opts.layout)|| '',opts);const mode=resolvedWidgetWidthMode(opts,layout);const shellStyle=widgetPlacementShellStyle(opts,layout);const intrinsicFamily=isIntrinsicLayoutFamily(layout);const minWidthClass=(opts && opts.builderPreview && intrinsicFamily)? '' : ' min-w-0';const innerCls='grw-embed grw-widget grw-widget-root grw-typo-root'+minWidthClass+widgetChromeExtraClass(opts)+(className ? ' '+className : '');const innerStyle=typographyCssVariables(opts,theme)+';'+widgetChromeCssVariables(opts,theme)+';'+embedTypoRootBorderStyle(opts)+widgetInnerEmbedWidthStyle(opts,layout)+typoFontFamilyDecl(opts)+'font-family:var(--grw-font-family);';const layoutAttr=layout ? ' data-grw-layout="' + esc(layout) + '"' : '';const displayMode=isFloatingDisplayMode(opts)? 'floating' : 'inline';return '<div class="grw-placement-shell"'+(auditGeometry ? ' data-grw-audit-geometry="1"' : '')+' data-grw-width-mode="' + esc(mode) + '" data-grw-display-mode="' + esc(displayMode) + '"'+widgetFloatHideMobileShellAttr(opts)+' style="' + shellStyle + '">'+'<div class="' + innerCls + '" data-grw-preview-theme="' + esc(theme || (opts && opts.theme) || 'light') + '"'+layoutAttr+contentAlignAttr(opts,layout)+' style="' + innerStyle + '">'+html+'</div></div>';}
 function tokensFromOpts(opts){
 const theme=(opts && opts.theme)|| 'light';return themeTokens(theme,primaryColorFromOpts(opts),starColorFromOpts(opts),opts);}
 const REVIEW_COUNT_LABEL_PRESETS={
@@ -6625,7 +6876,7 @@ starsBlock: multicolourBlock,countBlock: showStickerCount
 : '',};}
 if(showStickerCount &&(isShortReviewCountFormat(opts)|| typoProfile==='ribbon')){
 return {
-starsBlock: '<span class="grw-stars-with-count"'+(starsLineStyle ? ' style="' + starsLineStyle + '"' : '')+'>'+starsInner+'<span class="' + inlineCountClass + '" style="' + countStyle(countExtraStyle, countColor) + '">'+reviewCountText+'</span></span>',countBlock: '',};}
+starsBlock: '<span class="grw-stars-with-count"'+(starsLineStyle ? ' style="' + starsLineStyle + '"' : '')+'>'+(usesBuilderAuditAppearance(opts)? '<span class="grw-sticker-stars">'+starsInner+'</span>' : starsInner)+'<span class="' + inlineCountClass + '" style="' + countStyle(countExtraStyle, countColor) + '">'+reviewCountText+'</span></span>',countBlock: '',};}
 return {
 starsBlock: starsInner ? '<span class="grw-sticker-stars" style="' + (starsLineStyle || '') + '">'+starsInner+'</span>' : '',countBlock: showStickerCount
 ? '<span'+countClassAttr+' style="' + countStyle(countExtraStyle, countColor) + '">'+reviewCountText+'</span>'
@@ -6670,11 +6921,13 @@ const resolved=resolveStarColorFromOpts(opts);if(resolved.multicolour)return '';
 ? 'text-shadow:0 1px 2px rgba(0,0,0,.35);'
 : 'text-shadow:0 1px 0 rgba(15,23,42,.08);';return '--grw-star-px:'+px+'px;color:'+starColor+';font-size:'+px+'px!important;letter-spacing:1px;line-height:1;'+starShadow;}
 function stickerGoogleWordmarkHtml(opts,defaultHeightPx){
+if(usesBuilderAuditAppearance(opts)){
+const wordmark=Object.assign({},opts,{ google_logo_style: 'full' });return googleLogoSlotHtml(wordmark,tokensFromOpts(wordmark),googleWordmarkSvgInner(wordmark),defaultHeightPx || 14);}
 const height=resolvedGoogleLogoSvgPx(opts,defaultHeightPx || 14);const width=Math.max(48,Math.min(160,Math.round(height*GRW_GOOGLE_WORDMARK_ASPECT)));const dims={ svgPx: height,svgWidth: width,svgHeight: height,isFull: true };return googleLogoSvgSized(googleWordmarkSvgInner(opts),dims);}
 function stickerGoogleIconHtml(opts,defaultPx){
 const px=resolvedGoogleLogoSvgPx(opts,defaultPx || 14);return googleLogoSvgSized(googleIconSvgInner(opts,'w-4 h-4'),{ svgPx: px,isFull: false });}
 function stickerGoogleLogoPlainHtml(opts,heightPx){
-return googleLogoStyleOpt(opts)==='full'
+if(usesBuilderAuditAppearance(opts))return googleLogoSlotHtml(opts,tokensFromOpts(opts),googleMarkSvgInner(opts),heightPx || 14);return googleLogoStyleOpt(opts)==='full'
 ? stickerGoogleWordmarkHtml(opts,heightPx || 14): stickerGoogleIconHtml(opts,heightPx || 14);}
 function stickerGoogleLogoCircleHtml(opts,iconPx){
 const px=iconPx || 16;if(googleLogoStyleOpt(opts)==='full'){
@@ -6686,7 +6939,7 @@ wrapStyle+='box-shadow:0 1px 5px rgba(15,23,42,.14),inset 0 0 0 '+chrome.borderP
 wrapStyle+='box-shadow:0 1px 5px rgba(15,23,42,.14);';}
 return wrapStyle;}
 function stickerGoogleOnDarkHtml(opts,heightPx){
-const content=stickerGoogleLogoPlainHtml(opts,heightPx || 11);const showBg=opts.google_logo_show_bg !==false;const showBorder=opts.google_logo_show_border !==false;if(!showBg && !showBorder){
+if(usesBuilderAuditAppearance(opts))return googleLogoSlotHtml(opts,tokensFromOpts(opts),googleMarkSvgInner(opts),heightPx || 11);const content=stickerGoogleLogoPlainHtml(opts,heightPx || 11);const showBg=opts.google_logo_show_bg !==false;const showBorder=opts.google_logo_show_border !==false;if(!showBg && !showBorder){
 return content;}
 if(googleLogoStyleOpt(opts)!=='full'){
 const t=tokensFromOpts(opts);const px=resolvedGoogleLogoSvgPx(opts,heightPx || 11);const boxPx=Math.max(GRW_GOOGLE_LOGO_BOX_MIN,Math.min(GRW_GOOGLE_LOGO_BOX_MAX,Math.round(px*2.125)))+'px';return googleLogoSlotHtml(opts,t,googleMarkSvgInner(opts,'w-4 h-4'),px,boxPx);}
@@ -6799,11 +7052,11 @@ function initialsFrom(name){
 const parts=String(name || 'A').trim().split(/\s+/).filter(Boolean);if(parts.length>=2){
 return(parts[0][0]+parts[parts.length-1][0]).toUpperCase();}
 return(parts[0] ? parts[0][0] : 'A').toUpperCase();}
-function mapReviewRows(raw){
+function mapReviewRows(raw,opts){
 if(!raw || !raw.length)return [];return raw.map(function(r,i){
 const name=r.author_name || r.name || 'Anonymous';const rawPhotos=reviewPhotoSourcesFromReview(r);const photoUrls=reviewPhotoUrlsFromReview({ photo_urls: rawPhotos });const demoIndex=(r.demo_index !=null && !isNaN(parseInt(r.demo_index,10)))? parseInt(r.demo_index,10): i;return {
 id: r.id ||('grw-r-'+i),name: name,author_name: name,demo_index: demoIndex,initials: r.initials || initialsFrom(name),gradient: r.gradient || GRADIENTS[i % GRADIENTS.length],text: r.text || '',text_less: !!r.text_less,rating:(function(){
-const n=Number(r.rating !=null ? r.rating : r.stars);return !isNaN(n)&& n>0 ? n : 5;})(),relative_time: r.relative_time || '',review_timestamp: r.review_timestamp !=null ? r.review_timestamp : null,profile_photo_url: r.profile_photo_url || null,outscraper_id: r.outscraper_id || null,photo_urls: photoUrls,};}).filter(function(r){ return !r.text_less && String(r.text || '').trim();});}
+const n=Number(r.rating !=null ? r.rating : r.stars);return !isNaN(n)&& n>0 ? n : 5;})(),relative_time: r.relative_time || '',...(usesUnifiedReviewDates(opts)? {review_date:r.review_date,publishTime:r.publishTime,createTime:r.createTime,review_datetime_utc:r.review_datetime_utc,demo_review_timestamp:r.demo_review_timestamp} : {}),review_timestamp: r.review_timestamp !=null ? r.review_timestamp :(previewDemoReviewDate(r,opts)|| {}).timestamp || null,profile_photo_url: r.profile_photo_url || null,outscraper_id: r.outscraper_id || null,photo_urls: photoUrls,};}).filter(function(r){ return !r.text_less && String(r.text || '').trim();});}
 function demoPhotosMode(opts){
 const mode=opts &&(opts.demoPhotos || opts.demo_photos);return mode==='none' || mode==='all' || mode==='selective' ? mode : '';}
 function selectiveDemoPhotoUrls(index){
@@ -6870,7 +7123,7 @@ return Object.assign({},r,{ photo_urls: [] });});}
 if(hasAnyReviewPhotos(source)){
 return source;}
 const mapped=source.map(function(r,i){
-if(demoPhotosMode(opts)==='all'){
+if(usesBuilderAuditAppearance(opts))i=reviewDemoIndex(r,i);if(demoPhotosMode(opts)==='all'){
 if(!shouldAddDemoReviewPhotos(i,opts))return r;const preset=marketingDemoReviewPhotoSet(i);if(preset && preset.length){
 return Object.assign({},r,{ photo_urls: preset });}
 const count=demoReviewPhotoCountForIndex(i);return Object.assign({},r,{ photo_urls: demoReviewPhotoUrlsWithCount(i,count)});}
@@ -6986,6 +7239,76 @@ function writeReviewButtonHtml(url,opts,compact){
 const pad=compact ? '8px 14px' : '10px 18px';const radius=compact ? '10px' : '9999px';return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="grw-write-review-btn" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin:0;' +
             writeReviewButtonStyle(opts) + 'padding:' + pad + ';border-radius:' + radius + ';text-decoration:none;white-space:nowrap;font-size:' + tySize('button') + ';font-weight:' + tyWeight('button') +
             ';box-shadow:0 2px 8px rgba(30,58,138,.22);transition:opacity .15s ease;" '+("onmouseover=\"this.style.opacity='0.92'\" onmouseout=\"this.style.opacity='1'\">"+L.msg("reviews.write_review")+"</a>");}
+const GRW_BUTTON_DEFAULTS={"show_more_button_enabled":null,"view_all_button_enabled":null,"footer_buttons_layout":"side_by_side","footer_buttons_gap":12,"footer_buttons_margin_top":12,"footer_buttons_margin_right":0,"footer_buttons_margin_bottom":0,"footer_buttons_margin_left":0,"write_review_button_size":"medium","write_review_button_padding_x":16,"write_review_button_padding_y":9,"write_review_button_font_size":13,"write_review_button_border_radius":"10px","show_more_button_size":"medium","show_more_button_padding_x":16,"show_more_button_padding_y":9,"show_more_button_font_size":13,"show_more_button_border_radius":"10px","view_all_button_size":"medium","view_all_button_padding_x":16,"view_all_button_padding_y":9,"view_all_button_font_size":13,"view_all_button_border_radius":"10px","review_request_button_size":"medium","review_request_button_padding_x":16,"review_request_button_padding_y":9,"review_request_button_font_size":13,"review_request_button_border_radius":"10px","reviews_button_size":"medium","reviews_button_padding_x":22,"reviews_button_padding_y":14,"reviews_button_font_size":15,"reviews_button_border_radius":"14px","panel_button_size":"medium","panel_button_padding_x":16,"panel_button_padding_y":9,"panel_button_font_size":13,"panel_button_border_radius":"10px","navigation_button_size":"medium","navigation_button_padding_x":10,"navigation_button_padding_y":10,"navigation_button_font_size":18,"navigation_button_border_radius":"50%","read_more_button_size":"medium","read_more_button_padding_x":0,"read_more_button_padding_y":0,"read_more_button_font_size":13,"read_more_button_border_radius":"6px","ai_summary_read_button_size":"medium","ai_summary_read_button_padding_x":6,"ai_summary_read_button_padding_y":5,"ai_summary_read_button_font_size":12,"ai_summary_read_button_border_radius":"7px","show_more_button_bg_color":"","show_more_button_border_color":"","show_more_button_text_color":"","view_all_button_bg_color":"","view_all_button_border_color":"","view_all_button_text_color":""};const GRW_BUTTON_THEMES={"light":{"show_more_button_bg_color":"#f8fafc","show_more_button_border_color":"#dbe4f0","show_more_button_text_color":"#334155","view_all_button_bg_color":"#ffffff","view_all_button_border_color":"#dbe4f0","view_all_button_text_color":"#1e3a8a"},"dark":{"show_more_button_bg_color":"#172033","show_more_button_border_color":"#394861","show_more_button_text_color":"#e2e8f0","view_all_button_bg_color":"#111827","view_all_button_border_color":"#394861","view_all_button_text_color":"#e2e8f0"}};function applyCurrentNavigationButtonBounds(button,size){
+const text=String(button.textContent || '').replace(/\s+/g,'').trim();const labelled=text !=='' && !/^[‹›«»←→⟵⟶<>◀▶❮❯]+$/.test(text);button.style.setProperty('box-sizing','border-box','important');button.style.setProperty('width',labelled ? 'auto' :(size.font+2*size.x)+'px','important');button.style.setProperty('height',labelled ? 'auto' :(size.font+2*size.y)+'px','important');button.style.setProperty('min-width',labelled ?(size.font+2*size.x)+'px' : '0','important');button.style.setProperty('min-height',labelled ?(size.font+2*size.y)+'px' : '0','important');button.style.setProperty('max-width',labelled ? '100%' : 'none','important');button.style.setProperty('max-height','none','important');button.querySelectorAll('svg').forEach(function(icon){
+icon.style.setProperty('width',size.font+'px','important');icon.style.setProperty('height',size.font+'px','important');});}
+function currentButtonSizing(opts,role){
+opts=opts || {};const prefix=role+'_button_';const mode=String(opts[prefix+'size'] || GRW_BUTTON_DEFAULTS[prefix+'size'] || 'medium');function number(key,fallback,min,max){
+const n=parseInt(opts[prefix+key],10);return isNaN(n)? fallback : Math.max(min,Math.min(max,n));}
+let x=GRW_BUTTON_DEFAULTS[prefix+'padding_x'] || 0;let y=GRW_BUTTON_DEFAULTS[prefix+'padding_y'] || 0;let font=GRW_BUTTON_DEFAULTS[prefix+'font_size'] || 13;if(mode==='custom'){
+x=number('padding_x',x,0,64);y=number('padding_y',y,0,64);font=number('font_size',font,8,48);} else if(mode==='small'){
+x=Math.max(0,x-4);y=Math.max(0,y-3);font=Math.max(8,font-1);} else if(mode==='large'){
+x+=6;y+=3;font+=2;}
+const radius=sanitizeCssSize(opts[prefix+'border_radius'],GRW_BUTTON_DEFAULTS[prefix+'border_radius'] || '10px',0,9999);return {x:x,y:y,font:font,radius:radius};}
+function currentButtonSizingStyle(opts,role){
+const size=currentButtonSizing(opts,role);return 'padding:'+size.y+'px '+size.x+'px;border-radius:'+size.radius+';font-size:'+size.font+'px;font-weight:600;line-height:1.3;';}
+function footerActionEnabled(opts,role){
+const key=role+'_button_enabled';if(opts[key] !==null && opts[key] !==undefined && opts[key] !=='')return opts[key] !==false && opts[key] !==0 && opts[key] !=='0';const noShowMore=isShowMoreDisabledFeedLayout(opts);return role==='show_more' ? !noShowMore && feedReviewButtonMode(opts)!=='view_all' : noShowMore || feedReviewButtonMode(opts)==='view_all';}
+function currentFooterButtonColors(opts,role,t){
+const prefix=role+'_button_';const defaults=GRW_BUTTON_THEMES[t && t.dark ? 'dark' : 'light'];return {
+bg:optionalHexOverride(opts,prefix+'bg_color')|| defaults[prefix+'bg_color'],border:optionalHexOverride(opts,prefix+'border_color')|| defaults[prefix+'border_color'],text:optionalHexOverride(opts,prefix+'text_color')|| defaults[prefix+'text_color']
+};}
+function currentFooterButtonStyle(opts,role,t){
+const colors=currentFooterButtonColors(opts,role,t);const multicolour=isMulticolourColor(opts[role+'_button_border_color']);return 'display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:7px;box-sizing:border-box;position:relative;isolation:isolate;cursor:pointer;text-decoration:none;font-family:inherit;white-space:nowrap;'+'background:'+colors.bg+';color:'+colors.text+';border:1px solid '+(multicolour ? 'transparent' : colors.border)+';'+(multicolour ? '--grw-current-button-border:'+multicolourBackgroundCss()+';' : '')+'box-shadow:0 1px 2px rgba(15,23,42,.05);'+currentButtonSizingStyle(opts,role);}
+function currentFeedFooterPreview(t,opts,place,layout,totalCount,visibleCount){
+const actions=[];const canShowMore=!isShowMoreDisabledFeedLayout(opts);function attrs(role){
+return ' data-grw-button-role="' + role + '"'+(isMulticolourColor(opts[role+'_button_border_color'])? ' data-grw-button-multicolour-border="1"' : '');}
+if(canShowMore && footerActionEnabled(opts,'show_more')&&(opts.builderPreview || Number(visibleCount)<Number(totalCount))){
+actions.push('<div class="grw-show-more-wrap"><button type="button" class="grw-show-more-reviews"'+attrs('show_more')+' style="' + currentFooterButtonStyle(opts, 'show_more', t) + '"><span>'+L.msg('reviews.show_more')+'</span></button></div>');}
+if(footerActionEnabled(opts,'view_all')){
+const slider=sliderFeedV2(opts);const label=slider ? String(opts.slider_footer_label || L.msg('reviews.view_all')): L.msg('reviews.view_all');const logo=!slider ||(opts.slider_footer_show_logo !==false && opts.slider_footer_show_logo !==0 && opts.slider_footer_show_logo !=='0');const inner=(logo ? brandLogoSvg(15): '')+'<span>'+esc(label)+'</span>';const style=currentFooterButtonStyle(opts,'view_all',t);if(slider && opts.slider_footer_action==='panel'){
+actions.push('<div class="grw-drawer-cta"><button type="button" data-grw-slider-panel class="grw-slider-all-reviews"'+attrs('view_all')+' style="' + style + '">'+inner+'</button></div>');} else {
+const url=buildGoogleReviewsUrl(place || {})||(opts.builderPreview ? '#' : '');if(url)actions.push('<div class="grw-drawer-cta"><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="' + (slider ? 'grw-slider-all-reviews' : 'grw-view-all-reviews') + '"'+attrs('view_all')+' style="' + style + '">'+inner+'</a></div>');}
+}
+if(!actions.length)return '';const stacked=opts.footer_buttons_layout==='stacked';function spacing(key,fallback){
+const n=parseInt(opts['footer_buttons_'+key],10);return isNaN(n)? fallback : Math.max(0,Math.min(200,n));}
+const margin=['top','right','bottom','left'].map(function(side){ return spacing('margin_'+side,side==='top' ? 12 : 0)+'px';}).join(' ');return '<div class="grw-current-footer-actions" data-grw-footer-actions="1" style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;flex-direction:' + (stacked ? 'column' : 'row') + ';gap:' + spacing('gap', 12) + 'px;margin:' + margin + ';padding:0;">'+actions.join('')+'</div>';}
+function auditSpecializedFooterSelector(layout){
+const seats={
+feed_classic_grid: '.lf-feed',feed_classic_list: '.lf-feed',feed_classic_masonry: '.lf-feed',feed_classic_slider: '.lf-feed',feed_mini_slider: '.grw-mini-slider',feed_reputation_snapshot: '.grw-rs-widget',feed_review_mosaic: '.grw-mosaic',feed_quote_thread: '.grw-qt-widget',feed_signature_showcase: '.grw-ss-widget',feed_photo_spotlight: '.og-story'
+};return seats[String(layout || '')] || '';}
+function syncAuditSpecializedFooter(host,opts,place){
+if(!host || !usesBuilderAuditAppearance(opts))return false;const layout=opts.layout || host.getAttribute('data-layout')|| '';const selector=auditSpecializedFooterSelector(layout);if(!selector)return false;host.querySelectorAll('[data-grw-audit-specialized-footer]').forEach(function(footer){ footer.remove();});const enabled=opts.view_all_button_enabled===true || opts.view_all_button_enabled===1 || opts.view_all_button_enabled==='1';if(!enabled)return true;const seat=host.querySelector(selector);if(!seat)return true;const footerOpts=Object.assign({},opts,{show_more_button_enabled: false});if(layout==='feed_classic_grid' && seat.querySelector('.lf-card')){
+footerOpts.grid_show_view_all=true;}
+const footerHtml=feedReviewsFooterPreview(tokensFromOpts(opts),footerOpts,place || opts.previewPlace || host.__grwLightboxPlace || {},layout,(opts.reviews || []).length,(opts.reviews || []).length);if(footerHtml)L.insert(seat,'afterend','<div data-grw-audit-specialized-footer="1" style="display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;">'+footerHtml+'</div>',opts);return true;}
+function prepareAuditButtonControls(host,opts){
+if(!host)return;const keys=['x','y','font','radius'];if(!usesBuilderAuditAppearance(opts)){
+if(host.hasAttribute('data-grw-audit-button-controls')){
+host.removeAttribute('data-grw-audit-button-controls');keys.forEach(function(key){ host.style.removeProperty('--grw-audit-read-more-'+key);});}
+return;}
+host.setAttribute('data-grw-audit-button-controls','13');const size=currentButtonSizing(opts,'read_more');keys.forEach(function(key){ host.style.setProperty('--grw-audit-read-more-'+key,key==='radius' ? size[key] : size[key]+'px');});if(!document.getElementById('grw-audit-button-controls-css')){
+const style=document.createElement('style');style.id='grw-audit-button-controls-css';const scope='[data-grw-audit-button-controls="13"] ';style.textContent=scope+'[data-grw-review-text-action]{padding:var(--grw-audit-read-more-y) var(--grw-audit-read-more-x)!important;font-size:var(--grw-audit-read-more-font)!important;border-radius:var(--grw-audit-read-more-radius)!important;line-height:1.3!important;}'+scope+'[data-grw-button-multicolour-border="1"]{position:relative!important;isolation:isolate;border-color:transparent!important;}'+scope+'[data-grw-button-multicolour-border="1"]::before{content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;background:var(--grw-current-button-border);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:-1;}'+scope+'.grw-current-footer-actions>.grw-show-more-wrap,'+scope+'.grw-current-footer-actions>.grw-drawer-cta{margin:0!important;padding:0!important;width:auto!important;flex:0 0 auto!important;}';document.head.appendChild(style);}
+}
+function applyAuditWriteReviewBorder(button,opts){
+if(!usesBuilderAuditAppearance(opts))return;if(isMulticolourColor(opts.feed_write_review_border_color)){
+button.setAttribute('data-grw-button-multicolour-border','1');button.style.setProperty('--grw-current-button-border',multicolourBackgroundCss());button.style.setProperty('border','1px solid transparent','important');} else button.removeAttribute('data-grw-button-multicolour-border');}
+function applyCurrentWidgetButtonControls(host,opts){
+prepareAuditButtonControls(host,opts);if(!host || !usesCurrentBuilderAppearance(opts,2))return;let css=document.getElementById('grw-current-widget-button-css');if(!css){
+css=document.createElement('style');css.id='grw-current-widget-button-css';css.textContent='[data-grw-button-multicolour-border="1"]{position:relative!important;isolation:isolate;border-color:transparent!important;}[data-grw-button-multicolour-border="1"]::before{content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;background:var(--grw-current-button-border);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:-1;}.grw-current-footer-actions>.grw-show-more-wrap,.grw-current-footer-actions>.grw-drawer-cta{margin:0!important;padding:0!important;width:auto!important;flex:0 0 auto!important;}';document.head.appendChild(css);}
+const roles={
+write_review:'.grw-write-review-btn,.lf-primary',show_more:'.grw-show-more-reviews',view_all:'.grw-view-all-reviews,.grw-slider-all-reviews',review_request:'.lf-request .lf-primary,.lf-request-button,.lf-request-btn',reviews:'.lf-review-button',panel:'.grw-drawer-write-review,.grw-flyout-write-review,.grw-popup-write-review,.grw-drawer-google-link',navigation:'.grw-preview-carousel-prev,.grw-preview-carousel-next,.grw-preview-showcase-prev,.grw-preview-showcase-next,.lf-arrow,.grw-mini-slider-prev,.grw-mini-slider-next,.grw-qt-prev,.grw-qt-next,.grw-ss-prev,.grw-ss-next',ai_summary_read:'.grw-ai-v3-read',read_more:'.grw-read-more,.grw-feed-review-card__more,.grw-classic-carousel-card__more,.grw-ss-read-more,.grw-pp-read-more,.lf-more,.og-ribbon-more,.grw-mini-slider-read'
+};const currentNavigation=usesCurrentBuilderAppearance(opts,12);if(currentNavigation)roles.navigation+=',.grw-classic-carousel-prev,.grw-classic-carousel-next,.grw-mini-slider-arrow,[data-story-step],[data-grw-qt-step]';const audit=usesBuilderAuditAppearance(opts);if(audit){
+roles.read_more+=',[data-grw-review-text-action],.grw-feed-read-more';roles.panel='.grw-drawer-write-review,.grw-flyout-write-review,.grw-popup-write-review,[data-grw-button-role="panel"]';}
+Object.keys(roles).forEach(function(role){
+host.querySelectorAll(roles[role]).forEach(function(button){
+let actualRole=role;if(button.closest('.grw-reviews-drawer-root,.grw-reviews-drawer,.grw-drawer-panel,.grw-popup-panel')){
+if(!audit)actualRole='panel';else if(role==='panel')actualRole='panel';else if(role !=='read_more' && role !=='ai_summary_read')return;}
+if(button.closest('.lf-request')&& role==='write_review')actualRole='review_request';const size=currentButtonSizing(opts,actualRole);button.setAttribute('data-grw-button-role',actualRole);button.style.setProperty('padding',size.y+'px '+size.x+'px','important');button.style.setProperty('border-radius',size.radius,'important');button.style.setProperty('font-size',size.font+'px','important');button.style.setProperty('line-height','1.3','important');if(actualRole==='navigation'){
+button.style.setProperty('width',(size.font+2*size.x)+'px','important');button.style.setProperty('height',(size.font+2*size.y)+'px','important');if(currentNavigation)applyCurrentNavigationButtonBounds(button,size);}
+if(actualRole==='write_review')applyAuditWriteReviewBorder(button,opts);if(actualRole==='show_more' || actualRole==='view_all'){
+const colors=currentFooterButtonColors(opts,actualRole,tokensFromOpts(opts));button.style.setProperty('background',colors.bg,'important');button.style.setProperty('color',colors.text,'important');const multicolour=isMulticolourColor(opts[actualRole+'_button_border_color']);button.style.setProperty('border','1px solid '+(multicolour ? 'transparent' : colors.border),'important');if(multicolour){
+button.setAttribute('data-grw-button-multicolour-border','1');button.style.setProperty('--grw-current-button-border',multicolourBackgroundCss());} else button.removeAttribute('data-grw-button-multicolour-border');}
+});});}
 function outlineActionButtonStyle(t,opts){
 opts=opts || {};const dark=!!(t && t.dark);const themeBorder=dark ? 'rgba(255,255,255,.18)' :((t && t.border)|| '#e2e8f0');const border=optionalHexOverride(opts,'feed_footer_button_border_color')|| themeBorder;const bg=optionalHexOverride(opts,'feed_footer_button_bg_color')|| 'transparent';const fg=tyColor('link',dark ? '#f1f5f9' :((t && t.fg)|| '#0f172a'));return 'display:inline-flex;align-items:center;justify-content:center;gap:8px;background:'+bg+';border:1px solid '+border+';color:'+fg+';padding:9px 14px;border-radius:10px;font-size:'+tySize('link')+';font-weight:'+tyWeight('link')+';cursor:pointer;font-family:inherit;text-decoration:none;transition:background .15s ease;';}
 function outlineActionButtonHover(t){
@@ -7045,6 +7368,12 @@ if(opts.reviewPhotos !==false)return items;} else if(showReviewPhotosOpt(opts,op
 return items;}
 return items.map(function(r){
 if(!r.photo_urls || !r.photo_urls.length)return r;return Object.assign({},r,{ photo_urls: [] });});}
+function displayReviewAuthorName(review,c,sourceName){
+var full=String((arguments.length>2 ? sourceName :(review &&(review.author_name || review.name)))|| '');if(!usesUnifiedReviewDates(c))return full;var mode=c.review_author_name_format || 'full';if(['first_last_initial','first','initials'].indexOf(mode)<0)return full;var name=full.trim();if(!name ||/^(anonymous(?:\s+reviewer)?|a google user|google user)$/i.test(name))return full;var words=name.split(/\s+/);if(words.length<2 && mode !=='initials')return full;if(words.length<2 &&/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(name))return full;function initial(word){
+var normalized=word.normalize ? word.normalize('NFC'): word;var first=normalized.match(/^\p{L}\p{M}*/u);return first ? first[0].toUpperCase(): '';}
+if(mode==='first')return words[0];if(mode==='first_last_initial'){
+var last=initial(words[words.length-1]);return last ? words[0]+' '+last+'.' : full;}
+var letters=words.map(initial);return letters.every(Boolean)? letters.map(function(letter){ return letter+'.';}).join(' '): full;}
 function reviewAvatarInitialsCircleCss(){
 return '.grw-review-avatar-initials{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex-shrink:0!important;aspect-ratio:1/1!important;border-radius:50%!important;line-height:1!important;padding:0!important;margin:0!important;width:40px;height:40px;}'+'.grw-review-avatar-initials.w-7{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;}'+'.grw-review-avatar-initials.w-8{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;}'+'.grw-review-avatar-initials.w-10{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;}'+'.grw-review-avatar-initials.w-11{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;}';}
 function authorAvatarHtml(review,showAvatars,opts){
@@ -7077,16 +7406,32 @@ const VERIFIED_BADGE_COLOR_DEFAULT='#1a73e8';const VERIFIED_BADGE_TICK_COLOR_DEF
 const raw=opts && opts.verified_badge_color && String(opts.verified_badge_color).trim();return raw || VERIFIED_BADGE_COLOR_DEFAULT;}
 function verifiedBadgeTickColorFromOpts(opts){
 const raw=opts && opts.verified_badge_tick_color && String(opts.verified_badge_tick_color).trim();return raw || VERIFIED_BADGE_TICK_COLOR_DEFAULT;}
-function verifiedBadgeInlineStyle(opts){
-const tick=verifiedBadgeTickColorFromOpts(opts);return 'display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:'+verifiedBadgeColorFromOpts(opts)+';color:'+tick+'!important;-webkit-text-fill-color:'+tick+'!important;flex-shrink:0;font-size:10px;font-weight:700;line-height:1;';}
+function verifiedBadgeInlineStyle(opts,role){
+const tick=verifiedBadgeTickColorFromOpts(opts);if(usesCurrentBuilderAppearance(opts,2)){
+const custom=parseInt(opts.verified_badge_size,10);const size=!isNaN(custom)&& custom>=8 && custom<=48
+? custom+'px' : resolvedTypoSize(opts,role || 'review_author','14px');return 'display:inline-flex;align-items:center;justify-content:center;width:'+size+';height:'+size+';border-radius:50%;background:'+verifiedBadgeColorFromOpts(opts)+';color:'+tick+'!important;-webkit-text-fill-color:'+tick+'!important;flex-shrink:0;font-size:calc('+size+' * .72);font-weight:700;line-height:1;';}
+return 'display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:'+verifiedBadgeColorFromOpts(opts)+';color:'+tick+'!important;-webkit-text-fill-color:'+tick+'!important;flex-shrink:0;font-size:10px;font-weight:700;line-height:1;';}
 function reviewerVerifiedBadgeHtml(opts,family){
 if(!layoutShowsVerifiedBadgeOpt(opts || {},family || 'list'))return '';return '<span class="grw-review-verified" aria-hidden="true" style="' + verifiedBadgeInlineStyle(opts) + '">✓</span>';}
 function showsVerifiedBadgeOnReviewCount(opts,familyOpt){
-if(!opts || opts.show_verified_badge_on_review_count===false)return false;let family=familyOpt;if(!family && opts.layout)family=layoutFamily(opts.layout);if(family==='badge' || family==='pill'){
+if(!opts)return false;let family=familyOpt;if(!family && opts.layout)family=layoutFamily(opts.layout);if(opts.show_verified_badge_on_review_count===false && !(usesCurrentBuilderAppearance(opts,2)&&(family==='badge' || family==='pill')))return false;if(family==='badge' || family==='pill'){
 return layoutShowsOpt(opts,family,'verified_badge');}
 return true;}
 function reviewCountVerifiedBadgeHtml(opts,familyOpt){
-let family=familyOpt;if(!family && opts && opts.layout)family=layoutFamily(opts.layout);if(!showsVerifiedBadgeOnReviewCount(opts,family))return '';return '<span class="grw-review-verified grw-review-count-verified" aria-hidden="true" style="' + verifiedBadgeInlineStyle(opts) + '">✓</span>';}
+let family=familyOpt;if(!family && opts && opts.layout)family=layoutFamily(opts.layout);if(!showsVerifiedBadgeOnReviewCount(opts,family))return '';return '<span class="grw-review-verified grw-review-count-verified" aria-hidden="true" style="' + verifiedBadgeInlineStyle(opts, 'review_count') + '">✓</span>';}
+function syncCurrentReviewCountBadges(host,opts){
+if(!host || !(usesCurrentBuilderAppearance(opts,15)|| !!(opts && opts.layoutPickerPreview)))return false;opts=opts || {};if(['badge_inline','badge_essential','badge_text_rating','feed_mini_slider','feed_quote_thread','feed_review_ribbon'].indexOf(String(opts.layout || ''))>=0)return false;var family=layoutFamily(opts.layout || '');var enabled=layoutShowsReviewCountOpt(opts,family)&& showsVerifiedBadgeOnReviewCount(opts,family);var selectors='.grw-stars-count-inline,.grw-badge-count,.grw-avatar-count,.lf-request-count,.grw-pill-count,.lf-review-count,.grw-compact-meta,.grw-pp-rating-copy>small,.lf-feed-count,.grw-classic-carousel-badge__count,.grw-rs-footer-count,.grw-mosaic-count,.og-ribbon-score-count,.og-story-count-label,.grw-ss-all-reviews';var changed=false;host.querySelectorAll(selectors).forEach(function(seat){
+var badge=seat.querySelector('.grw-review-count-verified');if(!enabled){
+if(badge){ badge.remove();changed=true;}
+seat.classList.remove('grw-review-count-with-verified');return;}
+if(!badge){
+badge=document.createElement('span');badge.className='grw-review-verified grw-review-count-verified';badge.setAttribute('aria-hidden','true');badge.textContent='✓';}
+var arrow=Array.from(seat.children).find(function(child){
+return child !==badge && child.matches('svg,[aria-hidden="true"]:not(.grw-ss-faces)');});var structural=!!(arrow || seat.querySelector('.grw-ss-faces'));var style=verifiedBadgeInlineStyle(opts,'review_count');var customSize=parseInt(opts.verified_badge_size,10);if(!(customSize>=8 && customSize<=48)){
+var fontSize=window.getComputedStyle(seat).fontSize;if(/^\d+(?:\.\d+)?px$/.test(fontSize)){
+style=style.replace(/width:[^;]+;height:[^;]+;/,'width:'+fontSize+';height:'+fontSize+';').replace(/font-size:calc\([^;]+;/,'font-size:calc('+fontSize+' * .72);');}
+}
+if(structural)style+='margin-left:'+verifiedBadgeReviewCountGapCss()+';';else seat.classList.add('grw-review-count-with-verified');badge.setAttribute('style',style);seat.insertBefore(badge,arrow || null);changed=true;});return changed;}
 function withReviewCountVerifiedBadge(innerHtml,opts,familyOpt){
 return(innerHtml || '')+reviewCountVerifiedBadgeHtml(opts,familyOpt);}
 function usesSeparateInlineBadgeVerifiedSlot(opts,familyOpt){
@@ -7191,8 +7536,43 @@ function feedReviewDateBase(relativeTime){
 let base=String(relativeTime || '');base=base.replace(/\s+on\s*google\s*$/i,'');base=base.replace(/ago\s*on\s*google\s*$/i,'ago');base=base.replace(/agoon\s*google\s*$/i,'ago');base=base.replace(/on\s*google\s*$/i,'');base=base.replace(/ago\s*on\s*google/i,'ago');base=base.replace(/agoon\s*google/i,'ago');return L.relative(base.trim());}
 function feedReviewGoogleSuffixHtml(opts,family,place){
 if(!layoutShowsOpt(opts,family,'google_posted'))return '';const mapsUrl=googleMapsProfileUrl(place || {});return feedReviewOnGoogleSpacingHtml()+googleColoredWordLinkHtml(mapsUrl,opts);}
+function usesUnifiedReviewDates(opts){
+return !!(opts &&(opts.builderPreview || opts.marketingPreview || opts.layoutPickerPreview || opts.demo || Number(opts.builder_appearance_revision)>=9));}
+function usesTimeAgoOnlyGoogleAttribution(opts){
+return !!(opts &&(opts.builderPreview || opts.marketingPreview || opts.layoutPickerPreview || opts.demo || Number(opts.builder_appearance_revision)>=10));}
+function usesIndependentPanelReviewDates(opts){
+return !!(opts &&(opts.builderPreview || opts.marketingPreview || opts.layoutPickerPreview || opts.demo || Number(opts.builder_appearance_revision)>=11));}
+function panelReviewDateOptions(opts){
+if(!usesIndependentPanelReviewDates(opts))return opts;const format=opts.flyout_review_date_calendar_format;return Object.assign({},opts,{
+review_date_display_style: opts.flyout_review_date_display_style==='calendar' ? 'calendar' : 'relative',review_date_calendar_format: ['long','short','numeric','iso','uk','us'].indexOf(format)>=0 ? format : 'long',review_date_show_google: opts.flyout_review_date_show_google===true || opts.flyout_review_date_show_google===1 || opts.flyout_review_date_show_google==='1',review_date_google_multicolour: !(opts.flyout_review_date_google_multicolour===false || opts.flyout_review_date_google_multicolour===0 || opts.flyout_review_date_google_multicolour==='0')});}
+function rememberReviewDateInheritedFont(host,opts){
+if(!host || !usesIndependentPanelReviewDates(opts)|| fontFamilyFromOpts(opts)!=='inherit')return;const inherited=window.getComputedStyle(host).fontFamily;if(inherited)opts.__grwReviewDateInheritedFont=inherited;}
+function reviewDateFontFamilyStyle(opts){
+if(!usesIndependentPanelReviewDates(opts))return '';const family=opts.__grwReviewDateInheritedFont || fontFamilyFromOpts(opts);return 'font-family:var(--grw-review-date-font-family,var(--grw-font-family,'+esc(cssFontFamilyInlineValue(family))+'))!important;';}
+function refreshReviewDateFontVariable(host,opts){
+if(!host || !usesIndependentPanelReviewDates(opts))return;const roots=host.querySelectorAll('.grw-typo-root');roots.forEach(function(root){
+let family=fontFamilyFromOpts(opts);if(family==='inherit')family=window.getComputedStyle(root).fontFamily || opts.__grwReviewDateInheritedFont || 'inherit';if(opts.font_source==='inherit')opts.__grwReviewDateInheritedFont=family;root.style.setProperty('--grw-review-date-font-family',cssFontFamilyVarValue(family));const fallback=cssFontFamilyInlineValue(family);root.querySelectorAll('[data-grw-unified-review-date]').forEach(function(date){
+date.style.setProperty('font-family','var(--grw-review-date-font-family,'+fallback+')','important');});});host.querySelectorAll('[data-grw-pocket-proof]').forEach(function(pocket){
+const button=pocket.querySelector('.grw-pp-rating-button[aria-controls]');const popover=button && document.getElementById(button.getAttribute('aria-controls'));const root=pocket.closest('.grw-typo-root');if(!popover || !root)return;const family=root.style.getPropertyValue('--grw-review-date-font-family');popover.style.setProperty('--grw-review-date-font-family',family);popover.querySelectorAll('[data-grw-unified-review-date]').forEach(function(date){
+date.style.setProperty('font-family','var(--grw-review-date-font-family,'+family+')','important');});});}
+function previewDemoReviewDate(review,opts){
+if(!review || !(opts &&(opts.builderPreview || opts.marketingPreview || opts.layoutPickerPreview || opts.demo))|| !(Number(review.demo_review_timestamp)>0))return null;const age=String(review.relative_time || review.date || '').trim();const parts=age.match(/^(\d+)\s+(day|week|month|year)s?\s+ago$/i);if(!/^today$/i.test(age)&& !parts)return null;const date=new Date(Date.now());date.setUTCHours(0,0,0,0);if(parts){
+const amount=Number(parts[1]),unit=parts[2].toLowerCase();if(unit==='year')date.setUTCFullYear(date.getUTCFullYear()-amount);else if(unit==='month')date.setUTCMonth(date.getUTCMonth()-amount);else date.setUTCDate(date.getUTCDate()-amount*(unit==='week' ? 7 : 1));}
+return {timestamp: date.getTime()/1000,relative:/^today$/i.test(age)? '0 days ago' : age};}
+function actualReviewDateTimestamp(review,opts){
+if(!review)return null;const demoDate=previewDemoReviewDate(review,opts);if(demoDate)return demoDate.timestamp;const raw=review.review_timestamp;if(raw !=null && String(raw).trim()&& Number.isFinite(Number(raw))&& Number(raw)>0){
+const value=Number(raw)>100000000000 ? Number(raw)/1000 : Number(raw);if(Number.isFinite(new Date(value*1000).getTime()))return value;}
+for(const key of ['publishTime','createTime','review_date','review_datetime_utc','date']){
+const value=review[key];if(typeof value !=='string')continue;const us=key==='review_datetime_utc' && value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(\d{2}):(\d{2}):(\d{2})$/);const iso=value.match(/^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2}))?$/i);if(!us && !iso)continue;const year=+(us ? us[3] : iso[1]),month=+(us ? us[1] : iso[2]),day=+(us ? us[2] : iso[3]);const check=new Date(Date.UTC(year,month-1,day));if(check.getUTCFullYear()!==year || check.getUTCMonth()!==month-1 || check.getUTCDate()!==day)continue;if(us &&(+us[4]>23 ||+us[5]>59 ||+us[6]>59))continue;const parsed=us ? Date.UTC(year,month-1,day,+us[4],+us[5],+us[6]): Date.parse(value);if(Number.isFinite(parsed))return parsed/1000;}
+if(opts &&(opts.builderPreview || opts.marketingPreview || opts.layoutPickerPreview || opts.demo)&& Number(review.demo_review_timestamp)>0)return Number(review.demo_review_timestamp);return null;}
+function unifiedReviewDateContent(review,opts,family,place,dateVisible){
+opts=opts || {};review=review || {};family=opts.layout==='feed_review_ribbon' ? 'review_ribbon' : opts.layout ? layoutFamily(opts.layout): family || 'list';const dateFlag=opts[family+'_show_date'];const dateOn=!(dateFlag===false || dateFlag===0 || dateFlag==='0');if(dateVisible===false ||(dateVisible==null && !dateOn))return '';const timestamp=actualReviewDateTimestamp(review,opts);const relative=String(review.relative_time || review.relativePublishTimeDescription ||(typeof review.date==='string' ? review.date : '')|| '').trim();const currentDateRules=usesTimeAgoOnlyGoogleAttribution(opts);const requestedFormat=opts.review_date_calendar_format;const calendarFormat=!currentDateRules &&(requestedFormat==='uk' || requestedFormat==='us')? 'long' : requestedFormat;const demoDate=previewDemoReviewDate(review,opts);const date=demoDate && opts.review_date_display_style !=='calendar'
+? L.relative(demoDate.relative): timestamp !=null && typeof L.reviewDate==='function'
+? L.reviewDate(timestamp,opts.review_date_display_style,calendarFormat): relative ? feedReviewDateBase(relative): '';if(!date)return '';if(currentDateRules && opts.review_date_display_style==='calendar')return esc(date);const postedFlag=opts[family+'_show_google_posted'];const legacyGoogle=['list','grid','masonry','carousel','showcase','classic_carousel'].indexOf(family)>=0 && !(postedFlag===false || postedFlag===0 || postedFlag==='0');const value=opts.review_date_show_google;const google=value==null || value==='' ? legacyGoogle : !(value===false || value===0 || value==='0');if(!google)return esc(date);const multicolour=!(opts.review_date_google_multicolour===false || opts.review_date_google_multicolour===0 || opts.review_date_google_multicolour==='0');const word=multicolour ? [['G','#4285f4'],['o','#ea4335'],['o','#fbbc05'],['g','#4285f4'],['l','#34a853'],['e','#ea4335']].map(function(letter){ return '<span style="font:inherit!important;color:'+letter[1]+'!important;-webkit-text-fill-color:'+letter[1]+'!important;">'+letter[0]+'</span>';}).join(''): 'Google';const wordHtml='<span class="grw-review-date-google" style="font:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;">'+word+'</span>';const url=googleMapsProfileUrl(place || opts.previewPlace || {});const linked=url ? '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" style="font:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;text-decoration:none!important;">'+wordHtml+'</a>' : wordHtml;return esc(date)+'<span style="font:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;"> '+L.msg('reviews.on')+' </span>'+linked;}
+function unifiedReviewDateHtml(review,opts,family,place,tag,className,dateVisible){
+const html=unifiedReviewDateContent(review,opts,family,place,dateVisible);return html ? '<'+(tag || 'span')+' class="'+(className || 'grw-review-date')+'" data-grw-unified-review-date="1" data-grw-typo-role="review_date" style="'+(className ? 'color:var(--grw-color-review-date,#64748b);' : 'font:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;')+reviewDateFontFamilyStyle(opts)+'">'+html+'</'+(tag || 'span')+'>' : '';}
 function feedReviewDateLineHtml(review,t,opts,family,place){
-if(!review.relative_time)return '';const base=feedReviewDateBase(review.relative_time);return '<p class="grw-feed-review-card__date grw-review-date" style="color:' + tyColor('review_date', t.dark ? '#94a3b8' : '#64748b') + ';">'+esc(base)+feedReviewGoogleSuffixHtml(opts,family,place)+'</p>';}
+if(usesUnifiedReviewDates(opts))return unifiedReviewDateHtml(review,opts,family,place,'p','grw-feed-review-card__date grw-review-date');if(!review.relative_time)return '';const base=feedReviewDateBase(review.relative_time);return '<p class="grw-feed-review-card__date grw-review-date" style="color:' + tyColor('review_date', t.dark ? '#94a3b8' : '#64748b') + ';">'+esc(base)+feedReviewGoogleSuffixHtml(opts,family,place)+'</p>';}
 function feedReviewCardFooterHtml(showAuthorName,showAuthorAvatar,showDate,avatarHtml,authorNameHtml,dateHtml){
 if(!showAuthorName && !showAuthorAvatar && !showDate)return '';let inner='<div class="grw-feed-review-card__author">';if(showAuthorAvatar && avatarHtml)inner+=avatarHtml;if(showAuthorName && authorNameHtml){
 inner+='<div class="grw-feed-review-card__author-row">'+authorNameHtml+'</div>';}
@@ -7202,6 +7582,16 @@ if(!showPhotos)return '';const urls=reviewPhotoUrlsFromReview(review);if(!urls.l
 ? 'grw-review-photo-masonry--1'
 :(thumbs.length===2 ? 'grw-review-photo-masonry--2' : 'grw-review-photo-masonry--3');return '<div class="grw-review-photo-masonry ' + layoutClass + '">'+thumbs.map(function(url){
 return '<img src="' + esc(url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" class="grw-review-photo-masonry__img" />';}).join('')+'</div>';}
+function usesCurrentReviewPhotoControls(opts){
+return !!(opts &&(opts.builderPreview || opts.marketingPreview || opts.layoutPickerPreview || Number(opts.builder_appearance_revision)>=12));}
+function applyCurrentReviewPhotoControls(root,opts){
+if(!root || !opts)return;const current=usesCurrentReviewPhotoControls(opts);if(!current){
+if(root.hasAttribute('data-grw-review-photo-appearance')){
+root.removeAttribute('data-grw-review-photo-appearance');root.removeAttribute('data-grw-review-photo-radius');root.removeAttribute('data-grw-review-photo-layout');root.style.removeProperty('--grw-review-photo-radius');}
+return;}
+const styleId='grw-review-photo-controls-v12';if(!document.getElementById(styleId)){
+const style=document.createElement('style');style.id=styleId;const scope='[data-grw-review-photo-appearance="12"]';const custom=scope+'[data-grw-review-photo-radius]';style.textContent=custom+' .grw-review-photos:not(.grw-review-photos--thumb-row),'+custom+' .grw-review-photo-masonry__img,'+custom+' .grw-mosaic-photo,'+custom+' .og-story-thumb:not(.og-story-photo--fallback){border-radius:var(--grw-review-photo-radius)!important;}'+custom+' .grw-list-review-photos .grw-review-photos__cell,'+custom+' .grw-review-photos--thumb-row .grw-review-photos__cell{border-radius:var(--grw-review-photo-radius)!important;}'+custom+' .grw-review-photos__more{border-radius:inherit!important;}'+scope+'[data-grw-review-photo-layout="feed_classic_masonry"] .lf-card .grw-review-photos:not(.grw-review-photos--thumb-row){margin-top:12px!important;}';(document.head || document.documentElement).appendChild(style);}
+root.setAttribute('data-grw-review-photo-appearance','12');root.setAttribute('data-grw-review-photo-layout',String(opts.layout || ''));const raw=opts.review_photo_border_radius;const value=String(raw==null ? '' : raw).trim();const radius=/^\d+$/.test(value)? Number(value): NaN;const custom=isFinite(radius)&& radius>=0 && radius<=48;root.toggleAttribute('data-grw-review-photo-radius',custom);if(custom)root.style.setProperty('--grw-review-photo-radius',radius+'px');else root.style.removeProperty('--grw-review-photo-radius');}
 function reviewPhotoStyleResolved(opts,layout){
 const raw=String((opts && opts.review_photo_style)|| '').toLowerCase();if(raw==='collage' || raw==='thumb_row')return raw;return layoutFamily(layout ||(opts && opts.layout)|| '')==='list' ? 'thumb_row' : 'collage';}
 function reviewPhotoThumbSizePx(opts){
@@ -7231,9 +7621,12 @@ return(hash>>>0)% count;}
 function rotateDemoReviewsForLayout(items,opts,layout){
 if(!items || items.length<2 || !opts)return items || [];if(opts.useSyncedReviews)return items;if(opts.builderPreview && !opts.layoutPickerPreview)return items;const marketing=!!(opts.demo || opts.marketingPreview || isMarketingPreviewMount(opts)|| isLayoutPickerPreviewContext(opts));if(!marketing)return items;const offset=demoLayoutReviewOffset(layout || opts.layout,items.length);if(!offset)return items;return items.slice(offset).concat(items.slice(0,offset));}
 function reviewsForPreview(place,opts){
-const raw=(opts && opts.reviews)||(place && place.reviews)|| [];const max=previewReviewLimit(opts);const layout=(opts && opts.layout)|| '';const filterContext=(opts && opts.forDrawer)? 'flyout' : 'widget';let items=applyReviewerAvatarPlanLimits(mapReviewRows(raw),opts);if(isRealExamplesSearch(opts)){
+const raw=(opts && opts.reviews)||(place && place.reviews)|| [];const max=previewReviewLimit(opts);const layout=(opts && opts.layout)|| '';const filterContext=(opts && opts.forDrawer)? 'flyout' : 'widget';let items=applyReviewerAvatarPlanLimits(mapReviewRows(raw,opts),opts);if(isRealExamplesSearch(opts)){
 items=uniquePreviewReviewsByContent(items);}
-items=applyHiddenReviewsForPreview(items,opts);items=sortReviewsForPreview(items,opts);items=items.filter(function(r){ return passesReviewImageFilter(r,opts,filterContext,layout);});items=rotateDemoReviewsForLayout(items,opts,layout);items=withDemoReviewPhotos(items,opts);items=applyReviewPhotoPlanLimits(items,opts);items=applySelectiveDemoReviewText(items,opts);items=items.filter(function(r){ return passesPreviewReviewFilters(r,opts);});if(max && max>0 && isFinite(max)&& max<Number.MAX_SAFE_INTEGER){
+const stableDemoPhotos=usesBuilderAuditAppearance(opts)&& previewUsesDemoReviewPhotos(opts,items);if(stableDemoPhotos)items=withDemoReviewPhotos(items,opts);items=applyHiddenReviewsForPreview(items,opts);items=sortReviewsForPreview(items,opts);items=items.filter(function(r){ return passesReviewImageFilter(r,opts,filterContext,layout);});items=rotateDemoReviewsForLayout(items,opts,layout);if(!stableDemoPhotos)items=withDemoReviewPhotos(items,opts);items=applyReviewPhotoPlanLimits(items,opts);items=applySelectiveDemoReviewText(items,opts);items=items.filter(function(r){ return passesPreviewReviewFilters(r,opts);});if(opts && !opts.useSyncedReviews &&(!opts.builderPreview || opts.layoutPickerPreview)&& !previewHasActiveContentFilters(opts)){
+const todayIndex=items.findIndex(function(review){
+return !!previewDemoReviewDate(review,opts)&&/^today$/i.test(String(review.relative_time || '').trim());});if(todayIndex>0)items.unshift(items.splice(todayIndex,1)[0]);}
+if(max && max>0 && isFinite(max)&& max<Number.MAX_SAFE_INTEGER){
 items=items.slice(0,max);}
 if(!previewHasActiveContentFilters(opts)){
 let padTo=0;if(shouldPadReviewsForPreview(opts)){
@@ -7263,7 +7656,7 @@ e.preventDefault();stepReviewPhotoLightbox(1);}
 });}
 return root;}
 function photoLightboxDateLine(review,place,opts){
-const base=feedReviewDateBase(review.relative_time)|| L.msg("reviews.recently");const mapsUrl=googleMapsProfileUrl(place || {});return esc(base)+feedReviewOnGoogleSpacingHtml()+googleColoredWordLinkHtml(mapsUrl,opts);}
+if(usesUnifiedReviewDates(opts))return unifiedReviewDateContent(review,opts,opts.layout,place,true);const base=feedReviewDateBase(review.relative_time)|| L.msg("reviews.recently");const mapsUrl=googleMapsProfileUrl(place || {});return esc(base)+feedReviewOnGoogleSpacingHtml()+googleColoredWordLinkHtml(mapsUrl,opts);}
 function renderPhotoLightboxPanel(review,opts,place){
 const t=tokensFromOpts(opts || {});const avatar=authorAvatarHtml(review,true,opts).replace('w-10 h-10','w-11 h-11').replace('width="40" height="40"','width="44" height="44"');const nameHtml='<span style="font-size:' + tySize('review_author') + ';font-weight:' + tyWeight('review_author') + ';color:' + tyColor('review_author', '#0f172a') + ';">'+esc(review.name)+'</span>'+reviewerVerifiedBadgeHtml(opts,layoutFamily((opts && opts.layout)|| 'list'));return '<div class="grw-photo-lightbox-author">'+avatar+'<div class="min-w-0">'+nameHtml+'</div></div>'+'<p class="grw-photo-lightbox-meta">'+photoLightboxDateLine(review,place,opts)+'</p>'+'<p class="grw-photo-lightbox-stars grw-mock-stars text-sm" style="' + t.starsStyle + '">'+starsFor(review.rating)+'</p>'+'<p class="grw-photo-lightbox-text">'+linkedReviewTextHtml(review.text)+'</p>';}
 function syncPhotoLightboxLayout(){
@@ -7532,7 +7925,7 @@ c=c || {};const mode=String(c.feed_review_button_mode || '').toLowerCase();retur
 function sliderFeedFooterPreview(t,opts,place){
 const label=esc(String(opts.slider_footer_label || L.msg("reviews.view_all")).trim()|| L.msg("reviews.view_all"));const style=outlineActionButtonStyle(t,opts)+'padding:10px 16px;';const showLogo=opts.slider_footer_show_logo!==false && opts.slider_footer_show_logo!==0 && opts.slider_footer_show_logo!=='0';const inner=(showLogo ? brandLogoSvg(16): '')+'<span>'+label+'</span>';if(opts.slider_footer_action==='panel')return '<div class="grw-drawer-cta"><button type="button" data-grw-slider-panel class="grw-slider-all-reviews" style="'+style+'">'+inner+'</button></div>';const url=buildGoogleReviewsUrl(place || {})|| '#';return '<div class="grw-drawer-cta"><a class="grw-slider-all-reviews" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" style="'+style+'">'+inner+'</a></div>';}
 function feedReviewsFooterPreview(t,opts,place,layout,totalCount,visibleCount){
-if(opts && opts.builderPreview && !(Number(visibleCount)>0))return '';const family=layoutFamily(layout)|| layout;if(!layoutShowsViewAllOpt(opts,family))return '';if(sliderFeedV2(opts))return sliderFeedFooterPreview(t,opts,place);const noShowMore=isShowMoreDisabledFeedLayout(opts);if(noShowMore){
+if(opts && opts.builderPreview && !(Number(visibleCount)>0))return '';const family=layoutFamily(layout)|| layout;if(!layoutShowsViewAllOpt(opts,family))return '';if(usesCurrentBuilderAppearance(opts,2))return currentFeedFooterPreview(t,opts,place,layout,totalCount,visibleCount);if(sliderFeedV2(opts))return sliderFeedFooterPreview(t,opts,place);const noShowMore=isShowMoreDisabledFeedLayout(opts);if(noShowMore){
 return viewAllReviewsCta(t,false,opts,place);}
 const mode=feedReviewButtonMode(opts);if(mode==='view_all'){
 return viewAllReviewsCta(t,false,opts,place);}
@@ -7559,7 +7952,7 @@ function placeForDrawer(place){
 if(!place)return { name: 'Business',rating: 5,review_count: 0,profile_url: '',place_id: '',formatted_address: '' };return {
 name: place.business_name || place.name || 'Business',rating: place.rating,review_count: place.review_count !=null ? place.review_count : 0,profile_url: googleMapsProfileUrl(place),place_id: place.place_id || place.id || '',formatted_address: place.formatted_address || place.address || place.location_label || '',};}
 function flyoutWriteReviewHtml(place,drawerOpts,panelMode){
-if(!flyoutShowsOpt(drawerOpts,'flyout_show_write_review_button'))return '';const reviewUrl=buildGoogleWriteReviewUrl(place || {});if(!reviewUrl)return '';const label=panelMode==='popup' ? L.msg("reviews.review_us"): L.msg("reviews.write_review");const extraClass=panelMode==='popup' ? ' grw-popup-header__cta' : '';return '<a href="' + esc(reviewUrl) + '" class="grw-drawer-google-link' + extraClass + '" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';}
+if(!flyoutShowsOpt(drawerOpts,'flyout_show_write_review_button'))return '';const reviewUrl=buildGoogleWriteReviewUrl(place || {});if(!reviewUrl)return '';const label=panelMode==='popup' ? L.msg("reviews.review_us"): L.msg("reviews.write_review");const extraClass=panelMode==='popup' ? ' grw-popup-header__cta' : '';return '<a href="' + esc(reviewUrl) + '" class="grw-drawer-google-link' + extraClass + '"'+(usesBuilderAuditAppearance(drawerOpts)? ' data-grw-button-role="panel"' : '')+' target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';}
 function flyoutAvatarWithGoogleBadgeHtml(review,drawerOpts){
 const avatar=authorAvatarHtml(review,true,drawerOpts).replace('w-10 h-10','w-10 h-10').replace('width="40" height="40"','width="40" height="40"');return '<span class="grw-popup-avatar-wrap">'+avatar+'<span class="grw-popup-avatar-badge">'+GOOGLE_SVG.replace('w-4 h-4','w-3 h-3')+'</span></span>';}
 function flyoutPopupHeaderHtml(p,drawerOpts,mapsUrl,showGoogleInDrawer,place){
@@ -7599,6 +7992,7 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
     }
 
     function flyoutFeedReviewDateLineHtml(review, ft, drawerOpts) {
+        if (usesUnifiedReviewDates(drawerOpts)) return unifiedReviewDateHtml(review,panelReviewDateOptions(drawerOpts),drawerOpts.layout,null,'p','grw-feed-review-card__date grw-review-date',true);
         if (!review.relative_time) return '';
         const base = feedReviewDateBase(review.relative_time);
         return '<p class="grw-feed-review-card__date grw-review-date" style="color:' + tyColor('review_date', ft.dark ? '#94a3b8' : '#64748b') + ';">' +
@@ -7668,7 +8062,7 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
         const photoUrls = reviewPhotoUrlsFromReview(review);
         const hasPhotos = showPhotos && photoUrls.length > 0;
         const lineClamp = hasPhotos ? FEED_LINE_CLAMP_WITH_PHOTOS : 8;
-        const excerpt = feedReviewExcerpt(review.text, hasPhotos, lineClamp);
+        const excerpt = GrwReviewText.mode(drawerOpts) ? { short: review.text || '', lineClamp: null } : feedReviewExcerpt(review.text, hasPhotos, lineClamp);
         const photosHtml = panelReviewPhotosHtml(review, showPhotos);
         const excerptClampStyle = excerpt.lineClamp ? '-webkit-line-clamp:' + excerpt.lineClamp + ';' : '';
         const excerptClampClass = excerpt.lineClamp ? ' grw-feed-review-card__excerpt--clamp' : '';
@@ -7676,7 +8070,7 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
             ? '<span style="font-size:' + tySize('review_author') + ';font-weight:' + tyWeight('review_author') + ';color:' + tyColor('review_author', ft.dark ? '#f8fafc' : '#0f172a') + ';">' +
                 esc(review.name) + '</span>' + reviewerVerifiedBadgeHtml(drawerOpts, layoutFamily((drawerOpts && drawerOpts.layout) || 'list'))
             : '';
-        const dateHtml = showDate
+        const dateHtml = usesUnifiedReviewDates(drawerOpts) ? unifiedReviewDateHtml(review,panelReviewDateOptions(drawerOpts),drawerOpts.layout,place,'p','grw-popup-review-row__date grw-feed-review-card__date grw-review-date',showDate) : showDate
             ? '<p class="grw-popup-review-row__date grw-feed-review-card__date grw-review-date">' +
                 esc(feedReviewDateBase(review.relative_time)) + feedReviewOnGoogleSpacingHtml() + googleColoredWordHtml(drawerOpts) + '</p>'
             : '';
@@ -7711,7 +8105,7 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
         const photoUrls = reviewPhotoUrlsFromReview(review);
         const hasPhotos = showPhotos && photoUrls.length > 0;
         const lineClamp = hasPhotos ? FEED_LINE_CLAMP_WITH_PHOTOS : 6;
-        const excerpt = feedReviewExcerpt(review.text, hasPhotos, lineClamp);
+        const excerpt = GrwReviewText.mode(drawerOpts) ? { short: review.text || '', lineClamp: null } : feedReviewExcerpt(review.text, hasPhotos, lineClamp);
         const photosHtml = panelReviewPhotosHtml(review, showPhotos);
         const excerptClampStyle = excerpt.lineClamp ? '-webkit-line-clamp:' + excerpt.lineClamp + ';' : '';
         const excerptClampClass = excerpt.lineClamp ? ' grw-feed-review-card__excerpt--clamp' : '';
@@ -7787,13 +8181,13 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
     }
 
     function builderDrawerMountEl(fromEl) {
-        
-        
+
+
         if (isPageMarketingEmbed(fromEl)) {
             return document.body;
         }
-        
-        
+
+
         if (isBuilderCanvasEmbed(fromEl) || (isBuilderPreviewPage() && !fromEl)) {
             const stage = (fromEl && fromEl.closest)
                 ? fromEl.closest('.wb-canvas-stage')
@@ -7875,7 +8269,7 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
         const colors = resolveFlyoutColors(drawerOpts);
         const panel = root.querySelector('.grw-drawer-panel');
         if (panel) {
-            
+
             panel.style.opacity = '';
             panel.style.transform = '';
             panel.style.maxHeight = '';
@@ -7916,12 +8310,12 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
 
         const emptyMessage = opts.emptyMessage || L.msg("reviews.no_reviews_yet");
         let items = Array.isArray(reviews) ? reviews : [];
-        
-        
-        
+
+
+
         items = drawerReviewsFrom(Object.assign({}, drawerOpts, { reviews: items }));
-        
-        
+
+
         root.classList.add('grw-drawer-open');
         try {
             if (!items.length) {
@@ -7955,8 +8349,10 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
             L.html(listEl, '<p class="text-sm text-center py-8" style="color:' + colors.muted + ';">' + esc(emptyMessage) + '</p>', opts);
         }
 
-        
-        
+        applyCurrentStarSpacing(root, drawerOpts);
+
+
+
         if (isBuilderPreviewPage() && panel) {
             if (panelMode === 'flyout') {
                 panel.style.setProperty('transform', 'none', 'important');
@@ -7968,7 +8364,7 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
                 root.style.setProperty('display', 'block', 'important');
                 root.style.setProperty('visibility', 'visible', 'important');
             } else {
-                
+
                 panel.style.removeProperty('transform');
                 panel.style.removeProperty('opacity');
                 panel.style.removeProperty('left');
@@ -7982,6 +8378,10 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
         if (!isBuilderPreviewPage() && !scoped) {
             document.body.style.overflow = 'hidden';
         }
+        applyCurrentWidgetButtonControls(root, Object.assign({}, drawerOpts, {builderPreview: !!opts.builderPreview || !!drawerOpts.builderPreview}));
+        applyCurrentReviewPhotoControls(root, Object.assign({}, drawerOpts, {builderPreview: !!opts.builderPreview || !!drawerOpts.builderPreview}));
+        syncAiSummaryReferenceTypography(root,Object.assign({},drawerOpts,{builderPreview:!!opts.builderPreview||!!drawerOpts.builderPreview}));
+        wireAiSummaryReference(root, Object.assign({}, drawerOpts, {builderPreview: !!opts.builderPreview || !!drawerOpts.builderPreview}), place, items);
         const closeBtn = root.querySelector('.grw-drawer-close');
         if (closeBtn && !scoped) closeBtn.focus();
 
@@ -8000,7 +8400,7 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
     function isWbFlyoutPanelActive() {
         if (document.body && document.body.dataset.wbActiveSection === 'flyout') return true;
         if (document.querySelector('[data-wb-panel="flyout"].is-active')) return true;
-        
+
         if (document.querySelector('.grw-customize[data-grwi-active-section="panel"]')) return true;
         if (document.querySelector('.grw-customize__rail-btn[data-grwi-section="panel"].is-active')) return true;
         return !!document.querySelector('[data-grwi-panel="panel"].is-active');
@@ -8020,10 +8420,10 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
         const mountEl = builderDrawerMountEl(host);
         if (!mountEl) return false;
         place = place || host.__grwLightboxPlace || null;
-        
-        
-        
-        
+
+
+
+
         const reviews = Array.isArray(host.__grwDrawerReviews)
             ? host.__grwDrawerReviews
             : drawerReviewsFrom(opts || {});
@@ -8039,7 +8439,7 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
             closeAllBuilderOverlayLayers();
             return;
         }
-        
+
         if (opts && opts.flyout_enabled === false) {
             closeAllBuilderOverlayLayers();
             return;
@@ -8066,6 +8466,10 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
 
     function viewAllReviewsCta(t, compact, opts, place) {
         const layout = opts && opts.layout;
+        if (layout && isFeedLayoutKey(layout) && usesCurrentBuilderAppearance(opts, 2)) {
+            if (!layoutShowsViewAllOpt(opts, layoutFamily(layout))) return '';
+            return currentFeedFooterPreview(t, opts, place, layout, 0, 0);
+        }
         if (layout && isFeedLayoutKey(layout) && feedReviewButtonMode(opts) === 'show_more' && !isShowMoreDisabledFeedLayout(opts)) return '';
         if (layout && !layoutShowsViewAllOpt(opts, layoutFamily(layout))) return '';
         if (!layout && !showViewAllOpt(opts)) return '';
@@ -8101,7 +8505,7 @@ el.style.pointerEvents='none';el.style.cursor='default';L.attribute(el,'aria-dis
 function wireReviewClickTarget(el,handler,key){
 if(!el || el['__grw'+key])return;el['__grw'+key]=true;el.addEventListener('click',handler);if(el.getAttribute('role')==='button' || el.hasAttribute('data-grw-drawer-trigger')){
 el.addEventListener('keydown',function(e){
-if(e.key==='Enter' || e.key===' '){
+if(e.target===el &&(e.key==='Enter' || e.key===' ')){
 e.preventDefault();handler(e);}
 });}
 }
@@ -8109,6 +8513,8 @@ function wireReviewsDrawer(host,place,opts){
 if(!host)return;if(isLayoutPickerPreviewContext(opts)){
 markReviewTriggersInert(host);return;}
 const theme=flyoutThemeFromOpts(opts);const reviews=drawerReviewsFrom(opts);const mapsUrl=googleMapsProfileUrl(place);const showReviewImages=showReviewImagesOpt(opts);const action=effectiveReviewClickActionOpt(opts);host.querySelectorAll('[data-grw-slider-panel]').forEach(function(btn){
+if(usesBuilderAuditAppearance(opts)&&(opts.flyout_enabled===false || opts.flyout_enabled===0 || opts.flyout_enabled==='0')){
+btn.disabled=true;btn.setAttribute('aria-disabled','true');btn.tabIndex=-1;return;}
 wireReviewClickTarget(btn,openDrawer,'SliderPanelWired');});if(action==='none'){
 markReviewTriggersInert(host);return;}
 function openGoogle(e){
@@ -8126,7 +8532,7 @@ const card=el.closest('[data-grw-review-i]');const fromAttr=parseInt(el.getAttri
 focusReviewIndex: !isNaN(reviewI)? reviewI : null,focusReviewId: el.getAttribute('data-grw-review-id')||(card ? card.getAttribute('data-grw-review-id'): null),});},'DrawerTriggerWired');});}
 function wireInlineReviewsExpand(host,opts,layout,t){
 const inlineHost=host.querySelector('[data-grw-reviews-inline]');const btn=host.querySelector('.grw-show-more-reviews');if(!inlineHost || !btn)return;const all=reviewsForPreview({ reviews:(opts && opts.reviews)|| [] },opts);const showReviewImages=showReviewImagesOpt(opts);let visible=parseInt(inlineHost.getAttribute('data-grw-visible-count'),10)|| 0;const step=feedLoadMoreCount(opts);if(btn.__grwShowMoreWired)return;btn.__grwShowMoreWired=true;function syncShowMore(){
-const remaining=all.length-visible;const wrap=btn.closest('.grw-show-more-wrap');if(remaining<=0){
+const remaining=all.length-visible;const wrap=btn.closest('.grw-show-more-wrap');if(remaining<=0 && !(opts && opts.builderPreview)){
 if(wrap)wrap.style.display='none';return;}
 if(wrap)wrap.style.display='';const label=btn.querySelector('span');if(label)L.text(label,L.msg("reviews.show_more"),opts);}
 btn.addEventListener('click',function(e){
@@ -8141,17 +8547,17 @@ visible=showMoreReviews(inlineHost,all,visible,step,function(r,i){
 return carouselSlideHtml(r,showReviewImages,t,opts,i);});initPreviewCarousel(host);} else if(layout==='showcase' || layout==='grid-showcase'){
 const headerFamily=layout==='grid-showcase' ? 'grid' : 'showcase';const isCarousel=headerFamily==='showcase' && feedStyleOpt(opts)==='slider';visible=showMoreReviews(inlineHost,all,visible,step,function(r,i){
 return feedReviewCardHtml(r,showReviewImages,t,opts,!isCarousel,null,headerFamily,i);});if(isCarousel)initPreviewShowcase(host);}
-L.attribute(inlineHost,'data-grw-visible-count',String(visible),opts);syncShowMore();});syncShowMore();}
+L.attribute(inlineHost,'data-grw-visible-count',String(visible),opts);applyCurrentStarSpacing(host,opts);syncShowMore();});syncShowMore();}
 function googleCountRow(count,t,opts){
 return '<div class="grw-mock-g inline-flex items-center gap-1.5 text-xs font-medium ' + t.googleLabel + '">'+GOOGLE_SVG+'<span>'+withReviewCountVerifiedBadge(esc(formatReviewCount(count,opts)),opts)+'</span></div>';}
 function trustLabelHtml(rating,t,opts){
 return '<p class="font-semibold tracking-[0.12em]" style="font-size:' + tySize('rating_label') + ';color:' + tyColor('rating_label', FEED_HEADER_MUTED) + ';">'+ratingLabelHtml(rating,opts)+'</p>';}
 function listReviewCard(review,showReviewImages,t,opts,reviewIndex){
 opts=opts || {};const showAuthorName=layoutShowsOpt(opts,'list','author');const showAuthorAvatar=layoutShowsOpt(opts,'list','author_avatar');const showDate=layoutShowsOpt(opts,'list','date');const showText=layoutShowsOpt(opts,'list','review_text');const showStars=layoutShowsCardStarsOpt(opts,'list');const avatar=showAuthorAvatar ? authorAvatarHtml(review,true,opts): '';const nameLine=showAuthorName
-? '<span class="grw-list-review__author-line"><span class="font-semibold truncate ' + t.reviewName + '" style="font-size:' + tySize('review_author') + ';color:' + tyColor('review_author', '') + ';">'+esc(review.name)+'</span>'+reviewerVerifiedBadgeHtml(opts,'list')+'</span>'
+? '<span class="grw-list-review__author-line"><span class="font-semibold truncate ' + t.reviewName + '" style="font-size:' + tySize('review_author') + ';color:' + tyColor('review_author', '') + ';">'+esc(displayReviewAuthorName(review,opts,review.name))+'</span>'+reviewerVerifiedBadgeHtml(opts,'list')+'</span>'
 : '';const starsLine=showStars
 ? '<div class="grw-list-review__stars">'+previewStarsMarkup(review.rating,cardStarOpts(opts),t,12,'text-xs shrink-0')+'</div>'
-: '';const dateLine=showDate && review.relative_time
+: '';const dateLine=usesUnifiedReviewDates(opts)? unifiedReviewDateHtml(review,opts,'list',opts.previewPlace,'span','grw-list-review__meta-date grw-review-date'): showDate && review.relative_time
 ? '<span class="grw-list-review__meta-date grw-review-date" style="color:' + tyColor('review_date', '') + ';">'+esc(feedReviewDateBase(review.relative_time))+feedReviewGoogleSuffixHtml(opts,'list',opts && opts.previewPlace)+'</span>'
 : '';const metaRow=(nameLine || starsLine)? '<div class="grw-list-review__meta-row">'+nameLine+starsLine+'</div>'
 : '';const textBlock=showText
@@ -8227,21 +8633,25 @@ const styleLayouts={
 inline_reviews: 'badge_inline_reviews',essential: 'badge_essential',text_rating: 'badge_text_rating',stacked: 'badge_stacked',micro: 'badge_micro_strip'
 };if(styleLayouts[style] && opts && opts.layout !==styleLayouts[style]){
 opts=Object.assign({},opts,{ layout: styleLayouts[style] });}
-const action=effectiveReviewClickActionOpt(opts);const mapsUrl=place ? googleMapsProfileUrl(place): '';const logo=compactGoogleSlotHtml(opts,t,18);const label=layoutShowsOpt(opts,'badge','rating_label')? tagConceptSpacingHtml('<strong>'+ratingLabelHtml(rating,opts)+'</strong>','rating_label'): '';const value=layoutShowsOpt(opts,'badge','rating_value')? tagConceptSpacingHtml('<b class="grw-compact-value">'+esc(formatRating(rating))+'</b>','rating_value'): '';const stars=compactStarsHtml(rating,opts,t,style==='stacked' ? 22 :(style==='micro' ? 12 : 16));const countFormat=reviewCountFormatFromConfig(opts);const countPhrase=esc(formatReviewCount(count,opts));const countNumber=esc(String(formatReviewCountNumber(count)));const countHtml=layoutShowsReviewCountOpt(opts,'badge')? '<span class="grw-compact-meta" data-grw-count-format="' + esc(countFormat) + '" data-grw-spacing="review_count">'+(style==='inline_reviews'
-? '<b>'+countNumber+("</b> "+L.msg("reviews.on_google")): '<b>'+countPhrase+'</b>')+'</span>'
+const action=effectiveReviewClickActionOpt(opts);const mapsUrl=place ? googleMapsProfileUrl(place): '';const logo=compactGoogleSlotHtml(opts,t,18);const label=layoutShowsOpt(opts,'badge','rating_label')? tagConceptSpacingHtml('<strong>'+ratingLabelHtml(rating,opts)+'</strong>','rating_label'): '';const value=layoutShowsOpt(opts,'badge','rating_value')? tagConceptSpacingHtml('<b class="grw-compact-value">'+esc(formatRating(rating))+'</b>','rating_value'): '';const stars=compactStarsHtml(rating,opts,t,style==='stacked' ? 22 :(style==='micro' ? 12 : 16));const countFormat=reviewCountFormatFromConfig(opts);const countPhrase=esc(formatReviewCount(count,opts));const countNumber=esc(String(formatReviewCountNumber(count)));const countHtml=layoutShowsReviewCountOpt(opts,'badge')? '<span class="grw-compact-meta" data-grw-count-format="' + esc(countFormat) + '" data-grw-spacing="review_count">'+(style==='inline_reviews' && !(usesCurrentBuilderAppearance(opts,12)&& countFormat !=='short')? '<b>'+countNumber+("</b> "+L.msg("reviews.on_google")): '<b>'+countPhrase+'</b>')+'</span>'
 : '';let inner='';let extraCls='grw-compact-badge';const stackPosition=badgeAvatarStackPosition(opts,styleLayouts[style] || '');const stack=(style==='inline_reviews' || style==='micro' || style==='stacked')? badgeAvatarStackHtml(opts,reviews,count,stackPosition): '';const stackLead=stack && stackPosition==='above' ? stack : '';const stackRow=stack && stackPosition !=='above' ? stack : '';if(style==='avatar'){
 extraCls='grw-avatar-proof';const items=badgeAvatarFaceItems(reviews,opts);const facePx=badgeAvatarSizePx(opts);const faces=items.map(function(r,i){
 const person=r.name || L.msg('reviews.reviewer_lower');const photo=authorAvatarHtml(r,true,opts).replace(/class="[^"]*"/, 'class="grw-avatar-face-img"')
                     .replace(/width="40"/, 'width="' + facePx + '"')
                     .replace(/height="40"/, 'height="' + facePx + '"')
                     .replace(/\salt="[^"]*"/,' alt=""');return '<button type="button" class="grw-avatar-face" data-grw-drawer-trigger="1" data-grw-review-index="' + i + '" aria-label="' + L.msg('reviews.read_author', {author: person}) + '">'+photo+'</button>';}).join('');const avatarScore=layoutShowsOpt(opts,'badge','rating_value')? tagConceptSpacingHtml('<b class="grw-avatar-proof-score">'+esc(formatRating(rating))+'</b>','rating_value'): '';const scoreLine=(avatarScore || stars)? '<div class="grw-avatar-proof-scoreline">'+avatarScore+stars+'</div>'
-: '';inner='<div class="grw-avatar-faces">'+faces+'</div>'+'<div class="grw-avatar-proof-copy">'+'<div class="grw-avatar-proof-rating">'+label+scoreLine+'</div>'+'<button type="button" class="grw-avatar-total" data-grw-spacing="review_count" data-grw-drawer-trigger="1">'+logo+'<span class="grw-avatar-count">'+(layoutShowsReviewCountOpt(opts,'badge')? formatReviewCount(count,opts): '')+'</span></button>'+'</div>';} else if(style==='inline_reviews'){
+: '';inner='<div class="grw-avatar-faces">'+faces+'</div>'+'<div class="grw-avatar-proof-copy">'+'<div class="grw-avatar-proof-rating">'+label+scoreLine+'</div>'+'<button type="button" class="grw-avatar-total" data-grw-spacing="review_count" data-grw-drawer-trigger="1">'+logo+'<span class="grw-avatar-count' + (usesCurrentBuilderAppearance(opts, 12) ? reviewCountWithVerifiedClass(opts, 'badge') : '') + '">'+(layoutShowsReviewCountOpt(opts,'badge')?(usesCurrentBuilderAppearance(opts,12)? withReviewCountVerifiedBadge(esc(formatReviewCount(count,opts)),opts,'badge'): formatReviewCount(count,opts)): '')+'</span></button>'+'</div>';} else if(style==='inline_reviews'){
 extraCls+=' grw-compact-badge--inline-reviews';inner=stackLead+stackRow+label+stars+countHtml+logo;} else if(style==='essential'){
 extraCls+=' grw-compact-badge--essential';inner=label+stars+value+countHtml+'<i class="grw-compact-divider"></i>'+logo;} else if(style==='text_rating'){
 extraCls+=' grw-compact-badge--text';inner=label+value+countHtml+'<i class="grw-compact-divider"></i>'+logo;} else if(style==='stacked'){
-extraCls+=' grw-compact-badge--stacked';const scoreline=countHtml
+extraCls+=' grw-compact-badge--stacked';if(usesCurrentBuilderAppearance(opts,5)){
+extraCls+=' grw-stacked-rating-flow grw-stacked-title-layout';const ratingLabel=label.replace('<strong','<strong class="grw-stacked-rating-label grw-stacked-rating-label--flow" data-grw-typo-role="rating_label"');const titleText=String(opts.stacked_widget_title || '').trim();const title=layoutShowsOpt(opts,'badge','title')? '<strong class="grw-stacked-title" data-grw-typo-role="reviews_button_title" data-grw-spacing="reviews_button_title">'+(titleText && titleText !=='Google Reviews' ? esc(titleText): L.msg('reviews.google_reviews'))+'</strong>' : '';const position=['above','below','left'].indexOf(opts.stacked_logo_position)>=0 ? opts.stacked_logo_position : 'left';const source=logo || title ? '<span class="grw-compact-source grw-stacked-source--'+position+'">'+(position==='below' ? title+logo : logo+title)+'</span>' : '';const bottom=stackRow+value+countHtml;const scoreline=bottom ? '<span class="grw-stacked-scoreline">'+bottom+'</span>' : '';inner='<span class="grw-stacked-reputation">'+source+ratingLabel+stars+'</span>'+stackLead+scoreline;} else if(usesCurrentBuilderAppearance(opts,4)){
+extraCls+=' grw-stacked-rating-flow';const ratingLabel=label.replace('<strong','<strong class="grw-stacked-rating-label grw-stacked-rating-label--flow" data-grw-typo-role="rating_label"');const bottom=stackRow+value+countHtml;const scoreline=bottom ? '<span class="grw-stacked-scoreline">'+bottom+'</span>' : '';inner='<span class="grw-compact-source">'+logo+'<strong>'+L.msg('reviews.google_reviews')+'</strong></span>'+ratingLabel+stars+stackLead+scoreline;} else if(usesCurrentBuilderAppearance(opts,3)){
+const ratingLabel=label.replace('<strong','<strong class="grw-badge-label grw-stacked-rating-label" data-grw-typo-role="rating_label"');const left=stackRow+ratingLabel+value;const divider=left && countHtml ? '<i class="grw-compact-divider" aria-hidden="true"></i>' : '';const scoreline=left || countHtml ? '<span class="grw-stacked-scoreline">'+left+divider+countHtml+'</span>' : '';inner='<span class="grw-compact-source">'+logo+'<strong>'+L.msg('reviews.google_reviews')+'</strong></span>'+stars+stackLead+scoreline;} else {
+const scoreline=countHtml
 ?("<span class=\"grw-stacked-scoreline\"><span class=\"grw-stacked-rated\">"+L.msg("rating.rated")+"</span>")+value+'<i class="grw-compact-divider" aria-hidden="true"></i>'+countHtml+'</span>'
-: value;inner=stackLead+'<span class="grw-compact-source">'+stackRow+logo+("<strong>"+L.msg("reviews.google_reviews")+"</strong></span>")+stars+scoreline;} else {
+: value;inner=stackLead+'<span class="grw-compact-source">'+stackRow+logo+("<strong>"+L.msg("reviews.google_reviews")+"</strong></span>")+stars+scoreline;}
+} else {
 extraCls+=' grw-compact-badge--micro';inner=stackLead+stackRow+label+value+stars+countHtml+logo;}
 if(stackLead)extraCls+=' grw-compact-badge--stack-above';const shellCls=extraCls+' grw-badge grw-mock '+((t.transparent ? 'grw-theme-transparent' :(t.dark ? 'grw-theme-dark' : 'grw-theme-light')))+((isNoWidgetBorder(opts)|| isGoogleTracerBorder(opts))? ' grw-no-widget-border' : '');const conceptShadow='box-shadow:'+shellShadowForOpts(opts,t.shellShadow)+';';const conceptShell=widgetShellStyle(opts,(opts && opts.theme)|| 'light');function wrapTag(tag,extra){
 return wrapGoogleTracerShell(tag,shellCls,conceptShadow,conceptShell,inner,opts,'16px',extra || '');}
@@ -8297,10 +8707,10 @@ attrs=attrs.replace(/data-grw-card-align="[^"]*"/, 'data-grw-card-align="left"')
             : '';
         const stars = layoutShowsOpt(opts, 'mini_slider', 'stars') ? previewStarsMarkup(first.rating || rating, cardStarOpts(opts), t, 14, 'grw-mini-slider-stars') : '';
         const avatar = miniSliderAvatarHtml(first, opts);
-        const author = layoutShowsOpt(opts, 'mini_slider', 'author') ? '<span class="grw-mini-slider-name">' + esc(first.name || '') + '</span>' : '';
+        const author = layoutShowsOpt(opts, 'mini_slider', 'author') ? '<span class="grw-mini-slider-name">' + esc(displayReviewAuthorName(first, opts, first.name)) + '</span>' : '';
         const textHtml = layoutShowsOpt(opts, 'mini_slider', 'review_text') ? '<span class="grw-mini-slider-text">' + linkedReviewTextHtml(first.text) + '</span>' : '';
         const moreLabel = String((opts && opts.mini_slider_read_more_label) || L.msg("reviews.full_the"));
-        const more = layoutShowsOpt(opts, 'mini_slider', 'read_more') ? '<span class="grw-mini-slider-read">' + esc(moreLabel) + ' <span aria-hidden="true">↗</span></span>' : '';
+        const more = layoutShowsOpt(opts, 'mini_slider', 'read_more') ? '<span class="grw-mini-slider-read">' + esc(moreLabel) + ' ' + ctaArrowHtml(opts) + '</span>' : '';
         const dots = items.map(function (r, i) {
             const photo = r.profile_photo_url ? esc(r.profile_photo_url) : '';
             return '<button type="button" data-mini="' + i + '" data-mini-text="' + esc(r.text || '') + '" data-mini-name="' + esc(r.name || '') + '" data-mini-photo="' + photo + ("\" aria-label=\"" + L.msg("navigation.show_mini_prefix") + " ") + (i + 1) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"></button>';
@@ -8323,27 +8733,28 @@ if(!aiSummaryShowsOpt(opts,'feed_reputation_snapshot'))return '';const card=aiSu
             'class="grw-ai-summary-card grw-rs-ai-takeaway ');}
 function reputationSnapshotLayout(name,rating,count,reviews,opts,place){
 const t=tokensFromOpts(opts);const theme=(opts && opts.theme)|| 'light';const requested=parseInt(opts && opts.max_reviews,10);const faceCap=Math.min(4,(!isNaN(requested)&& requested>0)? requested : 4);const items=reviewsForPreview({ reviews: reviews },Object.assign({},opts,{ layout: 'feed_reputation_snapshot' })).slice(0,faceCap);if(previewShouldKeepEmptyReviewSet(items,opts)){
-const stars=layoutShowsOpt(opts,'reputation_snapshot','stars')? previewStarsMarkup(rating,cardStarOpts(opts),t,13,'grw-rs-stars'): '';const value=layoutShowsOpt(opts,'reputation_snapshot','rating_value')? '<strong class="grw-rs-value">'+esc(formatRating(rating))+'</strong>' : '';const label=layoutShowsOpt(opts,'reputation_snapshot','rating_label')? '<span class="grw-rs-label-text">'+esc(reputationRatingLabel(rating,opts))+'</span>' : '';const countBtn=layoutShowsOpt(opts,'reputation_snapshot','review_count')? '<button type="button" class="grw-rs-footer-count" data-grw-drawer-trigger="1">'+esc(formatReviewCount(count,opts))+' <span aria-hidden="true">↗</span></button>'
+const stars=layoutShowsOpt(opts,'reputation_snapshot','stars')? previewStarsMarkup(rating,cardStarOpts(opts),t,13,'grw-rs-stars'): '';const value=layoutShowsOpt(opts,'reputation_snapshot','rating_value')? '<strong class="grw-rs-value">'+esc(formatRating(rating))+'</strong>' : '';const label=layoutShowsOpt(opts,'reputation_snapshot','rating_label')? '<span class="grw-rs-label-text">'+esc(reputationRatingLabel(rating,opts))+'</span>' : '';const countBtn=layoutShowsOpt(opts,'reputation_snapshot','review_count')? '<button type="button" class="grw-rs-footer-count" data-grw-drawer-trigger="1">'+esc(formatReviewCount(count,opts))+' '+ctaArrowHtml(opts)+'</button>'
 : '';const aiBlock=reputationAiTakeawayHtml(opts,t,items,place);const body=("<section class=\"grw-rs-widget\" aria-label=\""+L.msg("reviews.snapshot")+"\" data-grw-reputation-snapshot=\"1\">")+emptyReviewsBlock(builderPreviewEmptyMessage(opts,'feed_reputation_snapshot'),t)+aiBlock+'<footer class="grw-rs-proof-footer"><div class="grw-rs-footer-rating">'+value+stars+label+'</div>'+countBtn+'</footer></section>';void name;return wrapPreviewWidgetShell(body,opts,theme,'grw-mock grw-preview-reputation-snapshot overflow-visible w-full min-w-0 '+((t.transparent ? 'grw-theme-transparent' :(t.dark ? 'grw-theme-dark' : 'grw-theme-light'))),conceptShellExtra(opts),conceptShellAttrs(opts,'feed_reputation_snapshot'));}
-const first=items[0] || { name: '',text: '',initials: 'G',gradient: 'from-slate-400 to-slate-600' };const align=layoutAlignStyleOpt(opts,'reputation_snapshot','card');const quote=reputationQuoteExcerpt(first.text,'Customers recommend this business.');const logo=layoutShowsGoogleLogoOpt(opts,'reputation_snapshot','google_logo')? '<span data-grw-google-logo-slot="1">'+googleLogoHtml(opts,t,googleMarkSvgInner(opts,'w-5 h-5'),22,'22px')+'</span>'
+const first=items[0] || { name: '',text: '',initials: 'G',gradient: 'from-slate-400 to-slate-600' };const align=layoutAlignStyleOpt(opts,'reputation_snapshot','card');const quote=((GrwReviewText.mode(opts)&& first.text)|| reputationQuoteExcerpt(first.text,'Customers recommend this business.'));const logo=layoutShowsGoogleLogoOpt(opts,'reputation_snapshot','google_logo')? '<span data-grw-google-logo-slot="1">'+googleLogoHtml(opts,t,googleMarkSvgInner(opts,'w-5 h-5'),22,'22px')+'</span>'
 : '';const faces=items.map(function(r,i){
 const photo=authorAvatarHtml(r,true,Object.assign({},opts,{ layout: 'feed_reputation_snapshot' })).replace(/class="[^"]*"/, 'class=""')
                 .replace(/width="40"/, 'width="46"')
                 .replace(/height="40"/, 'height="46"');
-            const person = esc(r.name || L.msg('reviews.reviewer_lower'));
-            return '<button type="button" class="grw-rs-face" data-rs-select="' + i + '" data-rs-quote="' + esc(reputationQuoteExcerpt(r.text, '')) + '" data-rs-name="' + person + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + ("\" aria-label=\"" + L.msg("navigation.show") + " ") + person + '\'s quote" aria-controls="grw-rs-active-quote">' +
+            const showFaceName = !usesBuilderAuditAppearance(opts) || layoutShowsOpt(opts, 'reputation_snapshot', 'author');
+            const person = showFaceName ? esc(r.name || L.msg('reviews.reviewer_lower')) : '';
+            return '<button type="button" class="grw-rs-face" data-rs-select="' + i + '" data-rs-quote="' + esc(GrwReviewText.mode(opts) ? (r.text || '') : reputationQuoteExcerpt(r.text, '')) + '" data-rs-name="' + person + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + ("\" aria-label=\"" + (showFaceName ? L.msg("navigation.show") + " " : L.msg('navigation.show_review', {index: i + 1})) + "") + (showFaceName ? person + '\'s quote' : '')+'" aria-controls="grw-rs-active-quote">' +
                 photo +
-                '<span class="grw-rs-face-name">' + person + '</span>' +
+                (showFaceName ? '<span class="grw-rs-face-name">' + esc(displayReviewAuthorName(r, opts, r.name) || L.msg('reviews.reviewer_lower')) + '</span>' : '') +
                 '</button>';
         }).join('');
         const stars = layoutShowsOpt(opts, 'reputation_snapshot', 'stars') ? previewStarsMarkup(rating, cardStarOpts(opts), t, 13, 'grw-rs-stars') : '';
         const value = layoutShowsOpt(opts, 'reputation_snapshot', 'rating_value') ? '<strong class="grw-rs-value">' + esc(formatRating(rating)) + '</strong>' : '';
         const label = layoutShowsOpt(opts, 'reputation_snapshot', 'rating_label') ? '<span class="grw-rs-label-text">' + esc(reputationRatingLabel(rating, opts)) + '</span>' : '';
         const countBtn = layoutShowsOpt(opts, 'reputation_snapshot', 'review_count')
-            ? '<button type="button" class="grw-rs-footer-count" data-grw-drawer-trigger="1">' + esc(formatReviewCount(count, opts)) + ' <span aria-hidden="true">↗</span></button>'
+            ? '<button type="button" class="grw-rs-footer-count" data-grw-drawer-trigger="1">' + esc(formatReviewCount(count, opts)) + ' ' + ctaArrowHtml(opts) + '</button>'
             : '';
         const author = layoutShowsOpt(opts, 'reputation_snapshot', 'author')
-            ? '<span class="grw-rs-quoted-name">' + esc(first.name || '') + '</span>'
+            ? '<span class="grw-rs-quoted-name">' + esc(displayReviewAuthorName(first, opts, first.name)) + '</span>'
             : '';
         const quoteHtml = layoutShowsOpt(opts, 'reputation_snapshot', 'review_text')
             ? '<blockquote id="grw-rs-active-quote" data-rs-quote>' + linkedReviewTextHtml(quote) + '</blockquote>'
@@ -8386,13 +8797,14 @@ const photo=authorAvatarHtml(r,true,Object.assign({},opts,{ layout: 'feed_reputa
         if (!dots.length) return;
         let index = 0;
         const card = root.querySelector('.grw-mini-slider-card');
+        const nameOpts = host.__grwLightboxOpts || {};
         function paint() {
             const dot = dots[index] || dots[0];
             if (!dot || !card) return;
             const textEl = card.querySelector('.grw-mini-slider-text');
             const nameEl = card.querySelector('.grw-mini-slider-name');
             if (textEl) L.html(textEl, linkedReviewTextHtml(dot.getAttribute('data-mini-text') || ''), null);
-            if (nameEl) L.text(nameEl, dot.getAttribute('data-mini-name') || '', null);
+            if (nameEl) L.text(nameEl, displayReviewAuthorName({ name: dot.getAttribute('data-mini-name') || '' }, nameOpts), null);
             const img = card.querySelector('.grw-mini-slider-avatar');
             const photo = dot.getAttribute('data-mini-photo') || '';
             if (img && photo && img.tagName === 'IMG') img.src = photo;
@@ -8419,6 +8831,7 @@ const photo=authorAvatarHtml(r,true,Object.assign({},opts,{ layout: 'feed_reputa
         root.__grwRsBound = true;
         const quoteEl = root.querySelector('[data-rs-quote]');
         const nameEl = root.querySelector('.grw-rs-quoted-name');
+        const nameOpts = host.__grwLightboxOpts || {};
         function paintQuote(btn) {
             if (!btn) return;
             if (quoteEl) {
@@ -8427,7 +8840,7 @@ const photo=authorAvatarHtml(r,true,Object.assign({},opts,{ layout: 'feed_reputa
                 void quoteEl.offsetWidth;
                 quoteEl.classList.add('grw-rs-quote-enter');
             }
-            if (nameEl) L.text(nameEl, btn.getAttribute('data-rs-name') || '', null);
+            if (nameEl) L.text(nameEl, displayReviewAuthorName({ name: btn.getAttribute('data-rs-name') || '' }, nameOpts), null);
         }
         root.querySelectorAll('.grw-rs-face').forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -8440,7 +8853,7 @@ const photo=authorAvatarHtml(r,true,Object.assign({},opts,{ layout: 'feed_reputa
     function compactConceptCss() {
         return '' +
             '.grw-compact-badge{display:inline-flex;align-items:center;justify-content:center;gap:14px;border:0;padding:12px 0;background:none;color:#263142;white-space:nowrap;font-family:inherit;}' +
-            '.grw-compact-badge.grw-compact-badge--micro{padding:12px 20px;width:max-content;max-width:none;min-width:max-content;box-sizing:border-box;overflow:visible;}' +
+            '.grw-compact-badge.grw-compact-badge--micro{padding:12px 20px;width:max-content;box-sizing:border-box;overflow:visible;}' +
             '.grw-theme-dark .grw-compact-badge,[data-grw-preview-theme="dark"] .grw-compact-badge{color:#e2e8f0;}' +
             '.grw-compact-badge strong{font-size:17px;font-weight:600;letter-spacing:-.3px;}' +
             '.grw-compact-badge .grw-compact-meta{font-size:12px;font-weight:600;color:#697688;}' +
@@ -8453,6 +8866,9 @@ const photo=authorAvatarHtml(r,true,Object.assign({},opts,{ layout: 'feed_reputa
             '.grw-compact-badge.grw-compact-badge--stacked .grw-compact-source{display:flex;align-items:center;justify-content:center;gap:11px;flex-wrap:wrap;}' +
             '.grw-compact-badge.grw-compact-badge--stacked .grw-compact-meta{display:flex;align-items:center;gap:10px;}' +
             '.grw-compact-badge.grw-compact-badge--stacked .grw-stacked-scoreline{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;}' +
+            '.grw-compact-badge.grw-stacked-rating-flow>.grw-stacked-rating-label--flow{container-type:normal;display:block;flex:0 0 auto;min-width:0;max-width:100%;width:auto;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:var(--grw-font-size-rating-label,12px);font-weight:var(--grw-font-weight-rating-label,600);color:var(--grw-color-rating-label,currentColor);}' +
+            '.grw-compact-badge.grw-stacked-rating-flow>.grw-stacked-rating-label--flow .grw-rating-label-responsive{white-space:normal;}' +
+            '.grw-compact-badge.grw-stacked-rating-flow>.grw-stacked-scoreline{min-width:0;max-width:100%;flex-wrap:wrap;white-space:normal;}' +
             '.grw-compact-badge.grw-compact-badge--stacked .grw-stacked-rated{color:var(--grw-text-muted,#697688);font-weight:600;}' +
             '.grw-theme-dark .grw-compact-badge--stacked .grw-stacked-rated,[data-grw-preview-theme="dark"] .grw-compact-badge--stacked .grw-stacked-rated{color:var(--grw-text-muted,#94a3b8);}' +
             '.grw-compact-badge.grw-compact-badge--stacked .grw-compact-divider{height:14px;}' +
@@ -8460,7 +8876,7 @@ const photo=authorAvatarHtml(r,true,Object.assign({},opts,{ layout: 'feed_reputa
             '.grw-compact-google{display:inline-flex;align-items:center;line-height:0;flex-shrink:0;}' +
             '.grw-compact-google svg,.grw-compact-google img{display:block;}' +
             '.grw-compact-stars{display:inline-flex;align-items:center;flex-shrink:0;}' +
-            '.grw-avatar-proof{display:inline-flex;align-items:center;gap:22px;border:1px solid #e4e9f0;border-radius:15px;padding:19px 22px;background:#fff;box-shadow:0 8px 25px-15px #243d6b30;width:max-content;max-width:none;min-width:max-content;flex-shrink:0;box-sizing:border-box;}' +
+            '.grw-avatar-proof{display:inline-flex;flex-wrap:wrap;min-width:0;max-width:100%;box-sizing:border-box;align-items:center;gap:22px;border:1px solid #e4e9f0;border-radius:15px;padding:19px 22px;background:#fff;box-shadow:0 8px 25px-15px #243d6b30;width:max-content;flex-shrink:0;}' +
             '.grw-theme-dark .grw-avatar-proof,[data-grw-preview-theme="dark"] .grw-avatar-proof{background:#12141c;border-color:#2a3142;box-shadow:0 8px 25px-15px rgba(0,0,0,.55);color:#e2e8f0;}' +
             '.grw-avatar-faces{display:flex;align-items:center;padding-right:2px;padding-left:6px;}' +
             '.grw-avatar-face{padding:0;width:var(--grw-badge-avatar-size,47px)!important;height:var(--grw-badge-avatar-size,47px)!important;border:3px solid white;border-radius:50%;background:#eef2f8;position:relative;box-shadow:0 2px 5px #1a315218;flex-shrink:0;overflow:hidden;cursor:pointer;transition:transform .2s;}' +
@@ -8478,13 +8894,12 @@ const photo=authorAvatarHtml(r,true,Object.assign({},opts,{ layout: 'feed_reputa
             '@media(max-width:500px){.grw-avatar-proof{padding:16px 13px;gap:13px;}.grw-compact-badge{gap:11px;}.grw-compact-badge strong{font-size:17px;}}' +
             '.grw-compact-badge--inline-reviews,.grw-compact-badge--essential,.grw-compact-badge--text,.grw-compact-badge--stacked,.grw-compact-badge--micro{color:var(--grw-text-primary,#263142);}' +
             '.grw-embed:has(.grw-compact-badge),.grw-typo-root:has(.grw-compact-badge),.grw-placement-shell:has(.grw-compact-badge){container-type:normal!important;container-name:none!important;}' +
-            '[data-grwidget-key]:has(.grw-compact-badge),[data-grwidget]:has(.grw-compact-badge),.grwidget-embed:has(.grw-compact-badge),[data-grw-marketing-preview]:has(.grw-compact-badge),[data-wb-builder-preview]:has(.grw-compact-badge){container-type:inline-size;container-name:grw-compact-host;}' +
-            '.grw-compact-badge.grw-compact-badge--essential,.grw-compact-badge.grw-compact-badge--text,.grw-compact-badge.grw-compact-badge--micro{display:inline-flex;flex-flow:row wrap;align-items:center;width:max-content;max-width:100cqi;min-width:min(100cqi,max-content);box-sizing:border-box;white-space:nowrap;}' +
-            '.grw-compact-badge.grw-compact-badge--micro{display:inline-flex;flex-flow:row nowrap;align-items:center;padding:12px 20px;width:max-content;max-width:none;min-width:max-content;box-sizing:border-box;white-space:nowrap;overflow:visible;}' +
-            '.grw-compact-badge.grw-compact-badge--inline-reviews{display:inline-flex;flex-flow:row nowrap;align-items:center;width:max-content;max-width:none;min-width:max-content;box-sizing:border-box;white-space:nowrap;flex-wrap:nowrap;flex-shrink:0;}' +
-            '.grw-compact-badge.grw-compact-badge--inline-reviews .grw-compact-meta{white-space:nowrap;flex:0 0 auto;min-width:max-content;max-width:none;}' +
-            '.grw-compact-badge.grw-compact-badge--stacked{display:inline-flex;flex-flow:column nowrap;align-items:center;width:max-content;max-width:100cqi;min-width:min(100cqi,max-content);box-sizing:border-box;}' +
-            '.grw-compact-badge.grw-compact-badge--stack-above:not(.grw-compact-badge--stacked){display:inline-grid;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:auto auto;justify-content:start;align-items:center;width:max-content;max-width:100cqi;min-width:min(100cqi,max-content);column-gap:14px;}' +
+            '[data-grw-marketing-preview]:has(.grw-compact-badge),[data-wb-builder-preview]:has(.grw-compact-badge){container-type:normal!important;container-name:none!important;}' +
+            '.grw-compact-badge.grw-compact-badge--essential,.grw-compact-badge.grw-compact-badge--text,.grw-compact-badge.grw-compact-badge--micro{display:inline-flex;flex-flow:row wrap;align-items:center;width:max-content;max-width:min(100%,100cqi);min-width:0;box-sizing:border-box;white-space:nowrap;}' +
+            '.grw-compact-badge.grw-compact-badge--inline-reviews{display:inline-flex;flex-flow:row wrap;align-items:center;width:max-content;max-width:min(100%,100cqi);min-width:0;box-sizing:border-box;flex-shrink:0;}' +
+            '.grw-compact-badge.grw-compact-badge--inline-reviews .grw-compact-meta{white-space:normal;flex:0 1 auto;min-width:0;max-width:100%;}' +
+            '.grw-compact-badge.grw-compact-badge--stacked{display:inline-flex;flex-flow:column nowrap;align-items:center;width:max-content;max-width:min(100%,100cqi);min-width:0;box-sizing:border-box;}' +
+            '.grw-compact-badge.grw-compact-badge--stack-above:not(.grw-compact-badge--stacked){display:inline-grid;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:auto auto;justify-content:start;align-items:center;width:max-content;max-width:min(100%,100cqi);min-width:0;column-gap:14px;}' +
             '.grw-compact-badge.grw-compact-badge--stack-above:not(.grw-compact-badge--stacked)>.grw-avatar-stack--above{grid-row:1;grid-column:1/-1;flex:none;}' +
             '.grw-compact-badge.grw-compact-badge--stack-above:not(.grw-compact-badge--stacked)>:not(.grw-avatar-stack--above){grid-row:2;}' +
             '.grw-theme-dark.grw-compact-badge--inline-reviews,.grw-theme-dark.grw-compact-badge--essential,.grw-theme-dark.grw-compact-badge--text,.grw-theme-dark.grw-compact-badge--stacked,.grw-theme-dark.grw-compact-badge--micro,[data-grw-preview-theme="dark"] .grw-compact-badge--inline-reviews,[data-grw-preview-theme="dark"] .grw-compact-badge--essential,[data-grw-preview-theme="dark"] .grw-compact-badge--text,[data-grw-preview-theme="dark"] .grw-compact-badge--stacked,[data-grw-preview-theme="dark"] .grw-compact-badge--micro{color:var(--grw-text-primary,#e2e8f0);}' +
@@ -8513,10 +8928,10 @@ function prompt97ConceptCss(){
 return ''+'.grw-embed[data-grw-layout="feed_quote_thread"],.grw-preview-quote-thread,.grw-embed[data-grw-layout="feed_signature_showcase"],.grw-preview-signature-showcase,.grw-embed[data-grw-layout="badge_pocket_proof"],.grw-preview-pocket-proof{background:transparent!important;background-color:transparent!important;box-shadow:none!important;border:none!important;padding:0!important;}.grw-embed[data-grw-layout="feed_quote_thread"],.grw-preview-quote-thread{container:quote-thread / inline-size;width:100%;max-width:600px;box-sizing:border-box;}.grw-qt-widget{width:100%;box-sizing:border-box;}.grw-qt-widget{display:grid;grid-template-columns:110px minmax(0,1fr);grid-template-rows:46px 43px;gap:8px 20px;padding:16px 20px!important;background:#fff;border:1px solid #dfe6ef;border-radius:16px;box-shadow:0 5px 18px -12px #213a5733;color:#203047}.grw-qt-source{grid-row:1 / 3;display:flex;flex-direction:column;align-items:flex-start;border-right:1px solid #e9edf3;padding-right:15px}.grw-qt-google-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;line-height:20px;color:#4a5a70}.grw-qt-google{width:19px;height:19px;flex-shrink:0}'+'.grw-qt-rating{display:flex;align-items:center;gap:6px;margin-top:8px;white-space:nowrap}.grw-qt-rating b{font-size:16px;font-weight:700;letter-spacing:-.4px;line-height:20px}.grw-qt-stars{display:inline-flex;gap:1px;color:#efad16;line-height:1;flex-shrink:0}.grw-qt-stars svg{width:10px;height:10px;fill:currentColor}.grw-qt-read{margin-top:auto;padding:0;border:0;background:none;text-align:left;font-size:10px;font-weight:600;line-height:18px;color:#4a72a4;white-space:nowrap}.grw-qt-read:hover{text-decoration:underline;text-underline-offset:3px}.grw-qt-quote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0;align-self:start;max-height:46px;font-family:Georgia,"Times New Roman",serif!important;font-size:17px!important;font-weight:400;line-height:23px!important;letter-spacing:-.16px!important;color:#24374e;quotes:none;text-align:left!important}.grw-qt-footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid #edf0f5;padding-top:10px;min-width:0}.grw-qt-portraits{display:flex;align-items:center;gap:2px}'+'.grw-qt-person{display:grid;place-items:center;width:31px;height:31px;flex-shrink:0;border:1px solid transparent;border-radius:50%;padding:2px;background:none;transition:background .15s,border-color .15s}.grw-qt-person img{display:block;width:25px;height:25px;border-radius:50%;object-fit:cover}.grw-qt-person:hover{background:#f3f6fa;border-color:#e0e7ef}.grw-qt-person[aria-pressed=true]{border-color:#b9cfea;background:#edf4fe}.grw-qt-credit{min-width:0;color:#768498}.grw-qt-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;line-height:16px;color:#33465f}.grw-qt-date{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:14px}.grw-qt-controls{display:flex;align-items:center;gap:4px}.grw-qt-controls button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid #e0e7ef;border-radius:50%;background:#fff;color:#617692;transition:background .15s,border-color .15s}.grw-qt-controls button:hover{background:#f3f7fd;border-color:#ccd9ec;color:#305f9b}'+'.grw-qt-controls svg{width:13px;height:13px}@container quote-thread (max-width:480px){.grw-qt-widget{grid-template-columns:minmax(0,1fr);grid-template-rows:20px 46px 43px;gap:9px;padding:14px 15px!important}.grw-qt-source{grid-row:auto;display:flex;flex-direction:row;align-items:center;gap:8px;border:0;padding:0;min-width:0}.grw-qt-google-label{gap:6px;font-size:11px;line-height:20px}.grw-qt-google{width:17px;height:17px}.grw-qt-rating{gap:0;margin:0}.grw-qt-rating::before{content:\'\\00b7\';margin-right:8px;color:#9aa6b6;font-size:12px}.grw-qt-rating b{font-size:13px;letter-spacing:-.2px}.grw-qt-rating .grw-qt-stars{display:inline-flex}.grw-qt-read{margin:0 0 0 auto;font-size:10px;line-height:20px}.grw-qt-quote{font-size:16px!important;line-height:23px!important;letter-spacing:-.14px!important}.grw-qt-footer{gap:7px}.grw-qt-person{width:30px;height:30px}.grw-qt-person img{width:24px;height:24px}.grw-qt-portraits{gap:1px}.grw-qt-name{font-size:11px}.grw-qt-date{font-size:9px}.grw-qt-controls{gap:3px}.grw-qt-controls button{width:26px;height:26px}}'+'@container grw-widget (max-width:480px){.grw-qt-widget{grid-template-columns:minmax(0,1fr);grid-template-rows:20px 46px 43px;gap:9px;padding:14px 15px!important}.grw-qt-source{grid-row:auto;display:flex;flex-direction:row;align-items:center;gap:8px;border:0;padding:0;min-width:0}.grw-qt-google-label{gap:6px;font-size:11px;line-height:20px}.grw-qt-google{width:17px;height:17px}.grw-qt-rating{gap:0;margin:0}.grw-qt-rating::before{content:\'\\00b7\';margin-right:8px;color:#9aa6b6;font-size:12px}.grw-qt-rating b{font-size:13px;letter-spacing:-.2px}.grw-qt-rating .grw-qt-stars{display:inline-flex}.grw-qt-read{margin:0 0 0 auto;font-size:10px;line-height:20px}.grw-qt-quote{font-size:16px!important;line-height:23px!important;letter-spacing:-.14px!important}.grw-qt-footer{gap:7px}.grw-qt-person{width:30px;height:30px}.grw-qt-person img{width:24px;height:24px}.grw-qt-portraits{gap:1px}.grw-qt-name{font-size:11px}.grw-qt-date{font-size:9px}.grw-qt-controls{gap:3px}.grw-qt-controls button{width:26px;height:26px}}@media(max-width:480px){.grw-qt-widget{grid-template-columns:minmax(0,1fr);grid-template-rows:20px 46px 43px;gap:9px;padding:14px 15px!important}'+'.grw-qt-source{grid-row:auto;display:flex;flex-direction:row;align-items:center;gap:8px;border:0;padding:0;min-width:0}.grw-qt-google-label{gap:6px;font-size:11px;line-height:20px}.grw-qt-google{width:17px;height:17px}.grw-qt-rating{gap:0;margin:0}.grw-qt-rating::before{content:\'\\00b7\';margin-right:8px;color:#9aa6b6;font-size:12px}.grw-qt-rating b{font-size:13px;letter-spacing:-.2px}.grw-qt-rating .grw-qt-stars{display:inline-flex}.grw-qt-read{margin:0 0 0 auto;font-size:10px;line-height:20px}.grw-qt-quote{font-size:16px!important;line-height:23px!important;letter-spacing:-.14px!important}.grw-qt-footer{gap:7px}.grw-qt-person{width:30px;height:30px}.grw-qt-person img{width:24px;height:24px}.grw-qt-portraits{gap:1px}.grw-qt-name{font-size:11px}.grw-qt-date{font-size:9px}.grw-qt-controls{gap:3px}.grw-qt-controls button{width:26px;height:26px}}@media(prefers-reduced-motion:reduce){.grw-qt-widget *{transition:none!important}}.grw-embed[data-grw-layout="feed_signature_showcase"],.grw-preview-signature-showcase{container:signature / inline-size;width:100%;max-width:1010px;box-sizing:border-box;}.grw-ss-widget{width:100%;box-sizing:border-box;}'+'.grw-ss-widget{background:#fff;border:1px solid #e3e8ef;border-radius:20px;overflow:hidden;box-shadow:0 3px 7px #19314c03,0 18px 50px -28px #19314c45;color:#182536}.grw-ss-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 30px!important;border-bottom:1px solid #ecf0f4}.grw-ss-source{display:flex;align-items:center;gap:11px}.grw-ss-google{width:28px;height:28px;flex-shrink:0}.grw-ss-source strong{font-size:16px!important;letter-spacing:-.3px!important;font-weight:650}.grw-ss-rating{display:flex;align-items:center;gap:12px}.grw-ss-rating b{font-size:23px!important;letter-spacing:-.9px!important;font-weight:700}.grw-ss-rating small{font-size:12px;color:#758294}.grw-ss-stars{display:inline-flex;gap:2px;vertical-align:middle;color:#f9b400;flex-shrink:0}.grw-ss-stars svg{width:16px;height:16px;fill:currentColor}.grw-ss-rating .grw-ss-stars svg{width:17px;height:17px}.grw-ss-body{display:grid;grid-template-columns:214px minmax(0,1fr);gap:32px;padding:23px 30px 24px!important}.grw-ss-tabs{display:flex;flex-direction:column;gap:5px;align-self:start}'+'.grw-ss-tab{position:relative;display:flex;align-items:center;gap:11px;padding:9px 12px;border:1px solid transparent;border-radius:11px;background:none;text-align:left;color:#67768a;min-width:0;transition:background .18s,border-color .18s}.grw-ss-tab:hover{background:#f6f8fb}.grw-ss-tab[aria-selected=true]{background:#f0f5fd;border-color:#e4ecf8;color:#182b47}.grw-ss-tab[aria-selected=true]::before{content:\'\';position:absolute;left:-1px;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:#4285f4}.grw-ss-avatar{width:39px;height:39px;border-radius:50%;object-fit:cover;flex-shrink:0}.grw-ss-tab-copy{min-width:0}.grw-ss-tab strong{display:block;font-size:14px;font-weight:650;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grw-ss-tab small{display:block;font-size:11px;line-height:1.4;margin-top:5px;color:#7b8796}.grw-ss-tab-chevron{width:14px;height:14px;margin-left:auto;flex-shrink:0;opacity:0;color:#4285f4}.grw-ss-tab[aria-selected=true] .grw-ss-tab-chevron{opacity:1}.grw-ss-panels{min-width:0;border-left:1px solid #edf0f5;padding-left:32px!important}'+'.grw-ss-panel[hidden]{display:none}.grw-ss-panel{min-height:244px;display:flex;flex-direction:column;justify-content:center;padding:4px 0}.grw-ss-review-top{display:flex;justify-content:space-between!important;align-items:center;gap:14px;color:#8390a0;font-size:12px;margin-bottom:21px}.grw-ss-quotation{position:relative;min-width:0;margin:0}.grw-ss-quotation::before{content:\'“\';font-family:Georgia,serif;font-size:66px;line-height:1;color:#e2e9f2;position:absolute;left:-3px;top:-6px;pointer-events:none}.grw-ss-quote{position:relative;margin:0;padding-top:28px!important;color:#263649;font-size:25px!important;font-weight:500;line-height:1.44!important;letter-spacing:-.62px!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.grw-ss-panel.grw-ss-expanded .grw-ss-quote{display:block;overflow:visible}.grw-ss-read-more{align-self:flex-start;border:0;background:none;padding:0;margin:12px 0 0;font-size:12px;line-height:20px;font-weight:600;color:#376eaf}.grw-ss-read-more[hidden]{display:none}.grw-ss-read-more:hover{text-decoration:underline;text-underline-offset:3px}'+'.grw-ss-credit{display:flex;align-items:center;gap:8px;padding-top:23px;font-size:12px;color:#7c899b}.grw-ss-credit strong{font-size:13px!important;font-weight:650;color:#344459}.grw-ss-credit span::before{content:\'\\00b7\';padding-right:8px;color:#a2aebb}.grw-ss-footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 30px!important;border-top:1px solid #edf0f5;background:#fcfdfe}.grw-ss-all-reviews{display:flex;align-items:center;gap:9px;padding:0;border:0;background:none;font-size:12px;color:#68778b;line-height:20px}.grw-ss-all-reviews strong{color:#33465f;font-weight:600}.grw-ss-all-reviews:hover strong{color:#2671d7}.grw-ss-faces{display:flex;align-items:center;padding-left:3px;margin-right:2px;width:max-content;max-width:none;height:auto;flex:0 0 auto;overflow:visible}.grw-ss-faces img,.grw-ss-faces .grw-review-avatar-initials,.grw-ss-faces .grw-p97-avatar{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;max-width:24px!important;max-height:24px!important;object-fit:cover;border-radius:50%;border:2px solid #fff;margin-left:-3px;flex:none;display:block}.grw-ss-next{display:flex;align-items:center;gap:9px;border:0;background:none;padding:3px 0;font-size:12px;font-weight:600;color:#41658d}.grw-ss-next svg,.grw-ss-all-reviews>svg{width:15px;height:15px}.grw-ss-next:hover{color:#1c65ca}'+'@container signature (max-width:650px){.grw-ss-header{padding:21px 22px!important;gap:14px}.grw-ss-source{gap:9px}.grw-ss-source strong{font-size:14px!important}.grw-ss-google{width:25px;height:25px}.grw-ss-rating{gap:8px}.grw-ss-rating b{font-size:21px!important}.grw-ss-rating small{display:none}.grw-ss-rating .grw-ss-stars svg{width:14px;height:14px}.grw-ss-body{display:flex;flex-direction:column;gap:25px;padding:24px 24px 23px!important}.grw-ss-panels{border:0;padding:0!important;order:0}.grw-ss-tabs{order:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:5px;border-top:1px solid #edf0f5;padding-top:17px}.grw-ss-panel{min-height:253px;padding-top:0}.grw-ss-review-top{margin-bottom:17px}.grw-ss-quote{font-size:23px!important;line-height:1.45!important;letter-spacing:-.5px!important}.grw-ss-credit{padding-top:22px}.grw-ss-tab{flex-direction:column;gap:8px;padding:10px 3px;text-align:center;border-radius:10px}.grw-ss-tab .grw-ss-avatar{width:37px;height:37px}.grw-ss-tab strong{font-size:10px;font-weight:600}.grw-ss-tab small,.grw-ss-tab-chevron{display:none}'+'.grw-ss-tab[aria-selected=true]::before{left:calc(50% - 10px);right:auto;width:20px;height:2px;top:auto;bottom:-1px;border-radius:2px}.grw-ss-footer{padding:17px 23px!important}.grw-ss-faces{display:none}}@container grw-widget (max-width:650px){.grw-ss-header{padding:21px 22px!important;gap:14px}.grw-ss-source{gap:9px}.grw-ss-source strong{font-size:14px!important}.grw-ss-google{width:25px;height:25px}.grw-ss-rating{gap:8px}.grw-ss-rating b{font-size:21px!important}.grw-ss-rating small{display:none}.grw-ss-rating .grw-ss-stars svg{width:14px;height:14px}.grw-ss-body{display:flex;flex-direction:column;gap:25px;padding:24px 24px 23px!important}.grw-ss-panels{border:0;padding:0!important;order:0}.grw-ss-tabs{order:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:5px;border-top:1px solid #edf0f5;padding-top:17px}.grw-ss-panel{min-height:253px;padding-top:0}.grw-ss-review-top{margin-bottom:17px}.grw-ss-quote{font-size:23px!important;line-height:1.45!important;letter-spacing:-.5px!important}.grw-ss-credit{padding-top:22px}.grw-ss-tab{flex-direction:column;gap:8px;padding:10px 3px;text-align:center;border-radius:10px}'+'.grw-ss-tab .grw-ss-avatar{width:37px;height:37px}.grw-ss-tab strong{font-size:10px;font-weight:600}.grw-ss-tab small,.grw-ss-tab-chevron{display:none}.grw-ss-tab[aria-selected=true]::before{left:calc(50% - 10px);right:auto;width:20px;height:2px;top:auto;bottom:-1px;border-radius:2px}.grw-ss-footer{padding:17px 23px!important}.grw-ss-faces{display:none}}@media(max-width:650px){.grw-ss-header{padding:21px 22px!important;gap:14px}.grw-ss-source{gap:9px}.grw-ss-source strong{font-size:14px!important}.grw-ss-google{width:25px;height:25px}.grw-ss-rating{gap:8px}.grw-ss-rating b{font-size:21px!important}.grw-ss-rating small{display:none}.grw-ss-rating .grw-ss-stars svg{width:14px;height:14px}.grw-ss-body{display:flex;flex-direction:column;gap:25px;padding:24px 24px 23px!important}.grw-ss-panels{border:0;padding:0!important;order:0}.grw-ss-tabs{order:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:5px;border-top:1px solid #edf0f5;padding-top:17px}.grw-ss-panel{min-height:253px;padding-top:0}.grw-ss-review-top{margin-bottom:17px}.grw-ss-quote{font-size:23px!important;line-height:1.45!important;letter-spacing:-.5px!important}.grw-ss-credit{padding-top:22px}'+'.grw-ss-tab{flex-direction:column;gap:8px;padding:10px 3px;text-align:center;border-radius:10px}.grw-ss-tab .grw-ss-avatar{width:37px;height:37px}.grw-ss-tab strong{font-size:10px;font-weight:600}.grw-ss-tab small,.grw-ss-tab-chevron{display:none}.grw-ss-tab[aria-selected=true]::before{left:calc(50% - 10px);right:auto;width:20px;height:2px;top:auto;bottom:-1px;border-radius:2px}.grw-ss-footer{padding:17px 23px!important}.grw-ss-faces{display:none}}@container signature (max-width:355px){.grw-ss-header{align-items:flex-start;flex-direction:column;gap:12px}.grw-ss-rating small{display:inline}.grw-ss-body{padding:21px!important}.grw-ss-footer{padding:16px 21px!important}.grw-ss-quote{font-size:21px!important}.grw-ss-all-reviews{font-size:11px}.grw-ss-next{font-size:11px;gap:5px}}@container grw-widget (max-width:355px){.grw-ss-header{align-items:flex-start;flex-direction:column;gap:12px}.grw-ss-rating small{display:inline}.grw-ss-body{padding:21px!important}.grw-ss-footer{padding:16px 21px!important}.grw-ss-quote{font-size:21px!important}.grw-ss-all-reviews{font-size:11px}.grw-ss-next{font-size:11px;gap:5px}}'+'@media(max-width:355px){.grw-ss-header{align-items:flex-start;flex-direction:column;gap:12px}.grw-ss-rating small{display:inline}.grw-ss-body{padding:21px!important}.grw-ss-footer{padding:16px 21px!important}.grw-ss-quote{font-size:21px!important}.grw-ss-all-reviews{font-size:11px}.grw-ss-next{font-size:11px;gap:5px}}@media(prefers-reduced-motion:reduce){.grw-ss-widget *{transition:none!important}}.grw-embed[data-grw-layout="badge_pocket_proof"],.grw-preview-pocket-proof{container:pocket / inline-size;width:100%;max-width:348px;min-width:0;box-sizing:border-box;}.grw-pp-widget{width:100%;box-sizing:border-box;}.grw-pp-widget{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:center;gap:15px;padding:17px 19px;border:1px solid #e0e6ee;border-radius:17px;background:#fff;box-shadow:0 2px 3px #1c304508,0 10px 28px -18px #213f6150;color:#243247}.grw-pp-rating-button{min-width:0;display:flex;align-items:center;gap:12px;padding:0;border:0;border-radius:7px;background:none;text-align:left;color:inherit}.grw-pp-google{display:block;width:29px;height:29px;flex-shrink:0}.grw-pp-rating-copy{display:grid;gap:6px;min-width:0}.grw-pp-score-line{display:flex;align-items:center;gap:10px}'+'.grw-pp-score{font-size:25px;font-weight:700;line-height:1;letter-spacing:-1px}.grw-pp-stars{display:inline-flex;gap:1px;line-height:1;color:#f9b400;flex-shrink:0}.grw-pp-stars svg{width:14px;height:14px;fill:currentColor}.grw-pp-rating-copy small{font-size:11px;line-height:1.4;color:#7f8b9c;white-space:nowrap}.grw-pp-rating-copy small b{font-weight:550;color:#55657a}.grw-pp-faces{display:flex;align-items:center;justify-content:flex-end;padding-left:8px}.grw-pp-face{position:relative;width:34px;height:34px;flex-shrink:0;padding:0;margin:0 0 0 -8px;border:3px solid #fff;border-radius:50%;background:#edf1f6;box-shadow:0 2px 5px #25496d10;transition:box-shadow .18s,transform .18s;z-index:1}.grw-pp-face:first-child{z-index:3}.grw-pp-face:nth-child(2){z-index:2}.grw-pp-face img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}.grw-pp-face:hover,.grw-pp-face:focus-visible{z-index:4;box-shadow:0 0 0 2px #b6cdef;transform:translateY(-2px)}.grw-pp-widget[data-open=true]{border-color:#c2d4ee;box-shadow:0 2px 5px #22466d0c,0 10px 30px -18px #22466d40}'+'.grw-pp-popover{position:fixed;inset:auto;margin:0;width:min(356px,calc(100vw - 24px));max-width:calc(100vw - 24px);padding:0;border:1px solid #dce5f0;border-radius:18px;background:#fff;box-shadow:0 10px 20px -12px #19355635,0 30px 70px -28px #18345065;overflow:auto;scrollbar-width:thin;scrollbar-color:#cdd8e6 transparent;color:#29374a}.grw-pp-popover:popover-open{animation:pp-reveal .18s ease-out}.grw-pp-popover::backdrop{background:transparent}.grw-pp-popover-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 14px;border-bottom:1px solid #eef1f5}.grw-pp-popover-title{display:flex;align-items:center;gap:8px}.grw-pp-popover-title .grw-pp-google{width:17px;height:17px}.grw-pp-popover-title h3{font-size:12px;font-weight:600;letter-spacing:-.1px;margin:0;color:#51657f}.grw-pp-close{width:28px;height:28px;display:grid;place-items:center;background:#f8fafd;border:1px solid #e6ebf2;border-radius:50%;color:#718198;font-size:20px;line-height:1;padding:0}.grw-pp-popover-body{padding:18px 22px 20px!important}'+'.grw-pp-person{display:flex;align-items:center;gap:10px;margin-bottom:12px}.grw-pp-person img,.grw-pp-person .grw-review-avatar-initials,.grw-pp-person .grw-p97-avatar{width:37px!important;height:37px!important;min-width:37px!important;min-height:37px!important;max-width:37px!important;max-height:37px!important;object-fit:cover;border-radius:50%;flex-shrink:0;display:block}.grw-pp-person span{min-width:0;flex:1 1 auto}.grw-pp-person strong{font-size:var(--grw-font-size-review-author,14px)!important;font-weight:var(--grw-font-weight-review-author,650)!important;color:var(--grw-color-review-author,#29374a)!important;display:block;line-height:1.3;white-space:nowrap}.grw-pp-person small{font-size:var(--grw-font-size-review-date,11px)!important;font-weight:var(--grw-font-weight-review-date,400)!important;color:var(--grw-color-review-date,#8591a2)!important;display:block;margin-top:4px}.grw-pp-person .grw-pp-stars{margin-left:auto;color:#f9b400;flex-shrink:0}.grw-pp-person .grw-pp-stars svg{width:12px;height:12px;fill:currentColor}.grw-pp-quote{font-size:var(--grw-font-size-review-text,18px)!important;line-height:1.55!important;font-weight:var(--grw-font-weight-review-text,450)!important;color:var(--grw-color-review-text,#29374a)!important;letter-spacing:-.3px!important;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.grw-pp-quote::before{content:\'“\';color:#7e9abb}.grw-pp-quote::after{content:\'”\';color:#7e9abb}.grw-pp-popover[data-expanded=true] .grw-pp-quote{display:block;overflow:visible}.grw-pp-read-more{font-size:12px;font-weight:600;color:#3973be;padding:0;background:none;border:0;margin-top:13px;line-height:20px}.grw-pp-read-more[hidden]{display:none}.grw-pp-read-more:hover{text-decoration:underline;text-underline-offset:3px}'+'.grw-pp-popover-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 20px;border-top:1px solid #edf1f6;background:#fafcfe}.grw-pp-review-tabs{display:flex;gap:7px;align-items:center}.grw-pp-review-tabs button{width:29px;height:29px;border-radius:50%;border:2px solid transparent;padding:2px;background:none}.grw-pp-review-tabs button[aria-pressed=true]{border-color:#4285f4}.grw-pp-review-tabs img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}.grw-pp-review-nav{display:flex;align-items:center;gap:6px}.grw-pp-review-nav span{font-size:10px;color:#8a98a9;margin-right:3px;white-space:nowrap}.grw-pp-review-nav button{width:28px;height:28px;border:1px solid #e2e9f2;border-radius:50%;background:#fff;display:grid;place-items:center;padding:0;color:#607997}.grw-pp-review-nav svg{width:14px;height:14px}.grw-pp-popover-note{font-size:10px;line-height:1.5;color:#929cad;margin:0;padding:10px 20px 12px;border-top:1px solid #eff2f6}@keyframes pp-reveal{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}'+'@container pocket (max-width:310px){.grw-pp-widget{grid-template-columns:minmax(0,1fr) 69px;gap:8px;padding:16px 14px}.grw-pp-google{width:24px;height:24px}.grw-pp-rating-button{gap:9px}.grw-pp-score{font-size:23px}.grw-pp-score-line{gap:6px}.grw-pp-stars svg{width:12px;height:12px}.grw-pp-rating-copy small{font-size:10px}.grw-pp-face{width:29px;height:29px;border-width:2px}.grw-pp-faces{padding-left:8px}}@container grw-widget (max-width:310px){.grw-pp-widget{grid-template-columns:minmax(0,1fr) 69px;gap:8px;padding:16px 14px}.grw-pp-google{width:24px;height:24px}.grw-pp-rating-button{gap:9px}.grw-pp-score{font-size:23px}.grw-pp-score-line{gap:6px}.grw-pp-stars svg{width:12px;height:12px}.grw-pp-rating-copy small{font-size:10px}.grw-pp-face{width:29px;height:29px;border-width:2px}.grw-pp-faces{padding-left:8px}}@media(max-width:310px){.grw-pp-widget{grid-template-columns:minmax(0,1fr) 69px;gap:8px;padding:16px 14px}.grw-pp-google{width:24px;height:24px}.grw-pp-rating-button{gap:9px}.grw-pp-score{font-size:23px}.grw-pp-score-line{gap:6px}.grw-pp-stars svg{width:12px;height:12px}'+'.grw-pp-rating-copy small{font-size:10px}.grw-pp-face{width:29px;height:29px;border-width:2px}.grw-pp-faces{padding-left:8px}}@media(prefers-reduced-motion:reduce){.grw-pp-face{transition:none}.grw-pp-popover:popover-open{animation:none}}.grw-theme-dark .grw-qt-widget,[data-grw-preview-theme="dark"] .grw-qt-widget,.grw-theme-dark .grw-ss-widget,[data-grw-preview-theme="dark"] .grw-ss-widget,.grw-theme-dark .grw-pp-widget,[data-grw-preview-theme="dark"] .grw-pp-widget{background:var(--grw-shell-bg,#12141c);border-color:var(--grw-widget-border-color,#475569);color:var(--grw-text-primary,#e2e8f0);}.grw-theme-dark .grw-qt-quote,[data-grw-preview-theme="dark"] .grw-qt-quote,.grw-theme-dark .grw-ss-quote,[data-grw-preview-theme="dark"] .grw-ss-quote,.grw-theme-dark .grw-pp-quote,[data-grw-preview-theme="dark"] .grw-pp-quote{color:var(--grw-text-primary,#e2e8f0);}.grw-theme-dark .grw-ss-footer,[data-grw-preview-theme="dark"] .grw-ss-footer,.grw-theme-dark .grw-pp-popover-footer,[data-grw-preview-theme="dark"] .grw-pp-popover-footer{background:var(--grw-feed-card-meta-bg,#1a1f2e);}'+'.grw-theme-dark .grw-pp-popover,[data-grw-preview-theme="dark"] .grw-pp-popover,.grw-theme-dark .grw-ss-tab,[data-grw-preview-theme="dark"] .grw-ss-tab{background:transparent;color:var(--grw-text-muted,#94a3b8);}.grw-theme-dark .grw-ss-tab[aria-selected=true],[data-grw-preview-theme="dark"] .grw-ss-tab[aria-selected=true]{background:#1a2744;border-color:#2a3f66;color:var(--grw-text-primary,#e2e8f0);}.grw-theme-dark .grw-pp-popover{background:var(--grw-shell-bg,#12141c);border-color:var(--grw-widget-border-color,#475569);color:var(--grw-text-primary,#e2e8f0);}.grw-qt-person .grw-review-avatar-initials,.grw-ss-tab .grw-review-avatar-initials,.grw-pp-face img,.grw-pp-face .grw-review-avatar-initials,.grw-pp-face .grw-p97-avatar,.grw-pp-review-tabs img,.grw-pp-review-tabs .grw-review-avatar-initials,.grw-pp-review-tabs .grw-p97-avatar{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;}'+'.grw-qt-person .grw-review-avatar-initials,.grw-ss-tab .grw-review-avatar-initials,.grw-pp-face .grw-review-avatar-initials{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;}.grw-pp-popover{z-index:2147483646;}.grw-pp-widget{position:relative;}.grw-qt-widget,.grw-pp-widget{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;}.grw-ss-widget,.grw-ss-next{font-family:var(--grw-font-family,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);text-align:left;}.grw-qt-quote{font-family:Georgia,\'Times New Roman\',serif!important;text-align:left!important;}.grw-qt-person img,.grw-qt-person .grw-p97-avatar{width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;max-width:25px!important;max-height:25px!important;border-radius:50%;object-fit:cover;display:block;}.grw-qt-stars{font-size:10px;}.grw-ss-stars{font-size:16px;}.grw-pp-stars{font-size:14px;}.grw-preview-quote-thread,.grw-preview-signature-showcase,.grw-preview-pocket-proof{overflow:visible!important;}.grw-pp-popover[data-grw-pp-open=true]{display:block;}.grw-qt-widget{position:relative;}.grw-qt-live,.grw-ss-live,.grw-pp-live{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}.grw-pp-person .grw-review-avatar-initials{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;}.grw-qt-dialog{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;border:1px solid #dfe6ef;border-radius:16px;padding:24px;color:#24374e;background:#fff;box-shadow:0 25px 80px #152f4f40;font-family:inherit}.grw-qt-dialog::backdrop{background:#172a445c;backdrop-filter:blur(3px)}.grw-qt-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.grw-qt-dialog h2{margin:0;font-size:18px;font-weight:650;letter-spacing:-.4px}.grw-qt-dialog-close{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;padding:0;border:1px solid #e0e7ef;border-radius:50%;background:#fff;color:#617692;font-size:22px;line-height:1}.grw-qt-dialog-author{display:flex;align-items:center;gap:11px;margin-bottom:16px}.grw-qt-dialog-avatar{width:38px;height:38px;object-fit:cover;border-radius:50%;flex-shrink:0}.grw-qt-dialog .grw-qt-name{font-size:14px;line-height:20px;overflow:visible;text-overflow:unset}.grw-qt-dialog .grw-qt-date{font-size:11px;line-height:17px;overflow:visible;text-overflow:unset}.grw-qt-dialog-stars .grw-qt-stars svg{width:13px;height:13px}.grw-qt-dialog-quote{margin:16px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.65;color:#34455c}.grw-ss-dialog{width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;border:1px solid #dfe7f0;border-radius:18px;padding:25px;color:#263649;background:#fff;box-shadow:0 30px 80px #102a4440}.grw-ss-dialog::backdrop{background:#182c465c;backdrop-filter:blur(4px)}.grw-ss-dialog header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.grw-ss-dialog h2{font-size:19px;letter-spacing:-.4px;margin:0}.grw-ss-dialog-close{display:grid;place-items:center;width:32px;height:32px;border:1px solid #e3e9f0;border-radius:50%;font-size:20px;color:#687a90;background:#fff}.grw-ss-dialog-list{display:grid;gap:18px}.grw-ss-dialog-review{padding-bottom:18px;border-bottom:1px solid #edf1f6}.grw-ss-dialog-review:last-child{padding-bottom:0;border-bottom:0}.grw-ss-dialog-author{display:flex;align-items:center;gap:10px;margin-bottom:12px}.grw-ss-dialog-author img,.grw-ss-dialog-author .grw-review-avatar-initials{width:39px;height:39px;border-radius:50%;object-fit:cover;flex-shrink:0}.grw-ss-dialog-author strong{display:block;font-size:14px}.grw-ss-dialog-author small{display:block;font-size:12px;color:#8390a0;margin-top:4px}.grw-ss-dialog blockquote{margin:13px 0 0;font-size:15px;line-height:1.7}.grw-theme-dark .grw-ss-next,[data-grw-preview-theme="dark"] .grw-ss-next{color:#93c5fd}.grw-theme-dark .grw-ss-next:hover,[data-grw-preview-theme="dark"] .grw-ss-next:hover{color:#bfdbfe}.grw-ss-review-top{justify-content:space-between!important;}';}
 function prompt97Uid(prefix){
 if(!window.__grwP97Uid)window.__grwP97Uid=0;window.__grwP97Uid+=1;return prefix+'-'+window.__grwP97Uid;}
-function prompt97ReviewsPayload(items){
+function prompt97ReviewsPayload(items,opts){
 return JSON.stringify((items || []).map(function(r){
 return {
-name: r.name || r.author_name || '',text: r.text || '',rating: r.rating,date: r.relative_time || '',photo: r.profile_photo_url || '',initials: r.initials || '',gradient: r.gradient || 'from-slate-400 to-slate-600'
+name: r.name || r.author_name || '',text: r.text || '',rating: r.rating,date: r.relative_time || '',...(usesUnifiedReviewDates(opts)? {review_timestamp:actualReviewDateTimestamp(r,opts)} : {}),...(Number(r.demo_review_timestamp)>0 ? {demo_review_timestamp:r.demo_review_timestamp} : {}),photo: r.profile_photo_url || '',initials: r.initials || '',gradient: r.gradient || 'from-slate-400 to-slate-600'
 };})).replace(/</g,'\\u003c');}
 function prompt97ParsePayload(root){
 const raw=root.getAttribute('data-grw-p97-reviews')|| '';if(!raw)return [];try { return JSON.parse(raw);} catch(e){ return [];}
@@ -8553,7 +8968,7 @@ const byName={};items.forEach(function(r){
 const name=prompt97ReviewName(r);if(name && !byName[name])byName[name]=r;});const picked=[];PROMPT97_CONCEPT_REVIEW_NAMES.forEach(function(name){
 if(byName[name])picked.push(byName[name]);});items.forEach(function(r){
 if(picked.length>=cap)return;if(picked.indexOf(r)<0)picked.push(r);});return picked.slice(0,cap).map(function(r,i){
-const name=PROMPT97_CONCEPT_REVIEW_NAMES[i] || prompt97ReviewName(r);const next=Object.assign({},r);next.name=name;next.author_name=name;if(PROMPT97_CONCEPT_REVIEW_TEXT[name])next.text=PROMPT97_CONCEPT_REVIEW_TEXT[name];if(PROMPT97_CONCEPT_REVIEW_DATE[name]){
+const name=PROMPT97_CONCEPT_REVIEW_NAMES[i] || prompt97ReviewName(r);const next=Object.assign({},r);next.name=name;next.author_name=name;if(PROMPT97_CONCEPT_REVIEW_TEXT[name])next.text=PROMPT97_CONCEPT_REVIEW_TEXT[name];if(PROMPT97_CONCEPT_REVIEW_DATE[name] && !(Number(next.demo_review_timestamp)>0)){
 next.relative_time=PROMPT97_CONCEPT_REVIEW_DATE[name];next.date=PROMPT97_CONCEPT_REVIEW_DATE[name];}
 return next;});}
 function prompt97ReviewCountNumber(count,opts){
@@ -8593,15 +9008,33 @@ const px=parseInt(size,10)|| 24;let html=authorAvatarHtml(review,true,opts || {}
         const stars = layoutShowsOpt(opts, 'quote_thread', 'stars') ? previewStarsMarkup(rating, cardStarOpts(opts), t, 10, 'grw-qt-stars') : '';
         const value = layoutShowsOpt(opts, 'quote_thread', 'rating_value') ? '<b>' + esc(formatRating(rating)) + '</b>' : '';
         const read = layoutShowsOpt(opts, 'quote_thread', 'read_more')
-            ? ("<button type=\"button\" class=\"grw-qt-read\" aria-haspopup=\"dialog\">"+L.msg("reviews.full")+"</button>"): '';const quoteHtml=layoutShowsOpt(opts,'quote_thread','review_text')?("<blockquote class=\"grw-qt-quote\" data-grw-qt-quote aria-label=\""+L.msg("reviews.by_prefix")+" ")+esc(first.name || '')+'">“' + linkedReviewTextHtml(first.text) + '”</blockquote>'
+            ? ("<button type=\"button\" class=\"grw-qt-read\" aria-haspopup=\"dialog\">"+L.msg("reviews.full")+"</button>"): '';const showQuote=layoutShowsOpt(opts,'quote_thread','review_text');const readBelowQuote=!!read && showQuote &&(usesCurrentBuilderAppearance(opts,15)|| !!(opts && opts.layoutPickerPreview));const quoteHtml=showQuote
+?("<blockquote class=\"grw-qt-quote\" data-grw-qt-quote aria-label=\""+L.msg("reviews.by_prefix")+" ")+esc(first.name || '')+'">“' + linkedReviewTextHtml(first.text) + '”</blockquote>'
             : '<blockquote class="grw-qt-quote" data-grw-qt-quote hidden></blockquote>';
+        const quoteContent = readBelowQuote
+            ? '<div class="grw-qt-quote-content">' + quoteHtml + read + '</div>'
+            : quoteHtml;
+        const readPositionStyle = readBelowQuote ? '<style>' +
+            '.grw-qt-widget:has(>.grw-qt-quote-content){grid-template-rows:none;}' +
+            '.grw-qt-quote-content{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;}' +
+            '.grw-qt-quote-content>.grw-qt-quote{align-self:stretch;}' +
+            '.grw-qt-quote-content>.grw-qt-read{margin:0;min-height:24px;white-space:normal;}' +
+            '</style>' : '';
         const portraits = items.map(function (r, i) {
             const photo = prompt97AvatarHtml(r, 25, Object.assign({}, opts, { layout: 'feed_quote_thread' }));
             return '<button type="button" class="grw-qt-person" data-grw-qt-review="'+i+'" aria-pressed="'+(i===0 ? 'true' : 'false')+("\" aria-label=\""+L.msg("navigation.show_review_prefix")+" ")+esc(r.name || L.msg('reviews.reviewer_lower'))+'" title="'+esc(r.name || '')+'">' + photo + '</button>';
         }).join('');
-        const author = layoutShowsOpt(opts, 'quote_thread', 'author') ? '<strong class="grw-qt-name" data-grw-qt-name>' + esc(first.name || '') + '</strong>' : '<strong class="grw-qt-name" data-grw-qt-name hidden></strong>';
-        const date = layoutShowsOpt(opts, 'quote_thread', 'date') ? '<span class="grw-qt-date" data-grw-qt-date>' + esc(feedReviewDateBase(first.relative_time || '') || first.relative_time || '') + '</span>' : '<span class="grw-qt-date" data-grw-qt-date hidden></span>';
+        const author = layoutShowsOpt(opts, 'quote_thread', 'author') ? '<strong class="grw-qt-name" data-grw-qt-name>' + esc(displayReviewAuthorName(first, opts, first.name)) + '</strong>' : '<strong class="grw-qt-name" data-grw-qt-name hidden></strong>';
+        const date = layoutShowsOpt(opts, 'quote_thread', 'date') ? '<span class="grw-qt-date" data-grw-qt-date>' + (usesUnifiedReviewDates(opts) ? unifiedReviewDateHtml(first,opts,'quote_thread',null,'span') : esc(feedReviewDateBase(first.relative_time || '') || first.relative_time || '')) + '</span>' : '<span class="grw-qt-date" data-grw-qt-date hidden></span>';
         const avatarsOn = layoutShowsOpt(opts, 'quote_thread', 'author_avatar');
+        const wrapFooter = avatarsOn && items.length > 4 && (usesCurrentBuilderAppearance(opts, 16) || !!(opts && opts.layoutPickerPreview));
+        const footerStyle = wrapFooter ? '<style>@container (max-width:560px){' +
+            '.grw-qt-widget:has(>.grw-qt-footer--wrap){grid-template-rows:none;}' +
+            '.grw-qt-footer.grw-qt-footer--wrap{display:flex;flex-wrap:wrap;gap:5px 8px;}' +
+            '.grw-qt-footer--wrap>.grw-qt-portraits{flex:0 0 100%;flex-wrap:wrap;gap:3px 2px;min-width:0;}' +
+            '.grw-qt-footer--wrap>.grw-qt-credit{flex:1 1 4rem;}' +
+            '.grw-qt-footer--wrap>.grw-qt-controls{flex-wrap:wrap;justify-content:flex-end;max-width:100%;margin-inline-start:auto;}' +
+            '}</style>' : '';
         const typo = conceptTypoStyle('feed_quote_thread', opts, [
             ['.grw-qt-quote', 'review_text', '17px', 400, true],
             ['.grw-qt-name', 'review_author', '12px', 600],
@@ -8609,7 +9042,7 @@ const px=parseInt(size,10)|| 24;let html=authorAvatarHtml(review,true,opts || {}
             ['.grw-qt-read', 'link', '10px', 600],
             ['.grw-qt-rating b', 'rating_value', '16px', 700],
         ]);
-        const body = typo + '<section class="grw-qt-widget" data-grw-quote-thread="1" data-grw-p97-reviews="'+esc(prompt97ReviewsPayload(items))+'" style="'+align+("\" aria-label=\""+L.msg("reviews.quote_thread")+"\">")+'<div class="grw-qt-source">'+'<span class="grw-qt-google-label">'+logo+(logo ? '<span>Google</span>' : '')+'</span>'+'<span class="grw-qt-rating">'+value+stars+'</span>'+read+'</div>'+quoteHtml+'<div class="grw-qt-footer">'+(avatarsOn ?("<div class=\"grw-qt-portraits\" role=\"group\" aria-label=\""+L.msg("navigation.choose_customer")+"\">")+portraits+'</div>' : '<div class="grw-qt-portraits" hidden></div>')+'<div class="grw-qt-credit">'+author+date+'</div>'+("<div class=\"grw-qt-controls\"><button type=\"button\" data-grw-qt-step=\"-1\" aria-label=\""+L.msg("navigation.previous_customer")+"\">")+prompt97Arrow('previous')+("</button><button type=\"button\" data-grw-qt-step=\"1\" aria-label=\""+L.msg("navigation.next_customer")+"\">")+prompt97Arrow('next')+'</button></div>'+'</div><span class="grw-qt-live" aria-live="polite" aria-atomic="true"></span></section>';void name;void place;return wrapPreviewWidgetShell(body,opts,theme,'grw-mock grw-preview-quote-thread overflow-visible w-full min-w-0 '+(t.transparent ? 'grw-theme-transparent' :(t.dark ? 'grw-theme-dark' : 'grw-theme-light')),conceptShellExtra(opts),conceptShellAttrs(opts,'feed_quote_thread'));}
+        const body = typo + readPositionStyle + footerStyle + '<section class="grw-qt-widget" data-grw-quote-thread="1" data-grw-p97-reviews="'+esc(prompt97ReviewsPayload(items,opts))+'" style="'+align+("\" aria-label=\""+L.msg("reviews.quote_thread")+"\">")+'<div class="grw-qt-source">'+'<span class="grw-qt-google-label">'+logo+(logo ? '<span>Google</span>' : '')+'</span>'+'<span class="grw-qt-rating">'+value+stars+'</span>'+(readBelowQuote ? '' : read)+'</div>'+quoteContent+'<div class="grw-qt-footer' + (wrapFooter ? ' grw-qt-footer--wrap' : '') + '">'+(avatarsOn ?("<div class=\"grw-qt-portraits\" role=\"group\" aria-label=\""+L.msg("navigation.choose_customer")+"\">")+portraits+'</div>' : '<div class="grw-qt-portraits" hidden></div>')+'<div class="grw-qt-credit">'+author+date+'</div>'+("<div class=\"grw-qt-controls\"><button type=\"button\" data-grw-qt-step=\"-1\" aria-label=\""+L.msg("navigation.previous_customer")+"\">")+prompt97Arrow('previous')+("</button><button type=\"button\" data-grw-qt-step=\"1\" aria-label=\""+L.msg("navigation.next_customer")+"\">")+prompt97Arrow('next')+'</button></div>'+'</div><span class="grw-qt-live" aria-live="polite" aria-atomic="true"></span></section>';void name;void place;return wrapPreviewWidgetShell(body,opts,theme,'grw-mock grw-preview-quote-thread overflow-visible w-full min-w-0 '+(t.transparent ? 'grw-theme-transparent' :(t.dark ? 'grw-theme-dark' : 'grw-theme-light')),conceptShellExtra(opts),conceptShellAttrs(opts,'feed_quote_thread'));}
 function signatureShowcaseLayout(name,rating,count,reviews,opts,place){
 const t=tokensFromOpts(opts);const theme=(opts && opts.theme)|| 'light';const items=prompt97ConceptPreviewReviews(reviewsForPreview({ reviews: reviews },Object.assign({},opts,{ layout: 'feed_signature_showcase' })),opts);if(previewShouldKeepEmptyReviewSet(items,opts)){
 const logo=layoutShowsGoogleLogoOpt(opts,'signature_showcase','google_logo')? '<span class="grw-ss-google" data-grw-google-logo-slot="1">'+googleLogoHtml(opts,t,googleMarkSvgInner(opts,'w-7 h-7'),28,'28px')+'</span>'
@@ -8621,17 +9054,17 @@ const uid=prompt97Uid('grw-ss');const align=layoutAlignStyleOpt(opts,'signature_
 const photo=authorAvatarHtml(r,true,Object.assign({},opts,{ layout: 'feed_signature_showcase' })).replace(/class="[^"]*"/, 'class="grw-ss-avatar"');
             return '<button type="button" class="grw-ss-tab" id="' + uid + '-tab-' + i + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" tabindex="' + (i === 0 ? '0' : '-1') + '" aria-controls="' + uid + '-panel-' + i + '" data-grw-ss-review="' + i + '">' +
                 (showAvatars ? photo : '') +
-                '<span class="grw-ss-tab-copy">' + (showAuthor ? '<strong>' + esc(r.name || '') + '</strong>' : '') + (showDate ? '<small>' + esc(feedReviewDateBase(r.relative_time || '') || r.relative_time || '') + '</small>' : '') + '</span>' +
+                '<span class="grw-ss-tab-copy">' + (showAuthor ? '<strong>' + esc(displayReviewAuthorName(r, opts, r.name)) + '</strong>' : '') + (showDate ? '<small>' + (usesUnifiedReviewDates(opts) ? unifiedReviewDateHtml(r,opts,'signature_showcase',null,'span') : esc(feedReviewDateBase(r.relative_time || '') || r.relative_time || '')) + '</small>' : '') + '</span>' +
                 prompt97Chevron() + '</button>';
         }).join('');
         const panels = items.map(function (r, i) {
             const cardStars = layoutShowsOpt(opts, 'signature_showcase', 'stars') ? previewStarsMarkup(r.rating || rating, cardStarOpts(opts), t, 16, 'grw-ss-stars') : '';
-            const when = esc(feedReviewDateBase(r.relative_time || '') || r.relative_time || '');
+            const when = usesUnifiedReviewDates(opts) ? unifiedReviewDateHtml(r,opts,opts.layout,null,'span') : esc(feedReviewDateBase(r.relative_time || '') || r.relative_time || '');
             return '<article class="grw-ss-panel" id="' + uid + '-panel-' + i + '" role="tabpanel" aria-labelledby="' + uid + '-tab-' + i + '" tabindex="0"' + (i !== 0 ? ' hidden' : '') + '>' +
-                '<div class="grw-ss-review-top">' + cardStars + (showDate ? '<span>' + when + '</span>' : '') + '</div>' +
+                '<div class="grw-ss-review-top">' + cardStars + (showDate ? '<span class="grw-review-date">' + when + '</span>' : '') + '</div>' +
                 '<div class="grw-ss-quotation">' + (showText ? '<blockquote class="grw-ss-quote" id="' + uid + '-quote-' + i + '">' + linkedReviewTextHtml(r.text) + '</blockquote>' : '<blockquote class="grw-ss-quote" hidden></blockquote>') + '</div>' +
                 (showRead ? '<button type="button" class="grw-ss-read-more" aria-expanded="false" aria-controls="' + uid + '-quote-' + i + ("\" hidden>" + L.msg("reviews.read_more") + "</button>") : '') +
-                '<div class="grw-ss-credit">' + (showAuthor ? '<strong>' + esc(r.name || '') + '</strong>' : '') + ("<span>" + L.msg("reviews.google_review") + "</span></div></article>");
+                '<div class="grw-ss-credit">' + (showAuthor ? '<strong>' + esc(displayReviewAuthorName(r, opts, r.name)) + '</strong>' : '') + ("<span>" + L.msg("reviews.google_review") + "</span></div></article>");
         }).join('');
         const faces = items.slice(0, 3).map(function (r) {
             return prompt97AvatarHtml(r, 24, Object.assign({}, opts, { layout: 'feed_signature_showcase' }));
@@ -8650,7 +9083,7 @@ const photo=authorAvatarHtml(r,true,Object.assign({},opts,{ layout: 'feed_signat
             ['.grw-ss-read-more,.grw-ss-all-reviews', 'link', '12px', 600],
             ['.grw-ss-all-reviews', 'review_count', '12px', 400],
         ]);
-        const body = typo + '<section class="grw-ss-widget" data-grw-signature-showcase="1" data-grw-p97-reviews="' + esc(prompt97ReviewsPayload(items)) + '" style="' + align + ("\" aria-label=\""+L.msg("reviews.showcase")+"\">")+'<header class="grw-ss-header"><div class="grw-ss-source">'+logo+("<strong>"+L.msg("reviews.google_reviews")+"</strong></div><div class=\"grw-ss-rating\">")+value+stars+label+'</div></header>'+("<div class=\"grw-ss-body\"><div class=\"grw-ss-tabs\" role=\"tablist\" aria-label=\""+L.msg("navigation.choose_customer")+"\" aria-orientation=\"vertical\">")+tabs+'</div>'+'<div class="grw-ss-panels">'+panels+'</div></div>'+'<footer class="grw-ss-footer">'+countBtn+("<button type=\"button\" class=\"grw-ss-next\">"+L.msg("navigation.next_review_prefix")+" ")+prompt97NextArrow()+'</button></footer>'+'<span class="grw-ss-live" aria-live="polite" aria-atomic="true"></span></section>';void name;void place;return wrapPreviewWidgetShell(body,opts,theme,'grw-mock grw-preview-signature-showcase overflow-visible w-full min-w-0 '+(t.transparent ? 'grw-theme-transparent' :(t.dark ? 'grw-theme-dark' : 'grw-theme-light')),conceptShellExtra(opts),conceptShellAttrs(opts,'feed_signature_showcase'));}
+        const body = typo + '<section class="grw-ss-widget" data-grw-signature-showcase="1" data-grw-p97-reviews="' + esc(prompt97ReviewsPayload(items, opts)) + '" style="' + align + ("\" aria-label=\""+L.msg("reviews.showcase")+"\">")+'<header class="grw-ss-header"><div class="grw-ss-source">'+logo+("<strong>"+L.msg("reviews.google_reviews")+"</strong></div><div class=\"grw-ss-rating\">")+value+stars+label+'</div></header>'+("<div class=\"grw-ss-body\"><div class=\"grw-ss-tabs\" role=\"tablist\" aria-label=\""+L.msg("navigation.choose_customer")+"\" aria-orientation=\"vertical\">")+tabs+'</div>'+'<div class="grw-ss-panels">'+panels+'</div></div>'+'<footer class="grw-ss-footer">'+countBtn+("<button type=\"button\" class=\"grw-ss-next\">"+L.msg("navigation.next_review_prefix")+" ")+prompt97NextArrow()+'</button></footer>'+'<span class="grw-ss-live" aria-live="polite" aria-atomic="true"></span></section>';void name;void place;return wrapPreviewWidgetShell(body,opts,theme,'grw-mock grw-preview-signature-showcase overflow-visible w-full min-w-0 '+(t.transparent ? 'grw-theme-transparent' :(t.dark ? 'grw-theme-dark' : 'grw-theme-light')),conceptShellExtra(opts),conceptShellAttrs(opts,'feed_signature_showcase'));}
 function pocketProofLayout(name,rating,count,reviews,opts,place){
 const t=tokensFromOpts(opts);const theme=(opts && opts.theme)|| 'light';const items=prompt97ConceptPreviewReviews(reviewsForPreview({ reviews: reviews },Object.assign({},opts,{ layout: 'badge_pocket_proof' })),opts);const uid=prompt97Uid('grw-pp');const align=layoutAlignStyleOpt(opts,'pocket_proof','card');const logo=layoutShowsGoogleLogoOpt(opts,'pocket_proof','google_logo')? '<span class="grw-pp-google" data-grw-google-logo-slot="1">'+googleLogoHtml(opts,t,googleMarkSvgInner(opts,'w-7 h-7'),29,'29px')+'</span>'
 : '';const stars=layoutShowsOpt(opts,'pocket_proof','stars')? previewStarsMarkup(rating,headerStarOpts(opts),t,14,'grw-pp-stars'): '';const value=layoutShowsOpt(opts,'pocket_proof','rating_value')? '<b class="grw-pp-score">'+esc(formatRating(rating))+'</b>' : '';const showAvatars=layoutShowsOpt(opts,'pocket_proof','author_avatar');const faces=items.slice(0,3).map(function(r,i){
@@ -8682,17 +9115,18 @@ const photo=prompt97AvatarHtml(r,34,Object.assign({},opts,{ layout: 'badge_pocke
         const popover = '<div class="grw-pp-popover" id="' + uid + '-popover" popover="auto" role="dialog" aria-labelledby="' + uid + '-title">' +
             '<header class="grw-pp-popover-header"><div class="grw-pp-popover-title">' + logo.replace('grw-pp-google', 'grw-pp-google') + '<h3 id="' + uid + ("-title\">" + L.msg("reviews.person") + "</h3></div><button type=\"button\" class=\"grw-pp-close\" aria-label=\"" + L.msg("reviews.close_pocket") + "\">×</button></header>") +
             '<div class="grw-pp-popover-body"><div class="grw-pp-person"></div><blockquote class="grw-pp-quote" id="' + uid + '-quote"></blockquote>' +
-            (layoutShowsOpt(opts, 'pocket_proof', 'read_more') ? '<button type="button" class="grw-pp-read-more" aria-expanded="false" aria-controls="' + uid + ("-quote\" hidden>"+L.msg("reviews.read_more")+"</button>"): '<button type="button" class="grw-pp-read-more" hidden></button>')+("</div><footer class=\"grw-pp-popover-footer\"><div class=\"grw-pp-review-tabs\" aria-label=\""+L.msg("navigation.choose_pocket")+"\">")+popTabs+'</div>'+("<div class=\"grw-pp-review-nav\"><span data-grw-pp-position></span><button type=\"button\" data-grw-pp-step=\"-1\" aria-label=\""+L.msg("navigation.previous_pocket")+"\">")+prompt97Arrow('previous')+("</button><button type=\"button\" data-grw-pp-step=\"1\" aria-label=\""+L.msg("navigation.next_pocket")+"\">")+prompt97Arrow('next')+'</button></div></footer>'+'<span class="grw-pp-live" aria-live="polite" aria-atomic="true"></span></div>';const body=typo+'<section class="grw-pp-widget" data-grw-pocket-proof="1" data-open="false" data-grw-p97-reviews="' + esc(prompt97ReviewsPayload(items)) + '" style="' + align + ("\" aria-label=\"" + L.msg("reviews.compact") + "\">") +
+            (layoutShowsOpt(opts, 'pocket_proof', 'read_more') ? '<button type="button" class="grw-pp-read-more" aria-expanded="false" aria-controls="' + uid + ("-quote\" hidden>"+L.msg("reviews.read_more")+"</button>"): '<button type="button" class="grw-pp-read-more" hidden></button>')+("</div><footer class=\"grw-pp-popover-footer\"><div class=\"grw-pp-review-tabs\" aria-label=\""+L.msg("navigation.choose_pocket")+"\">")+popTabs+'</div>'+("<div class=\"grw-pp-review-nav\"><span data-grw-pp-position></span><button type=\"button\" data-grw-pp-step=\"-1\" aria-label=\""+L.msg("navigation.previous_pocket")+"\">")+prompt97Arrow('previous')+("</button><button type=\"button\" data-grw-pp-step=\"1\" aria-label=\""+L.msg("navigation.next_pocket")+"\">")+prompt97Arrow('next')+'</button></div></footer>'+'<span class="grw-pp-live" aria-live="polite" aria-atomic="true"></span></div>';const body=typo+'<section class="grw-pp-widget" data-grw-pocket-proof="1" data-open="false" data-grw-p97-reviews="' + esc(prompt97ReviewsPayload(items, opts)) + '" style="' + align + ("\" aria-label=\"" + L.msg("reviews.compact") + "\">") +
 
             ("<button type=\"button\" class=\"grw-pp-rating-button\" aria-label=\"" + L.msg("rating.rated") + " ") + esc(formatRating(rating)) + ' ' + L.msg('reviews.google_reviews_lower') + '. ' + L.msg('reviews.customers') + '" aria-haspopup="dialog" aria-expanded="false" aria-controls="' + uid + '-popover">' +
             logo + '<span class="grw-pp-rating-copy"><span class="grw-pp-score-line">' + value + stars + '</span>' +
             (smallBits.length ? '<small>' + smallBits.join(' · ') + '</small>' : '') + '</span></button>' +
             (showAvatars ? ("<div class=\"grw-pp-faces\" aria-label=\""+L.msg("reviews.people")+"\">")+faces+'</div>' : '<div class="grw-pp-faces" hidden></div>')+popover+'</section>';void name;void place;return wrapPreviewWidgetShell(body,opts,theme,'grw-mock grw-preview-pocket-proof overflow-visible w-full min-w-0 '+(t.transparent ? 'grw-theme-transparent' :(t.dark ? 'grw-theme-dark' : 'grw-theme-light')),conceptShellExtra(opts),conceptShellAttrs(opts,'badge_pocket_proof'));}
-function initPreviewQuoteThread(host){
+function initPreviewQuoteThread(host,opts){
 const root=host.querySelector('[data-grw-quote-thread]');if(!root || root.__grwQtBound)return;root.__grwQtBound=true;const people=prompt97ParsePayload(root);if(!people.length)return;let selected=0;const quote=root.querySelector('[data-grw-qt-quote]');const nameEl=root.querySelector('[data-grw-qt-name]');const dateEl=root.querySelector('[data-grw-qt-date]');const live=root.querySelector('.grw-qt-live');function select(index,focus){
 selected=(index+people.length)% people.length;const review=people[selected];if(quote){
 L.html(quote,'“'+linkedReviewTextHtml(review.text)+'”',null);L.attribute(quote,'aria-label',(L.msg("reviews.by_prefix")+" ")+(review.name || ''),null);}
-if(nameEl)L.text(nameEl,review.name || '',null);if(dateEl)L.text(dateEl,L.relative(review.date || ''),null);root.querySelectorAll('.grw-qt-person').forEach(function(btn,i){
+if(nameEl)L.text(nameEl,displayReviewAuthorName(review,opts,review.name),null);if(dateEl){ if(usesUnifiedReviewDates(opts))L.html(dateEl,unifiedReviewDateHtml(review,opts,'quote_thread',null,'span'),opts);else L.text(dateEl,L.relative(review.date || ''),null);}
+root.querySelectorAll('.grw-qt-person').forEach(function(btn,i){
 L.attribute(btn,'aria-pressed',i===selected ? 'true' : 'false',null);});if(live)L.text(live,L.msg('reviews.live_position',{index:selected+1,count:people.length})+': '+(review.name || ''),null);const portraits=root.querySelectorAll('.grw-qt-person');if(focus && portraits[selected])portraits[selected].focus({ preventScroll: true });}
 const readBtn=root.querySelector('.grw-qt-read');let qtInvoker=null;const qtDialog=document.createElement('dialog');qtDialog.className='grw-qt-dialog';qtDialog.id=prompt97Uid('grw-qt-dialog');L.attribute(qtDialog,'aria-labelledby',qtDialog.id+'-title',null);L.inherit(qtDialog,host);L.html(qtDialog,'<header class="grw-qt-dialog-header"><h2 id="' + qtDialog.id + ("-title\">" + L.msg("reviews.google_review") + "</h2><button type=\"button\" class=\"grw-qt-dialog-close\" aria-label=\"" + L.msg("reviews.close_full") + "\">×</button></header><div class=\"grw-qt-dialog-author\"></div><div class=\"grw-qt-dialog-stars\"></div><blockquote class=\"grw-qt-dialog-quote\"></blockquote>"), null);
         prompt97AdoptDialog(qtDialog);
@@ -8707,9 +9141,10 @@ const readBtn=root.querySelector('.grw-qt-read');let qtInvoker=null;const qtDial
             const nameNode = qtDialog.querySelector('.grw-qt-name');
             const dateNode = qtDialog.querySelector('.grw-qt-date');
             if (nameNode) L.text(nameNode, review.name || '', null);
-            if (dateNode) L.text(dateNode, L.relative(review.date || ''), null);
+            if (dateNode) { if (usesUnifiedReviewDates(opts)) L.html(dateNode,unifiedReviewDateHtml(review,opts,'quote_thread',null,'span'),opts);else L.text(dateNode, L.relative(review.date || ''), null); }
             const starsNode = qtDialog.querySelector('.grw-qt-dialog-stars');
             if (starsNode) L.html(starsNode, prompt97DialogStars(review.rating, 'grw-qt-stars'), null);
+            if (usesCurrentBuilderAppearance(opts, 12)) applyCurrentStarSpacing(qtDialog, opts);
             const quoteNode = qtDialog.querySelector('.grw-qt-dialog-quote');
             if (quoteNode) L.html(quoteNode, '“' + linkedReviewTextHtml(review.text) + '”', null);
             qtInvoker = button;
@@ -8749,7 +9184,7 @@ const readBtn=root.querySelector('.grw-qt-read');let qtInvoker=null;const qtDial
         }
     }
 
-    function initPreviewSignatureShowcase(host) {
+    function initPreviewSignatureShowcase(host, opts) {
         const root = host.querySelector('[data-grw-signature-showcase]');
         if (!root || root.__grwSsBound) return;
         root.__grwSsBound = true;
@@ -8767,7 +9202,7 @@ const readBtn=root.querySelector('.grw-qt-read');let qtInvoker=null;const qtDial
         L.inherit(ssDialog, host);
     L.html(ssDialog, '<header><h2 id="' + ssDialog.id + ("-title\">"+L.msg("reviews.customers")+"</h2><button type=\"button\" class=\"grw-ss-dialog-close\" aria-label=\""+L.msg("reviews.close_customers")+"\">×</button></header><div class=\"grw-ss-dialog-list\">")+people.map(function(r){
 return '<article class="grw-ss-dialog-review"><div class="grw-ss-dialog-author">'+prompt97DialogAvatar(r,39,'grw-ss-avatar')+'<div><strong></strong><small></small></div></div>'+prompt97DialogStars(r.rating,'grw-ss-stars')+'<blockquote></blockquote></article>';}).join('')+'</div>',null);ssDialog.querySelectorAll('.grw-ss-dialog-review').forEach(function(article,i){
-const r=people[i] || {};const strong=article.querySelector('strong');const small=article.querySelector('small');const quote=article.querySelector('blockquote');if(strong)L.text(strong,r.name || '',null);if(small)L.text(small,r.date || '',null);if(quote)L.html(quote,linkedReviewTextHtml(r.text),null);});prompt97AdoptDialog(ssDialog);const allBtn=root.querySelector('.grw-ss-all-reviews');if(allBtn)L.attribute(allBtn,'aria-controls',ssDialog.id,null);ssDialog.addEventListener('click',function(event){
+const r=people[i] || {};const strong=article.querySelector('strong');const small=article.querySelector('small');const quote=article.querySelector('blockquote');if(strong)L.text(strong,r.name || '',null);if(small)L.text(small,r.date || '',null);if(quote)L.html(quote,linkedReviewTextHtml(r.text),null);});prompt97AdoptDialog(ssDialog);if(usesCurrentBuilderAppearance(opts,12))applyCurrentStarSpacing(ssDialog,opts);const allBtn=root.querySelector('.grw-ss-all-reviews');if(allBtn)L.attribute(allBtn,'aria-controls',ssDialog.id,null);ssDialog.addEventListener('click',function(event){
 if(event.target.closest('.grw-ss-dialog-close'))ssDialog.close();else if(event.target===ssDialog){
 const rect=ssDialog.getBoundingClientRect();if(event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom)ssDialog.close();}
 });ssDialog.addEventListener('close',function(){
@@ -8789,8 +9224,8 @@ event.preventDefault();event.stopPropagation();ssInvoker=button;if(typeof ssDial
 tablist.addEventListener('keydown',function(event){
 const horizontal=tablist.getAttribute('aria-orientation')==='horizontal';const previous=horizontal ? 'ArrowLeft' : 'ArrowUp';const next=horizontal ? 'ArrowRight' : 'ArrowDown';if([previous,next,'Home','End'].indexOf(event.key)<0)return;event.preventDefault();select(event.key==='Home' ? 0 : event.key==='End' ? tabs.length-1 : selected+(event.key===previous ?-1 : 1),true);});}
 if(typeof ResizeObserver==='function')new ResizeObserver(measure).observe(root);if(document.fonts && document.fonts.ready)document.fonts.ready.then(measure);measure();}
-function initPreviewPocketProof(host){
-const root=host.querySelector('[data-grw-pocket-proof]');if(!root || root.__grwPpBound)return;root.__grwPpBound=true;const people=prompt97ParsePayload(root);const popover=root.querySelector('.grw-pp-popover');const ratingBtn=root.querySelector('.grw-pp-rating-button');const more=popover ? popover.querySelector('.grw-pp-read-more'): null;if(!popover || !people.length)return;let selected=0;let invoker=null;const hasPopover=typeof popover.showPopover==='function';function isOpen(){
+function initPreviewPocketProof(host,opts){
+const root=host.querySelector('[data-grw-pocket-proof]');if(!root || root.__grwPpBound)return;root.__grwPpBound=true;const people=prompt97ParsePayload(root);const popover=root.querySelector('.grw-pp-popover');const ratingBtn=root.querySelector('.grw-pp-rating-button');const more=popover ? popover.querySelector('.grw-pp-read-more'): null;if(!popover || !people.length)return;let localeOpts=usesBuilderAuditAppearance(opts)? opts : null;if(localeOpts)L.configure(popover,localeOpts);let selected=0;let invoker=null;const hasPopover=typeof popover.showPopover==='function';function isOpen(){
 if(hasPopover)return popover.matches(':popover-open');return popover.getAttribute('data-grw-pp-open')==='true';}
 function adoptPopover(){
 document.querySelectorAll('body > .grw-pp-popover').forEach(function(node){
@@ -8807,23 +9242,25 @@ position();}
 function avatarHtml(review){
 if(review.photo)return '<img src="' + esc(review.photo) + '" alt="" width="37" height="37">';return '<div class="grw-review-avatar-initials">'+esc(review.initials || '')+'</div>';}
 function render(index){
-selected=(index+people.length)% people.length;const r=people[selected];L.attribute(popover,'data-expanded','false',null);const person=popover.querySelector('.grw-pp-person');if(person){
-L.html(person,avatarHtml(r)+'<span><strong>'+esc(r.name || '')+'</strong><small>'+esc(L.relative(r.date || ''))+'</small></span>'+prompt97DialogStars(r.rating,'grw-pp-stars'),null);}
-const quote=popover.querySelector('.grw-pp-quote');if(quote)L.html(quote,linkedReviewTextHtml(r.text),null);if(more){
-L.attribute(more,'aria-expanded','false',null);L.text(more,L.msg("reviews.read_more"),null);}
+if(usesBuilderAuditAppearance(root.__grwPocketOpts)){
+opts=root.__grwPocketOpts;localeOpts=opts;L.configure(popover,localeOpts);}
+selected=(index+people.length)% people.length;const r=people[selected];L.attribute(popover,'data-expanded','false',localeOpts);const person=popover.querySelector('.grw-pp-person');if(person){
+L.html(person,avatarHtml(r)+'<span>'+((!usesUnifiedReviewDates(opts)|| layoutShowsOpt(opts,'pocket_proof','author'))? '<strong>'+esc(displayReviewAuthorName(r,opts,r.name))+'</strong>' : '')+'<small>'+(usesUnifiedReviewDates(opts)? unifiedReviewDateHtml(r,opts,'pocket_proof',null,'span'): esc(L.relative(r.date || '')))+'</small></span>'+prompt97DialogStars(r.rating,'grw-pp-stars'),localeOpts);if(usesCurrentBuilderAppearance(opts,12))applyCurrentStarSpacing(popover,opts);}
+const quote=popover.querySelector('.grw-pp-quote');if(quote)L.html(quote,linkedReviewTextHtml(r.text),localeOpts);if(more){
+L.attribute(more,'aria-expanded','false',localeOpts);L.text(more,L.msg("reviews.read_more"),localeOpts);}
 popover.querySelectorAll('[data-grw-pp-person]').forEach(function(b){
-L.attribute(b,'aria-pressed',String(Number(b.getAttribute('data-grw-pp-person'))===selected),null);});const pos=popover.querySelector('[data-grw-pp-position]');if(pos)L.text(pos,(selected+1)+' / '+people.length,null);const live=popover.querySelector('.grw-pp-live');if(live)L.text(live,L.msg('reviews.live_position',{index:selected+1,count:people.length})+': '+(r.name || ''),null);measure();}
+L.attribute(b,'aria-pressed',String(Number(b.getAttribute('data-grw-pp-person'))===selected),localeOpts);});const pos=popover.querySelector('[data-grw-pp-position]');if(pos)L.text(pos,(selected+1)+' / '+people.length,localeOpts);const live=popover.querySelector('.grw-pp-live');if(live)L.text(live,L.msg('reviews.live_position',{index:selected+1,count:people.length})+': '+(r.name || ''),localeOpts);measure();}
 function openPopover(){
 if(hasPopover){
 if(!isOpen())popover.showPopover();} else {
-L.attribute(popover,'data-grw-pp-open','true',null);popover.style.display='block';}
-L.attribute(root,'data-open','true',null);if(ratingBtn)L.attribute(ratingBtn,'aria-expanded','true',null);measure();const closeBtn=popover.querySelector('.grw-pp-close');if(closeBtn)closeBtn.focus({ preventScroll: true });}
+L.attribute(popover,'data-grw-pp-open','true',localeOpts);popover.style.display='block';}
+L.attribute(root,'data-open','true',localeOpts);if(ratingBtn)L.attribute(ratingBtn,'aria-expanded','true',localeOpts);measure();const closeBtn=popover.querySelector('.grw-pp-close');if(closeBtn)closeBtn.focus({ preventScroll: true });}
 function closePopover(){
 if(hasPopover)popover.hidePopover();else {
-L.attribute(popover,'data-grw-pp-open','false',null);popover.style.display='none';}
-L.attribute(root,'data-open','false',null);if(ratingBtn)L.attribute(ratingBtn,'aria-expanded','false',null);if(invoker && invoker.isConnected)invoker.focus({ preventScroll: true });}
+L.attribute(popover,'data-grw-pp-open','false',localeOpts);popover.style.display='none';}
+L.attribute(root,'data-open','false',localeOpts);if(ratingBtn)L.attribute(ratingBtn,'aria-expanded','false',localeOpts);if(invoker && invoker.isConnected)invoker.focus({ preventScroll: true });}
 if(hasPopover && ratingBtn){
-L.attribute(ratingBtn,'popovertarget',popover.id,null);L.attribute(ratingBtn,'popovertargetaction','toggle',null);}
+L.attribute(ratingBtn,'popovertarget',popover.id,localeOpts);L.attribute(ratingBtn,'popovertargetaction','toggle',localeOpts);}
 root.addEventListener('click',function(event){
 const b=event.target.closest('button');if(!b || !root.contains(b))return;if(b===ratingBtn){
 invoker=b;render(selected);if(!hasPopover){
@@ -8833,17 +9270,17 @@ event.preventDefault();invoker=b;render(Number(b.getAttribute('data-grw-pp-perso
 });popover.addEventListener('click',function(event){
 const b=event.target.closest('button');if(!b)return;if(b.classList.contains('grw-pp-close')){
 event.preventDefault();closePopover();} else if(b.hasAttribute('data-grw-pp-person'))render(Number(b.getAttribute('data-grw-pp-person')));else if(b.hasAttribute('data-grw-pp-step'))render(selected+Number(b.getAttribute('data-grw-pp-step')));else if(b===more){
-const expanded=popover.getAttribute('data-expanded')!=='true';L.attribute(popover,'data-expanded',String(expanded),null);L.text(more,expanded ? L.msg("reviews.show_less"): L.msg("reviews.read_more"),null);L.attribute(more,'aria-expanded',String(expanded),null);position();}
+const expanded=popover.getAttribute('data-expanded')!=='true';L.attribute(popover,'data-expanded',String(expanded),localeOpts);L.text(more,expanded ? L.msg("reviews.show_less"): L.msg("reviews.read_more"),localeOpts);L.attribute(more,'aria-expanded',String(expanded),localeOpts);position();}
 });if(hasPopover){
 popover.addEventListener('toggle',function(event){
-const open=event.newState==='open';L.attribute(root,'data-open',String(open),null);if(ratingBtn)L.attribute(ratingBtn,'aria-expanded',String(open),null);if(open){
+const open=event.newState==='open';L.attribute(root,'data-open',String(open),localeOpts);if(ratingBtn)L.attribute(ratingBtn,'aria-expanded',String(open),localeOpts);if(open){
 measure();const closeBtn=popover.querySelector('.grw-pp-close');if(closeBtn)closeBtn.focus({ preventScroll: true });} else if(invoker && invoker.isConnected)invoker.focus({ preventScroll: true });});} else {
 popover.style.display='none';}
 window.addEventListener('resize',position,{ passive: true });window.addEventListener('scroll',position,{ passive: true });if(typeof ResizeObserver==='function')new ResizeObserver(position).observe(root);if(document.fonts && document.fonts.ready)document.fonts.ready.then(measure);}
 function reputationSnapshotCss(){
 return ''+'.grw-preview-reputation-snapshot,.grw-preview-reputation-snapshot>.grw-google-tracer-inner{overflow:visible!important;}'+'.grw-rs-widget{width:100%;max-width:590px;margin-inline:auto;border:var(--grw-widget-border-width,1px) solid var(--grw-widget-border-color,#dce5f0);border-radius:var(--grw-widget-border-radius,20px);background:var(--grw-shell-bg,#fff);box-shadow:0 2px 3px rgba(38,60,85,.01),0 24px 48px -30px rgba(39,63,98,.314);overflow:visible;color:var(--grw-text-primary,#26374e);box-sizing:border-box;}'+'.grw-embed[data-grw-layout="feed_reputation_snapshot"],.grw-preview-reputation-snapshot,.grw-embed[data-grw-layout="feed_mini_slider"],.grw-preview-mini-slider,.grw-embed[data-grw-layout="feed_review_mosaic"],.grw-preview-review-mosaic,.grw-embed[data-grw-layout="feed_photo_spotlight"],.grw-embed[data-grw-layout="feed_review_ribbon"],.grw-embed[data-grw-layout="badge_review_request"]{background:transparent!important;background-color:transparent!important;box-shadow:none!important;border:none!important;padding:0!important;}'+'.grw-rs-testimony{padding:28px 34px 25px;}'+'.grw-rs-widget .grw-ai-summary-card{width:auto!important;max-width:calc(100% - 64px)!important;min-width:0!important;box-sizing:border-box!important;margin:16px 32px 0!important;}'+'.grw-rs-widget .grw-ai-summary-card .grw-ai-summary-card__frame{padding:0!important;background:none!important;box-shadow:none!important;border:0!important;}'+'.grw-rs-widget .grw-ai-summary-card .grw-ai-summary-card__inner{border:1px solid var(--grw-widget-border-color,#c9ddfa)!important;box-shadow:none!important;}'+'.grw-rs-widget[data-grw-rs-align="center"] .grw-rs-kicker{justify-content:center!important;}'+'.grw-rs-widget[data-grw-rs-align="center"] .grw-rs-quotation{padding-left:0;margin-left:auto;margin-right:auto;display:flex;flex-direction:column;align-items:center;text-align:center;}'+'.grw-rs-widget[data-grw-rs-align="center"] .grw-rs-quotation .grw-rs-quote-symbol{left:auto;right:auto;}'+'.grw-rs-widget[data-grw-rs-align="center"] .grw-rs-quotation figcaption{justify-content:center;}'+'.grw-rs-widget[data-grw-rs-align="center"] .grw-rs-people{padding-left:0;justify-content:center;}'+'.grw-rs-widget[data-grw-rs-align="center"] .grw-rs-faces{justify-content:center;}'+'.grw-rs-widget[data-grw-rs-align="center"] .grw-rs-proof-footer{justify-content:center!important;}'+'.grw-rs-kicker{display:flex;align-items:center;justify-content:space-between!important;font-size:12px;color:var(--grw-text-muted,#8390a2);font-weight:500;}'+'.grw-rs-kicker [data-grw-google-logo-slot] svg,.grw-rs-kicker .grw-google-logo{width:22px;height:22px;display:block;}'+'.grw-rs-quotation{margin:21px 0 22px;position:relative;padding-left:32px;}'+'.grw-rs-quote-symbol{position:absolute;left:-4px;top:-6px;font-family:Georgia,serif;font-size:58px;line-height:1;color:#9dbbe7;}'+'.grw-rs-quotation blockquote{margin:0;min-height:80px;font-size:31px;font-weight:550;line-height:1.3;letter-spacing:-1.05px;color:var(--grw-text-primary,#263b58);max-width:430px;}'+'.grw-rs-quotation figcaption{margin-top:15px;display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;font-size:11px;color:#94a0af;}'+'.grw-rs-quoted-name{color:#5b6e88;font-weight:600;}'+'.grw-rs-quotation .grw-rs-full{padding:0;border:0;background:none;font-size:11px;color:#6384b3;margin-left:auto;cursor:pointer;font-family:inherit;}'+'.grw-rs-full:hover{text-decoration:underline;text-underline-offset:4px;}'+'.grw-rs-people{display:flex;align-items:center;gap:22px;padding-left:32px;}'+'.grw-rs-faces{display:flex;align-items:center;}'+'.grw-rs-face{position:relative;border:3px solid white;padding:0;width:46px;height:46px;flex-shrink:0;background:#edf2f8;border-radius:50%;opacity:.62;filter:saturate(.8);overflow:visible;cursor:pointer;box-shadow:none;transition:transform .2s,box-shadow .2s,opacity .2s,filter .2s;}'+'.grw-rs-face+.grw-rs-face{margin-left:-13px;}'+'.grw-rs-face img,.grw-rs-face .grw-review-avatar-initials{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%;display:block;}'+'.grw-rs-face[aria-pressed="true"]{opacity:1;filter:none;box-shadow:0 0 0 2px #aac8f0;z-index:3;}'+'.grw-rs-face:hover,.grw-rs-face:focus-visible{opacity:1;filter:none;transform:translateY(-5px);z-index:5;}'+'.grw-rs-face-name{pointer-events:none;position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);padding:6px 9px;white-space:nowrap;background:#243953;color:#fff;border-radius:6px;font-size:11px;opacity:0;transition:opacity .18s,transform .18s;}'+'.grw-rs-face:hover .grw-rs-face-name,.grw-rs-face:focus-visible .grw-rs-face-name{opacity:1;transform:translate(-50%,0);}'+'.grw-rs-people-hint{font-size:11px;line-height:1.6;color:#9aa6b5;}'+'.grw-rs-ai-takeaway{margin:0 25px 23px;padding:17px 19px;background:#f6f8fc;border-radius:12px;display:grid;grid-template-columns:104px 1fr;gap:15px;align-items:start;}'+'.grw-rs-widget .grw-rs-ai-takeaway.grw-ai-summary-card{display:block!important;grid-template-columns:none!important;width:auto;max-width:calc(100% - 50px);box-sizing:border-box;}'+'.grw-theme-dark .grw-rs-ai-takeaway,[data-grw-preview-theme="dark"] .grw-rs-ai-takeaway{background:#1a2230;}'+'.grw-rs-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:550;color:#6885af;padding-top:3px;}'+'.grw-rs-label>span{font-size:19px;line-height:1;color:#6c94d2;}'+'.grw-rs-ai-takeaway .grw-ai-summary-card__text,.grw-rs-ai-takeaway .grw-ai-summary-card__list-item{font-size:13px;line-height:1.65;color:#7a8a9f;margin:0;}'+'.grw-rs-proof-footer{border-top:1px solid #e9edf3;padding:19px 32px;display:flex;align-items:center;justify-content:space-between!important;gap:15px;}'+'.grw-rs-footer-rating{display:flex;align-items:center;gap:9px;}'+'.grw-rs-proof-footer strong{font-size:21px;letter-spacing:-.7px;font-weight:650;color:#354964;}'+'.grw-rs-label-text{text-transform:none!important;letter-spacing:0!important;}'+'.grw-rs-proof-footer .grw-rs-footer-rating>span:last-child{font-size:11px;color:#8695a7;}'+'.grw-rs-footer-count{border:0;background:none;padding:0;font-size:11px;color:#7189a7;cursor:pointer;font-family:inherit;}'+'.grw-rs-footer-count>span{margin-left:5px;}'+'.grw-rs-footer-count:hover{color:#326ab4;}'+'.grw-rs-quote-enter{animation:grw-rs-excerpt-in .25s ease-out;}'+'@keyframes grw-rs-excerpt-in{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}'+'@media(max-width:500px){.grw-rs-widget .grw-ai-summary-card{margin-left:23px!important;margin-right:23px!important;max-width:calc(100% - 46px)!important;}.grw-rs-testimony{padding:23px 23px 24px;}.grw-rs-quotation{padding-left:24px;}.grw-rs-quotation blockquote{font-size:27px;min-height:106px;letter-spacing:-.7px;}.grw-rs-quote-symbol{font-size:48px;left:-6px;}.grw-rs-people{padding-left:0;gap:16px;}.grw-rs-face{width:43px;height:43px;}.grw-rs-ai-takeaway{margin:0 17px 18px;grid-template-columns:1fr;gap:8px;padding:15px;}.grw-rs-ai-takeaway p{font-size:12px;}.grw-rs-proof-footer{padding:17px 22px;flex-wrap:wrap;gap:12px;}.grw-rs-footer-rating{flex-wrap:wrap;min-width:0;}.grw-rs-label-text{flex:1 1 100%;}.grw-rs-footer-count{flex:1 1 100%;}.grw-rs-people-hint{font-size:10px;}.grw-rs-quotation .grw-rs-full{margin-left:0;}.grw-rs-quotation figcaption{font-size:10px;}}'+'@container grw-widget (max-width:500px){.grw-rs-widget .grw-ai-summary-card{margin-left:23px!important;margin-right:23px!important;max-width:calc(100% - 46px)!important;}.grw-rs-testimony{padding:23px 23px 24px;}.grw-rs-quotation{padding-left:24px;}.grw-rs-quotation blockquote{font-size:27px;min-height:106px;letter-spacing:-.7px;}.grw-rs-quote-symbol{font-size:48px;left:-6px;}.grw-rs-people{padding-left:0;gap:16px;}.grw-rs-face{width:43px;height:43px;}.grw-rs-ai-takeaway{margin:0 17px 18px;grid-template-columns:1fr;gap:8px;padding:15px;}.grw-rs-ai-takeaway p{font-size:12px;}.grw-rs-proof-footer{padding:17px 22px;flex-wrap:wrap;gap:12px;}.grw-rs-footer-rating{flex-wrap:wrap;min-width:0;}.grw-rs-label-text{flex:1 1 100%;}.grw-rs-footer-count{flex:1 1 100%;}.grw-rs-people-hint{font-size:10px;}.grw-rs-quotation .grw-rs-full{margin-left:0;}.grw-rs-quotation figcaption{font-size:10px;}}'+'@media(prefers-reduced-motion:reduce){.grw-rs-face,.grw-rs-face-name{transition:none}.grw-rs-quote-enter{animation:none}}';}
 function reviewMosaicCss(){
-return '[data-grw-layout="feed_review_mosaic"] .grw-mosaic,[data-layout="feed_review_mosaic"] .grw-mosaic{display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:minmax(180px,auto);grid-auto-flow:row;gap:var(--grw-gap-element,15px);row-gap:var(--grw-gap-element,15px);column-gap:var(--grw-gap-element,15px);width:100%;align-items:stretch;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-tile,[data-layout="feed_review_mosaic"] .grw-mosaic-tile,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo,[data-layout="feed_review_mosaic"] .grw-mosaic-photo,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote,[data-layout="feed_review_mosaic"] .grw-mosaic-quote,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score,[data-layout="feed_review_mosaic"] .grw-mosaic-score{margin:0!important;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-tile,[data-layout="feed_review_mosaic"] .grw-mosaic-tile{border-radius:16px;border:1px solid var(--grw-widget-border-color,#e6ebf2);overflow:visible;background:var(--grw-feed-card-bg,#fff);color:var(--grw-text-primary,#1e293b);padding:23px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:none;box-sizing:border-box;min-width:0;text-align:left;margin:0;min-height:0;height:100%;overflow:hidden;border-color:#e0e7f0;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-tile>*,[data-layout="feed_review_mosaic"] .grw-mosaic-tile>*{flex-shrink:0;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score,[data-layout="feed_review_mosaic"] .grw-mosaic-score{background:#182c4b;background:var(--grw-mosaic-score-bg,#182c4b);color:#fff;border:0;grid-column:auto;grid-row:auto;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score-top,[data-layout="feed_review_mosaic"] .grw-mosaic-score-top,.grw-mosaic-source{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:400;color:#d2e0f1;}.grw-mosaic-source{display:block;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score [data-grw-google-logo-slot],[data-layout="feed_review_mosaic"] .grw-mosaic-score [data-grw-google-logo-slot]{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:0;background:transparent;flex:0 0 29px;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score-mid,[data-layout="feed_review_mosaic"] .grw-mosaic-score-mid{display:flex;align-items:center;gap:17px;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score-meta,[data-layout="feed_review_mosaic"] .grw-mosaic-score-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-value,[data-layout="feed_review_mosaic"] .grw-mosaic-value{font-size:52px;font-weight:600;line-height:1;letter-spacing:-2px;color:#fff;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-count,[data-layout="feed_review_mosaic"] .grw-mosaic-count{font-size:12px;color:#b6c8df;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score-foot,[data-layout="feed_review_mosaic"] .grw-mosaic-score-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;font-weight:400;color:#d9e4f4;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo,[data-layout="feed_review_mosaic"] .grw-mosaic-photo{padding:0;min-height:180px;overflow:hidden;background:#d7e2ef center/cover no-repeat;border:0;border-radius:16px;position:relative;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo::after,[data-layout="feed_review_mosaic"] .grw-mosaic-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(16,26,37,.72));}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo-tall,[data-layout="feed_review_mosaic"] .grw-mosaic-photo-tall{grid-column:auto;grid-row:auto;min-height:0;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo-step,[data-layout="feed_review_mosaic"] .grw-mosaic-photo-step{grid-column:auto;grid-row:auto;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo-caption,[data-layout="feed_review_mosaic"] .grw-mosaic-photo-caption{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;color:#fff;font-size:13px;font-weight:500;line-height:1.35;letter-spacing:-.1px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote,[data-layout="feed_review_mosaic"] .grw-mosaic-quote{padding:23px;box-shadow:none;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote blockquote,[data-layout="feed_review_mosaic"] .grw-mosaic-quote blockquote{margin:0;font-size:18px;line-height:1.4;font-weight:500;letter-spacing:-.3px;color:#26374e;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}[data-grw-layout="feed_review_mosaic"] .grw-theme-dark .grw-mosaic-quote blockquote,[data-grw-layout="feed_review_mosaic"].grw-theme-dark .grw-mosaic-quote blockquote,[data-layout="feed_review_mosaic"] .grw-theme-dark .grw-mosaic-quote blockquote{color:var(--grw-text-primary,#e2e8f0);}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote-foot,[data-layout="feed_review_mosaic"] .grw-mosaic-quote-foot{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;margin-top:auto;width:100%;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-author,[data-layout="feed_review_mosaic"] .grw-mosaic-author{display:flex!important;align-items:center!important;gap:9px;font-size:12px;font-weight:400;line-height:1!important;color:#5d718c;min-width:0;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-author>span,[data-layout="feed_review_mosaic"] .grw-mosaic-author>span{display:block;line-height:1!important;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-author img,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-author .grw-review-avatar-initials,[data-layout="feed_review_mosaic"] .grw-mosaic-author img,[data-layout="feed_review_mosaic"] .grw-mosaic-author .grw-review-avatar-initials{width:30px!important;height:30px!important;flex:0 0 30px;display:block!important;margin:0!important;border-radius:50%;box-shadow:none!important;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-g,[data-layout="feed_review_mosaic"] .grw-mosaic-g{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto;margin-left:auto!important;height:30px;line-height:0!important;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-g .grw-google-mark-wrap,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-g .grw-google-mark,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-g svg,[data-layout="feed_review_mosaic"] .grw-mosaic-g .grw-google-mark-wrap,[data-layout="feed_review_mosaic"] .grw-mosaic-g .grw-google-mark,[data-layout="feed_review_mosaic"] .grw-mosaic-g svg{width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;max-width:17px!important;max-height:17px!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important;background:transparent!important;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos,[data-layout="feed_review_mosaic"] .grw-mosaic--photos{grid-template-rows:220px 220px;grid-auto-flow:row;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-score,[data-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-score{grid-column:1;grid-row:1;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-photo-tall,[data-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-photo-tall{grid-column:2;grid-row:1 / span 2;min-height:0;height:100%;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-photo-step,[data-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-photo-step{grid-column:1;grid-row:2;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-quote--a,[data-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-quote--a{grid-column:3;grid-row:1;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-quote--b,[data-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-quote--b{grid-column:3;grid-row:2;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote--tint,[data-layout="feed_review_mosaic"] .grw-mosaic-quote--tint{background:#f7faff;}[data-grw-layout="feed_review_mosaic"] .grw-theme-dark .grw-mosaic-quote--tint,[data-grw-layout="feed_review_mosaic"].grw-theme-dark .grw-mosaic-quote--tint,[data-layout="feed_review_mosaic"] .grw-theme-dark .grw-mosaic-quote--tint{background:var(--grw-feed-card-bg,#222838);}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-tile,[data-layout="feed_review_mosaic"] .grw-mosaic-tile{transition:transform .2s,box-shadow .2s;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-tile:hover,[data-layout="feed_review_mosaic"] .grw-mosaic-tile:hover{transform:translateY(-3px);box-shadow:0 15px 25px -18px rgba(35,61,92,.4);}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote,[data-layout="feed_review_mosaic"] .grw-mosaic-quote{align-items:flex-start!important;justify-content:space-between!important;gap:15px!important;}@container grw-widget (max-width:700px){[data-grw-layout="feed_review_mosaic"] .grw-mosaic,[data-layout="feed_review_mosaic"] .grw-mosaic{grid-template-columns:1fr;grid-template-rows:none;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo-tall,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo-step,[data-layout="feed_review_mosaic"] .grw-mosaic-score,[data-layout="feed_review_mosaic"] .grw-mosaic-photo,[data-layout="feed_review_mosaic"] .grw-mosaic-photo-tall,[data-layout="feed_review_mosaic"] .grw-mosaic-photo-step{grid-column:auto;grid-row:auto;min-height:180px;}}@media(max-width:700px){[data-grw-layout="feed_review_mosaic"] .grw-mosaic,[data-layout="feed_review_mosaic"] .grw-mosaic{grid-template-columns:1fr;grid-template-rows:none;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo-tall,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo-step,[data-layout="feed_review_mosaic"] .grw-mosaic-score,[data-layout="feed_review_mosaic"] .grw-mosaic-photo,[data-layout="feed_review_mosaic"] .grw-mosaic-photo-tall,[data-layout="feed_review_mosaic"] .grw-mosaic-photo-step{grid-column:auto;grid-row:auto;min-height:180px;}}';}
+return '[data-grw-layout="feed_review_mosaic"] .grw-mosaic,[data-layout="feed_review_mosaic"] .grw-mosaic{display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:minmax(180px,auto);grid-auto-flow:row;gap:var(--grw-gap-element,15px);row-gap:var(--grw-gap-element,15px);column-gap:var(--grw-gap-element,15px);width:100%;align-items:stretch;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-tile,[data-layout="feed_review_mosaic"] .grw-mosaic-tile,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo,[data-layout="feed_review_mosaic"] .grw-mosaic-photo,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote,[data-layout="feed_review_mosaic"] .grw-mosaic-quote,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score,[data-layout="feed_review_mosaic"] .grw-mosaic-score{margin:0!important;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-tile,[data-layout="feed_review_mosaic"] .grw-mosaic-tile{border-radius:16px;border:1px solid var(--grw-widget-border-color,#e6ebf2);overflow:visible;background:var(--grw-feed-card-bg,#fff);color:var(--grw-text-primary,#1e293b);padding:23px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:none;box-sizing:border-box;min-width:0;text-align:left;margin:0;min-height:0;height:100%;overflow:hidden;border-color:#e0e7f0;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-tile>*,[data-layout="feed_review_mosaic"] .grw-mosaic-tile>*{flex-shrink:0;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score,[data-layout="feed_review_mosaic"] .grw-mosaic-score{background:#182c4b;background:var(--grw-mosaic-score-bg,#182c4b);color:#fff;border:0;grid-column:auto;grid-row:auto;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score-top,[data-layout="feed_review_mosaic"] .grw-mosaic-score-top,.grw-mosaic-source{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:400;color:#d2e0f1;}.grw-mosaic-source{display:block;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score [data-grw-google-logo-slot],[data-layout="feed_review_mosaic"] .grw-mosaic-score [data-grw-google-logo-slot]{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:0;background:transparent;flex:0 0 29px;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score-mid,[data-layout="feed_review_mosaic"] .grw-mosaic-score-mid{display:flex;align-items:center;gap:17px;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score-meta,[data-layout="feed_review_mosaic"] .grw-mosaic-score-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-value,[data-layout="feed_review_mosaic"] .grw-mosaic-value{font-size:52px;font-weight:600;line-height:1;letter-spacing:-2px;color:#fff;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-count,[data-layout="feed_review_mosaic"] .grw-mosaic-count{font-size:12px;color:#b6c8df;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-score-foot,[data-layout="feed_review_mosaic"] .grw-mosaic-score-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;font-weight:400;color:#d9e4f4;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo,[data-layout="feed_review_mosaic"] .grw-mosaic-photo{padding:0;min-height:180px;overflow:hidden;background:#d7e2ef center/cover no-repeat;border:0;border-radius:16px;position:relative;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo::after,[data-layout="feed_review_mosaic"] .grw-mosaic-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(16,26,37,.72));}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo-tall,[data-layout="feed_review_mosaic"] .grw-mosaic-photo-tall{grid-column:auto;grid-row:auto;min-height:0;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo-step,[data-layout="feed_review_mosaic"] .grw-mosaic-photo-step{grid-column:auto;grid-row:auto;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-photo-caption,[data-layout="feed_review_mosaic"] .grw-mosaic-photo-caption{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;color:#fff;font-size:13px;font-weight:500;line-height:1.35;letter-spacing:-.1px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote,[data-layout="feed_review_mosaic"] .grw-mosaic-quote{padding:23px;box-shadow:none;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote blockquote,[data-layout="feed_review_mosaic"] .grw-mosaic-quote blockquote{margin:0;font-size:18px;line-height:1.4;font-weight:500;letter-spacing:-.3px;color:#26374e;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}[data-grw-layout="feed_review_mosaic"] .grw-theme-dark .grw-mosaic-quote blockquote,[data-grw-layout="feed_review_mosaic"].grw-theme-dark .grw-mosaic-quote blockquote,[data-layout="feed_review_mosaic"] .grw-theme-dark .grw-mosaic-quote blockquote{color:var(--grw-text-primary,#e2e8f0);}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote-foot,[data-layout="feed_review_mosaic"] .grw-mosaic-quote-foot{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;margin-top:auto;width:100%;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-author,[data-layout="feed_review_mosaic"] .grw-mosaic-author{display:flex!important;align-items:center!important;gap:9px;font-size:12px;font-weight:400;line-height:1!important;color:#5d718c;min-width:0;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-author>span,[data-layout="feed_review_mosaic"] .grw-mosaic-author>span{display:block;line-height:1!important;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-author img,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-author .grw-review-avatar-initials,[data-layout="feed_review_mosaic"] .grw-mosaic-author img,[data-layout="feed_review_mosaic"] .grw-mosaic-author .grw-review-avatar-initials{width:30px!important;height:30px!important;flex:0 0 30px;display:block!important;margin:0!important;border-radius:50%;box-shadow:none!important;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-g,[data-layout="feed_review_mosaic"] .grw-mosaic-g{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto;margin-left:auto!important;height:30px;line-height:0!important;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-g .grw-google-mark-wrap,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-g .grw-google-mark,[data-grw-layout="feed_review_mosaic"] .grw-mosaic-g svg,[data-layout="feed_review_mosaic"] .grw-mosaic-g .grw-google-mark-wrap,[data-layout="feed_review_mosaic"] .grw-mosaic-g .grw-google-mark,[data-layout="feed_review_mosaic"] .grw-mosaic-g svg{width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;max-width:17px!important;max-height:17px!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important;background:transparent!important;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos,[data-layout="feed_review_mosaic"] .grw-mosaic--photos{grid-template-rows:220px 220px;grid-auto-flow:row;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-score,[data-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-score{grid-column:1;grid-row:1;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-photo-tall,[data-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-photo-tall{grid-column:2;grid-row:1 / span 2;min-height:0;height:100%;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-photo-step,[data-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-photo-step{grid-column:1;grid-row:2;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-quote--a,[data-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-quote--a{grid-column:3;grid-row:1;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-quote--b,[data-layout="feed_review_mosaic"] .grw-mosaic--photos .grw-mosaic-quote--b{grid-column:3;grid-row:2;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote--tint,[data-layout="feed_review_mosaic"] .grw-mosaic-quote--tint{background:#f7faff;}[data-grw-layout="feed_review_mosaic"] .grw-theme-dark .grw-mosaic-quote--tint,[data-grw-layout="feed_review_mosaic"].grw-theme-dark .grw-mosaic-quote--tint,[data-layout="feed_review_mosaic"] .grw-theme-dark .grw-mosaic-quote--tint{background:var(--grw-feed-card-bg,#222838);}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-tile,[data-layout="feed_review_mosaic"] .grw-mosaic-tile{transition:transform .2s,box-shadow .2s;}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-tile:hover,[data-layout="feed_review_mosaic"] .grw-mosaic-tile:hover{transform:translateY(-3px);box-shadow:0 15px 25px -18px rgba(35,61,92,.4);}[data-grw-layout="feed_review_mosaic"] .grw-mosaic-quote,[data-layout="feed_review_mosaic"] .grw-mosaic-quote{align-items:flex-start!important;justify-content:space-between!important;gap:15px!important;}@container grw-widget (max-width:700px){[data-grw-layout="feed_review_mosaic"] .grw-mosaic,[data-layout="feed_review_mosaic"] .grw-mosaic{grid-template-columns:minmax(0,1fr);grid-template-rows:none;}:is([data-grw-layout="feed_review_mosaic"],[data-layout="feed_review_mosaic"]) .grw-mosaic > .grw-mosaic-tile{grid-column:auto;grid-row:auto;min-width:0;min-height:180px;height:auto;}}@media(max-width:700px){[data-grw-layout="feed_review_mosaic"] .grw-mosaic,[data-layout="feed_review_mosaic"] .grw-mosaic{grid-template-columns:minmax(0,1fr);grid-template-rows:none;}:is([data-grw-layout="feed_review_mosaic"],[data-layout="feed_review_mosaic"]) .grw-mosaic > .grw-mosaic-tile{grid-column:auto;grid-row:auto;min-width:0;min-height:180px;height:auto;}}';}
 function mosaicPhotoExcerpt(text){
 const clean=String(text || '').replace(/\s+/g,' ').trim();if(!clean)return '';const max=78;if(clean.length<=max)return '\u201c'+clean+'\u201d';let cut=clean.slice(0,max);const sp=cut.lastIndexOf(' ');if(sp>40)cut=cut.slice(0,sp);cut=cut.replace(/[\s.,;:!?]+$/,'');return '\u201c'+cut+'\u2026\u201d';}
 function mosaicScoreBackground(opts){
@@ -8851,12 +9288,12 @@ const raw=String((opts && opts.review_mosaic_score_bg)|| '').trim();return/^#([0
 function reviewMosaicLayout(name,rating,count,reviews,opts,place){
 const t=tokensFromOpts(opts);const theme=(opts && opts.theme)|| 'light';const layoutOpts=Object.assign({},opts,{ layout: 'feed_review_mosaic' });const items=reviewsForPreview({ reviews: reviews },layoutOpts);const align=layoutAlignStyleOpt(opts,'review_mosaic','card');const photosOn=showReviewPhotosOpt(opts,'feed_review_mosaic')&& opts.review_mosaic_show_review_photos !==false;void(opts && opts.review_mosaic_review_image_filter);const logo=layoutShowsGoogleLogoOpt(opts,'review_mosaic','google_logo')? '<span data-grw-google-logo-slot="1">'+googleLogoHtml(opts,t,googleMarkSvgInner(opts,'w-4 h-4'),29,'29px')+'</span>'
 : '';const value=layoutShowsOpt(opts,'review_mosaic','rating_value')? '<strong class="grw-mosaic-value">'+esc(formatRating(rating))+'</strong>' : '';const stars=layoutShowsOpt(opts,'review_mosaic','stars')? previewStarsMarkup(rating,headerStarOpts(opts),t,17,'grw-mosaic-stars'): '';const countHtml=layoutShowsOpt(opts,'review_mosaic','review_count')? '<small class="grw-mosaic-count">'+esc(formatReviewCount(count,opts))+'</small>'
-: '';const scoreBg=mosaicScoreBackground(opts);const score=layoutShowsOpt(opts,'review_mosaic','score')? '<button type="button" class="grw-mosaic-tile grw-mosaic-score" style="background:' + scoreBg + ';color:#fff;border:0" data-grw-drawer-trigger="1">'+("<div class=\"grw-mosaic-score-top\"><span class=\"grw-mosaic-source\">"+L.msg("reviews.google_reviews")+"</span>")+logo+'</div>'+'<div class="grw-mosaic-score-mid">'+value+'<div class="grw-mosaic-score-meta">'+stars+countHtml+'</div></div>'+("<div class=\"grw-mosaic-score-foot\"><span>"+L.msg("reviews.see_people")+"</span><span aria-hidden=\"true\">↗</span></div></button>"): '';const photos=[];const photoItems=reviewsForPreview({ reviews: reviews },Object.assign({},layoutOpts,{ mosaicPhotoScan: true }));if(photosOn && !previewThumbReplacesCollage(opts)){
+: '';const scoreBg=mosaicScoreBackground(opts);const score=layoutShowsOpt(opts,'review_mosaic','score')? '<button type="button" class="grw-mosaic-tile grw-mosaic-score" style="background:' + scoreBg + ';color:#fff;border:0" data-grw-drawer-trigger="1">'+("<div class=\"grw-mosaic-score-top\"><span class=\"grw-mosaic-source\">"+L.msg("reviews.google_reviews")+"</span>")+logo+'</div>'+'<div class="grw-mosaic-score-mid">'+value+'<div class="grw-mosaic-score-meta">'+stars+countHtml+'</div></div>'+("<div class=\"grw-mosaic-score-foot\"><span>"+L.msg("reviews.see_people")+"</span>"+ctaArrowHtml(opts)+"</div></button>"): '';const photos=[];const photoItems=reviewsForPreview({ reviews: reviews },Object.assign({},layoutOpts,{ mosaicPhotoScan: true }));if(photosOn && !previewThumbReplacesCollage(opts)){
 photoItems.forEach(function(r){(reviewPhotoUrlsFromReview(r)|| []).forEach(function(url){
 if(photos.length<2)photos.push({ url: url,id: r.id,text: r.text || '' });});});}
 function quoteTile(r,index){
 if(!r)return '';const quoteStars=layoutShowsOpt(opts,'review_mosaic','stars')? previewStarsMarkup(r.rating || rating,headerStarOpts(opts),t,17,''): '';const text=layoutShowsOpt(opts,'review_mosaic','review_text')? '<blockquote>“'+linkedReviewTextHtml(String(r.text || '').trim())+'”</blockquote>'
-: '';const avatar=authorAvatarHtml(r,true,layoutOpts);const author=layoutShowsOpt(opts,'review_mosaic','author')? '<span>'+esc(r.name || '')+'</span>' : '';const mosaicThumbs=previewThumbReplacesCollage(opts)?(previewThumbRowPhotosHtml(r,photosOn,opts)|| ''): '';const gmark=layoutShowsGoogleLogoOpt(opts,'review_mosaic','google_logo')? '<span class="grw-mosaic-g" data-grw-google-logo-slot="1">'+googleLogoHtml(opts,t,googleMarkSvgInner(opts,'w-4 h-4'),17,'17px')+'</span>'
+: '';const avatar=authorAvatarHtml(r,true,layoutOpts);const author=layoutShowsOpt(opts,'review_mosaic','author')? '<span>'+esc(displayReviewAuthorName(r,opts,r.name))+'</span>' : '';const mosaicThumbs=previewThumbReplacesCollage(opts)?(previewThumbRowPhotosHtml(r,photosOn,opts)|| ''): '';const gmark=layoutShowsGoogleLogoOpt(opts,'review_mosaic','google_logo')? '<span class="grw-mosaic-g" data-grw-google-logo-slot="1">'+googleLogoHtml(opts,t,googleMarkSvgInner(opts,'w-4 h-4'),17,'17px')+'</span>'
 : '';const quoteClass=index===1 ? ' grw-mosaic-quote--b grw-mosaic-quote--tint' : ' grw-mosaic-quote--a';const quoteId=r.id !=null && String(r.id)!=='' ? ' data-grw-review-id="' + esc(String(r.id)) + '"' : '';return '<button type="button" class="grw-mosaic-tile grw-mosaic-quote' + quoteClass + '" style="' + align + '"'+quoteId+' data-grw-drawer-trigger="1">'+quoteStars+text+mosaicThumbs+'<span class="grw-mosaic-quote-foot"><span class="grw-mosaic-author">'+avatar+author+'</span>'+gmark+'</span></button>';}
 function photoTile(entry,index){
 const caption=mosaicPhotoExcerpt(entry && entry.text);const tall=index===0 ? ' grw-mosaic-photo-tall' : ' grw-mosaic-photo-step';const photoId=entry && entry.id !=null && String(entry.id)!=='' ? ' data-grw-review-id="' + esc(String(entry.id)) + '"' : '';return '<button type="button" class="grw-mosaic-tile grw-mosaic-photo' + tall + '" style="background-image:url(\'' + esc(entry.url) + '\')"'+photoId+' data-grw-drawer-trigger="1"><span class="grw-mosaic-photo-caption">'+caption+'</span></button>';}
@@ -9014,7 +9451,9 @@ const quoteCount=photos.length ? 2 : Math.min(4,Math.max(2,items.length));const 
             '.grw-lf button{font-family:inherit;cursor:pointer;}' +
             '.grw-lf .lf-feed{width:100%;max-width:none;margin:0;}' +
             '.grw-lf .lf-feed-header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 23px;}' +
-            '.grw-lf .lf-source{display:flex;align-items:center;gap:12px;}' +
+            '.grw-lf .lf-source{display:flex;align-items:center;gap:12px;min-width:0;max-width:100%;}' +
+            '.grw-lf .lf-source>div{min-width:0;}' +
+            '.grw-lf .lf-source>div>span{flex-wrap:wrap;}' +
             '.grw-lf .lf-g{width:22px;height:22px;flex-shrink:0;display:block;}' +
             '.grw-lf .lf-source>.lf-g{width:33px;height:33px;}' +
             '.grw-lf .lf-source>div>strong{font-size:16px;font-weight:650;letter-spacing:-.25px;}' +
@@ -9198,14 +9637,14 @@ const quoteCount=photos.length ? 2 : Math.min(4,Math.max(2,items.length));const 
     function lfCardHtml(review, index, opts, textId) {
         const t = tokensFromOpts(opts);
         const family = lfLayoutFamily(opts);
-        const name = esc(review.name || (L.msg("reviews.reviewer")));
-        const when = esc(feedReviewDateBase(review.relative_time || '') || review.relative_time || '');
+        const name = esc(displayReviewAuthorName(review, opts, review.name) || (L.msg("reviews.reviewer")));
+        const when = usesUnifiedReviewDates(opts) ? '' : esc(feedReviewDateBase(review.relative_time || '') || review.relative_time || '');
         const text = linkedReviewTextHtml(String(review.text || '').trim());
         const avatar = layoutShowsOpt(opts, family, 'author_avatar') ? lfAvatarHtml(review, 40, opts) : '';
         const author = layoutShowsOpt(opts, family, 'author') ? '<strong>' + name + '</strong>' : '';
-        const date = layoutShowsOpt(opts, family, 'date') ? '<small>' + when + '</small>' : '';
+        const date = usesUnifiedReviewDates(opts) ? unifiedReviewDateHtml(review,opts,family,opts.previewPlace,'small') : layoutShowsOpt(opts, family, 'date') ? '<small>' + when + '</small>' : '';
         const personInner = avatar + ((author || date) ? '<span>' + author + date + '</span>' : '');
-        const posted = layoutShowsOpt(opts, family, 'google_posted')
+        const posted = !usesUnifiedReviewDates(opts) && layoutShowsOpt(opts, family, 'google_posted')
             ? '<span data-grw-google-logo-slot="1" class="lf-g">' + googleLogoHtml(opts, t, googleMarkSvgInner(opts, 'w-4 h-4'), 18, '18px') + '</span>'
             : '';
         const stars = lfCardShowsStars(opts) ? previewStarsMarkup(review.rating, cardStarOpts(opts), t, 18, 'lf-stars') : '';
@@ -9213,7 +9652,7 @@ const quoteCount=photos.length ? 2 : Math.min(4,Math.max(2,items.length));const 
             ? '<p id="' + esc(textId) + '" class="lf-text">' + text + '</p>' +
                 (layoutShowsOpt(opts, family, 'read_more')
                     ? '<button type="button" class="lf-more" aria-expanded="false" aria-controls="' + esc(textId) + ("\" hidden>"+L.msg("reviews.read_more")+"</button>"): ''): '';const layoutName=String((opts && opts.layout)|| '');const photos=layoutName==='feed_classic_masonry'
-? previewPhotosAfterText(review,showReviewPhotosOpt(opts,'feed_classic_masonry'),opts,'feed_classic_masonry'): '';return '<article class="lf-card">'+'<header><button type="button" class="lf-person" data-grw-drawer-trigger="1" data-grw-review-index="' + index + ("\" aria-haspopup=\"dialog\" aria-label=\"" + L.msg('reviews.read_sample', {author:review.name || review.author_name || ''})) + '">' +
+? previewPhotosAfterText(review,showReviewPhotosOpt(opts,'feed_classic_masonry'),opts,'feed_classic_masonry'): '';const photoIndex=photos && usesCurrentReviewPhotoControls(opts)? ' data-grw-review-i="' + index + '"' : '';return '<article class="lf-card"'+photoIndex+'>'+'<header><button type="button" class="lf-person" data-grw-drawer-trigger="1" data-grw-review-index="' + index + ("\" aria-haspopup=\"dialog\" aria-label=\"" + L.msg('reviews.read_sample', {author:review.name || review.author_name || ''})) + '">' +
             personInner + '</button>' +
             posted + '</header>' +
             stars +
@@ -9247,7 +9686,7 @@ const quoteCount=photos.length ? 2 : Math.min(4,Math.max(2,items.length));const 
             ? feedHeaderShowsStarsOpt(opts, family)
             : layoutShowsOpt(opts, family, starsKey);
         const stars = showHeaderStars
-            ? (String((opts && opts.layout) || '') === 'feed_classic_list'
+            ? (String((opts && opts.layout) || '') === 'feed_classic_list' && !usesBuilderAuditAppearance(opts)
                 ? lfStarsHtml(rating, headerStarOpts(opts), 12)
                 : previewStarsMarkup(rating, headerStarOpts(opts), t, 12, 'lf-stars'))
             : '';
@@ -9448,8 +9887,8 @@ const quoteCount=photos.length ? 2 : Math.min(4,Math.max(2,items.length));const 
         let writeBtn = '';
         if (layoutShowsOpt(opts, 'badge', 'write_review') && showWriteReviewOpt(opts)) {
             writeBtn = writeUrl
-                ? '<a class="lf-primary" href="'+esc(writeUrl)+'" target="_blank" rel="noopener noreferrer">' + esc(cta) + ' <span aria-hidden="true">↗</span></a>'
-                : '<button type="button" class="lf-primary" data-grw-drawer-trigger="1">' + esc(cta) + ' <span aria-hidden="true">↗</span></button>';
+                ? '<a class="lf-primary" href="'+esc(writeUrl)+'" target="_blank" rel="noopener noreferrer">' + esc(cta) + ' ' + ctaArrowHtml(opts) + '</a>'
+                : '<button type="button" class="lf-primary" data-grw-drawer-trigger="1">' + esc(cta) + ' ' + ctaArrowHtml(opts) + '</button>';
         }
         const showRating = layoutShowsOpt(opts, 'badge', 'rating_value');
         const showLabel = layoutShowsOpt(opts, 'badge', 'rating_label');
@@ -9462,7 +9901,7 @@ const quoteCount=photos.length ? 2 : Math.min(4,Math.max(2,items.length));const 
             : '';
         const starsHtml = showStars ? starsHtmlFor(rating, opts, 12, 'lf-request-stars') : '';
         const countHtml = showCount
-            ? '<button type="button" class="lf-request-count" data-grw-drawer-trigger="1">' + esc(formatReviewCount(count, opts)) + '</button>'
+            ? '<button type="button" class="lf-request-count'+(usesCurrentBuilderAppearance(opts,12)? reviewCountWithVerifiedClass(opts,'badge'): '')+'" data-grw-drawer-trigger="1">' + (usesCurrentBuilderAppearance(opts, 12) ? withReviewCountVerifiedBadge(esc(formatReviewCount(count, opts)), opts, 'badge') : esc(formatReviewCount(count, opts))) + '</button>'
             : '';
         const footerHtml = (ratingHtml || labelHtml || starsHtml || countHtml)
             ? '<footer>' + ratingHtml + labelHtml + starsHtml + countHtml + '</footer>'
@@ -9571,10 +10010,11 @@ const quoteCount=photos.length ? 2 : Math.min(4,Math.max(2,items.length));const 
             '.grw-og .og-story.grw-no-widget-border,.grw-no-widget-border .og-story{border:none!important;border-width:0!important;}' +
             '.grw-og .og-story-main{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;}' +
             '.grw-og .og-story-copy{padding:22px 26px 25px;display:flex;flex-direction:column;min-width:0;}' +
-            '.grw-og .og-story-source{display:flex;gap:10px;align-items:center;margin-bottom:21px;}' +
+            '.grw-og .og-story-source{display:flex;gap:10px;align-items:center;min-width:0;margin-bottom:21px;}' +
+            '.grw-og .og-story-source>div{min-width:0;}' +
             '.grw-og .og-story-source>.og-g,.grw-og .og-story-source [data-grw-google-logo-slot]{width:24px;height:24px;}' +
             '.grw-og .og-story-source strong{display:block;font-size:13px;font-weight:650;line-height:1.15!important;color:#253448;}.grw-og.grw-theme-dark .og-story-source strong{color:#f8fafc;}' +
-            '.grw-og .og-story-source small{display:flex;align-items:center;gap:6px;color:#7b8797;font-size:11px;line-height:1.15!important;margin-top:5px;}' +
+            '.grw-og .og-story-source small{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#7b8797;font-size:11px;line-height:1.15!important;margin-top:5px;}' +
             '.grw-og .og-story-source .og-stars svg{width:12px;height:12px;}' +
             '.grw-og .og-story-quote{margin:0;flex:1 1 0%;display:flex;flex-direction:column;justify-content:center;padding:5px 0 24px;}' +
             '.grw-og .og-quote-mark{font-family:Georgia,serif;font-size:67px;line-height:.7;color:var(--grw-concept-accent,#4285f4);height:43px;display:block;}' +
@@ -9682,21 +10122,21 @@ function ogReviewRibbonLayout(name,rating,count,reviews,opts,place){
 void name;void place;opts=opts || {};const t=tokensFromOpts(opts);const family='review_ribbon';let items=reviewsForPreview({ reviews: reviews },opts);if(!items.length && previewHasActiveContentFilters(opts)){
 const relaxed=Object.assign({},opts,{
 review_ribbon_review_image_filter: 'all',review_image_filter: 'all',});const relaxedItems=reviewsForPreview({ reviews: reviews },relaxed);if(relaxedItems.length)items=relaxedItems;}
-const closed=items.slice(0,ogRibbonClosedCount(opts));const open=items.slice(0,ogRibbonOpenCount(opts));if(previewHasActiveContentFilters(opts)){
+const closed=items.slice(0,ogRibbonClosedCount(opts));const open=items.slice(0,ogRibbonOpenCount(opts));if(!usesBuilderAuditAppearance(opts)&& previewHasActiveContentFilters(opts)){
 count=items.length;} else if(items.length &&(!count || parseInt(count,10)<1)){
 count=items.length;}
-const excerptSrc=closed[0] || items[0] || { name: '',text: '',relative_time: '' };const excerpt=excerptFirstSentence(excerptSrc.text,String(excerptSrc.text || '').trim());const excerptWhen=feedReviewDateBase(excerptSrc.relative_time || '')|| excerptSrc.relative_time || '';const showPhotos=showReviewPhotosOpt(opts,opts.layout || 'feed_review_ribbon');const showLogo=layoutShowsGoogleLogoOpt(opts,family,'google_logo');const showScore=layoutShowsOpt(opts,family,'rating_value');const showStars=layoutShowsOpt(opts,family,'stars');const showCount=layoutShowsOpt(opts,family,'review_count');const showAvatars=ribbonShowsFaceStackOpt(opts);const showExcerpt=layoutShowsOpt(opts,family,'excerpt')&& layoutShowsOpt(opts,family,'review_text');const showToggle=layoutShowsOpt(opts,family,'toggle');const showFooter=layoutShowsOpt(opts,family,'view_all');const showAuthor=layoutShowsOpt(opts,family,'author');const showText=layoutShowsOpt(opts,family,'review_text');const faces=showAvatars ? closed.map(function(r){ return ogAvatarHtml(r,ribbonHeaderAvatarSizePx(opts),opts);}).join(''): '';const logoHtml=showLogo
+const excerptSrc=closed[0] || items[0] || { name: '',text: '',relative_time: '' };const excerpt=excerptFirstSentence(excerptSrc.text,String(excerptSrc.text || '').trim());const excerptWhen=usesUnifiedReviewDates(opts)? unifiedReviewDateHtml(excerptSrc,opts,'review_ribbon',place,'span'): feedReviewDateBase(excerptSrc.relative_time || '')|| excerptSrc.relative_time || '';const showPhotos=showReviewPhotosOpt(opts,opts.layout || 'feed_review_ribbon');const showLogo=layoutShowsGoogleLogoOpt(opts,family,'google_logo');const showScore=layoutShowsOpt(opts,family,'rating_value');const showStars=layoutShowsOpt(opts,family,'stars');const showCount=layoutShowsOpt(opts,family,'review_count');const showAvatars=ribbonShowsFaceStackOpt(opts);const showExcerpt=layoutShowsOpt(opts,family,'excerpt')&& layoutShowsOpt(opts,family,'review_text');const showToggle=layoutShowsOpt(opts,family,'toggle');const showFooter=layoutShowsOpt(opts,family,'view_all');const showAuthor=layoutShowsOpt(opts,family,'author');const showText=layoutShowsOpt(opts,family,'review_text');const faces=showAvatars ? closed.map(function(r){ return ogAvatarHtml(r,ribbonHeaderAvatarSizePx(opts),opts);}).join(''): '';const logoHtml=showLogo
 ? '<span data-grw-google-logo-slot="1">'+googleLogoHtml(opts,t,googleMarkSvgInner(opts,'w-4 h-4'),18,'18px')+'</span>'
 : '';const scoreHtml=showScore ? '<b class="og-ribbon-score-value">'+esc(formatRating(rating))+'</b>' : '';const starsHtml=showStars ? previewStarsMarkup(rating,headerStarOpts(opts),t,15,'og-ribbon-header-stars'): '';const countHtml=showCount ? '<small class="og-ribbon-score-count" data-grw-spacing="review_count">'+esc(formatReviewCount(count,opts))+'</small>' : '';const scoreInner=(scoreHtml || starsHtml)? '<span class="og-score-line">'+scoreHtml+starsHtml+'</span>'
 : '';const scoreBlock=(logoHtml || scoreInner || countHtml)? '<span class="og-ribbon-score">'+logoHtml+((scoreInner || countHtml)? '<span class="og-ribbon-score-copy">'+scoreInner+countHtml+'</span>' : '')+'</span>'
 : '';const excerptAuthorHtml=showAuthor && excerptSrc.name
-? '<span class="og-ribbon-excerpt-author">'+esc(excerptSrc.name)+'</span>'
-: '';const excerptMetaParts=[];if(excerptAuthorHtml)excerptMetaParts.push(excerptAuthorHtml);if(excerptWhen)excerptMetaParts.push('<span class="og-ribbon-excerpt-date">'+esc(excerptWhen)+'</span>');const excerptHtml=showExcerpt
+? '<span class="og-ribbon-excerpt-author">'+esc(displayReviewAuthorName(excerptSrc,opts,excerptSrc.name))+'</span>'
+: '';const excerptMetaParts=[];if(excerptAuthorHtml)excerptMetaParts.push(excerptAuthorHtml);if(excerptWhen)excerptMetaParts.push('<span class="og-ribbon-excerpt-date">'+(usesUnifiedReviewDates(opts)? excerptWhen : esc(excerptWhen))+'</span>');const excerptHtml=showExcerpt
 ? '<span class="og-ribbon-excerpt"><q class="og-ribbon-excerpt-text">'+esc(excerpt)+'</q>'+(excerptMetaParts.length ? '<small class="og-ribbon-excerpt-meta">'+excerptMetaParts.join(' · ')+'</small>' : '')+'</span>'
 : '';const voicesHtml=(faces || excerptHtml)? '<span class="og-ribbon-voices">'+(faces ? '<span class="og-face-stack" aria-hidden="true">'+faces+'</span>' : '')+excerptHtml+'</span>'
 : '';const actionHtml=showToggle
 ?("<span class=\"og-ribbon-action\"><span data-ribbon-label>"+L.msg("reviews.read")+"</span><span class=\"og-chevron\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg></span></span>"): '';const cards=open.map(function(r,i){
-const person=esc(r.name ||(L.msg("reviews.reviewer")));const when=esc(feedReviewDateBase(r.relative_time || '')|| r.relative_time || '');const quote=showText ? linkedReviewTextHtml(String(r.text || '').trim()): '';const cardStars=showStars ? previewStarsMarkup(r.rating || rating,cardStarOpts(opts),t,15,''): '';const quoteId='grw-og-ribbon-text-'+i;const quoteHtml=quote
+const person=esc(displayReviewAuthorName(r,opts,r.name)||(L.msg("reviews.reviewer")));const when=usesUnifiedReviewDates(opts)? unifiedReviewDateHtml(r,opts,opts.layout,null,'span'): esc(feedReviewDateBase(r.relative_time || '')|| r.relative_time || '');const quote=showText ? linkedReviewTextHtml(String(r.text || '').trim()): '';const cardStars=showStars ? previewStarsMarkup(r.rating || rating,cardStarOpts(opts),t,15,''): '';const quoteId='grw-og-ribbon-text-'+i;const quoteHtml=quote
 ? '<blockquote class="og-ribbon-card-text" id="' + quoteId + '">“'+quote+'”</blockquote>'+'<button type="button" class="og-ribbon-more" hidden aria-expanded="false" aria-controls="' + quoteId + ("\">" + L.msg("reviews.read_more") + "</button>")
                 : '';
             const authorName = showAuthor ? '<strong class="og-ribbon-card-author">' + person + '</strong>' : '';
@@ -9753,7 +10193,7 @@ const person=esc(r.name ||(L.msg("reviews.reviewer")));const when=esc(feedReview
         const t = tokensFromOpts(opts);
         const layoutOpts = Object.assign({}, opts, { layout: 'feed_photo_spotlight' });
         const person = esc(review.name || (L.msg("reviews.reviewer")));
-        const when = esc(feedReviewDateBase(review.relative_time || '') || review.relative_time || '');
+        const when = usesUnifiedReviewDates(opts) ? unifiedReviewDateHtml(review,opts,opts.layout,null,'span') : esc(feedReviewDateBase(review.relative_time || '') || review.relative_time || '');
         const quote = linkedReviewTextHtml(String(review.text || '').trim());
         const excerptLines = ogStoryExcerptLines(opts);
         const photosOn = showReviewPhotosOpt(opts, 'feed_photo_spotlight') && opts.photo_spotlight_show_review_photos !== false;
@@ -9774,11 +10214,11 @@ const person=esc(r.name ||(L.msg("reviews.reviewer")));const when=esc(feedReview
             ? '<figure class="og-story-quote"><span class="og-quote-mark" aria-hidden="true">“</span><blockquote style="-webkit-line-clamp:' + excerptLines + '">' + quote + '</blockquote></figure>'
             : '';
         const avatar = authorAvatarHtml(review, true, layoutOpts);
-        const author = layoutShowsOpt(opts, 'photo_spotlight', 'author') ? '<strong class="og-story-name">' + person + '</strong>' : '';
-        const date = '<small class="og-story-date">' + when + '</small>';
+        const author = layoutShowsOpt(opts, 'photo_spotlight', 'author') ? '<strong class="og-story-name">' + esc(displayReviewAuthorName(review, opts, review.name) || (L.msg("reviews.reviewer"))) + '</strong>' : '';
+        const date = usesUnifiedReviewDates(opts) ? unifiedReviewDateHtml(review,opts,'photo_spotlight',null,'small','og-story-date') : '<small class="og-story-date">' + when + '</small>';
         const credit = '<div class="og-story-credit"><button type="button" class="og-author" data-og-story-review="1" aria-haspopup="dialog" aria-label="' + L.msg('reviews.read_story', {author: review.name || L.msg('reviews.reviewer_lower')}) + '">' +
             '<span>' + avatar + '</span><span>' + author + date + '</span></button>' +
-            ("<button type=\"button\" class=\"og-link\" data-og-story-review=\"1\" aria-haspopup=\"dialog\">" + L.msg("reviews.full_arrow") + "</button></div>");
+            ("<button type=\"button\" class=\"og-link\" data-og-story-review=\"1\" aria-haspopup=\"dialog\">" + (usesSvgCtaArrows(opts) ? L.msg('reviews.full') + ' ' + ctaArrowHtml(opts) : L.msg("reviews.full_arrow")) + "</button></div>");
         const url = photosOn ? (ogPhotoUrl(review) || '') : '';
         const photo = url
             ? '<button type="button" class="og-photo og-story-photo" data-og-photo="1" style="background-image:url(\'' + esc(url) + ("')\" aria-haspopup=\"dialog\" aria-label=\"" + L.msg("photos.enlarge_prefix") + " ") + person + ("'s review\"><span class=\"og-photo-caption\"><span>" + L.msg("photos.closer") + "</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7\"></path></svg></span></button>")
@@ -9819,7 +10259,7 @@ const person=esc(r.name ||(L.msg("reviews.reviewer")));const when=esc(feedReview
                 ? '<span class="og-photo og-story-thumb" style="background-image:url(\'' + esc(image) + '\')" aria-hidden="true"></span>'
                 : '<span class="og-photo og-story-thumb og-story-photo--fallback" aria-hidden="true">' + authorAvatarHtml(r, true, layoutOpts) + '</span>';
             const hidden = (i < tabWindow.start || i >= tabWindow.end) ? ' hidden' : '';
-            return '<button type="button" data-story="' + i + '"' + hidden + ' data-story-name="' + person + '" data-story-text="' + esc(r.text || '') + '" data-story-time="' + esc(r.relative_time || '') + '" data-story-rating="' + esc(r.rating || '') + '" data-story-avatar="' + esc(r.profile_photo_url || '') + '" data-story-image="' + esc(image) + '" data-story-initials="' + esc(r.initials || '') + '" data-story-gradient="' + esc(r.gradient || '') + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + ("\" aria-label=\""+L.msg("navigation.show")+" ")+person+'\'s story: '+label+'">' +
+            return '<button type="button" data-story="' + i + '"' + hidden + ' data-story-name="' + person + '" data-story-text="' + esc(r.text || '') + '" data-story-time="' + esc(r.relative_time || '') + (usesUnifiedReviewDates(opts) ? '" data-story-date-stamp="' + esc(String(actualReviewDateTimestamp(r,opts) || '')) : '') + (Number(r.demo_review_timestamp) > 0 ? '" data-story-demo-date-stamp="' + esc(String(r.demo_review_timestamp)) : '') + '" data-story-rating="' + esc(r.rating || '') + '" data-story-avatar="' + esc(r.profile_photo_url || '') + '" data-story-image="' + esc(image) + '" data-story-initials="' + esc(r.initials || '') + '" data-story-gradient="' + esc(r.gradient || '') + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + ("\" aria-label=\""+L.msg("navigation.show")+" ")+person+'\'s story: '+label+'">' +
                 thumb + '<b>' + label + '</b></button>';
         }).join('');
         const typo = conceptTypoStyle('feed_photo_spotlight', opts, [
@@ -10035,7 +10475,7 @@ const person=esc(r.name ||(L.msg("reviews.reviewer")));const when=esc(feedReview
     function openOgStoryDialog(review, photoOnly, opts, rating) {
         const dialog = ensureOgStoryDialog();
         const person = esc(review.name || (L.msg("reviews.reviewer")));
-        const when = esc(feedReviewDateBase(review.relative_time || '') || review.relative_time || '');
+        const when = usesUnifiedReviewDates(opts) ? unifiedReviewDateHtml(review,opts,opts.layout,null,'span') : esc(feedReviewDateBase(review.relative_time || '') || review.relative_time || '');
         const image = (review.photo_urls && review.photo_urls[0]) || '';
         const photo = image
             ? '<div class="og-photo grw-og-dialog-photo" style="background-image:url(\'' + esc(image) + ("')\" role=\"img\" aria-label=\"" + L.msg("photos.from_prefix") + " ") + person + ' ' + L.msg('reviews.review_lower') + '"></div>'
@@ -10048,7 +10488,7 @@ if(typeof dialog.showModal==='function')dialog.showModal();}
 function initPreviewOgStory(host){
 const root=host.querySelector('[data-grw-og-story]');if(!root || root.__grwOgStoryBound)return;root.__grwOgStoryBound=true;const opts=host.__grwLightboxOpts || {};const rating=(opts.previewPlace && opts.previewPlace.rating)||(host.__grwLightboxPlace && host.__grwLightboxPlace.rating)|| 4.8;const count=(opts.previewPlace && opts.previewPlace.review_count)||(host.__grwLightboxPlace && host.__grwLightboxPlace.review_count)|| 0;const tabs=root.querySelectorAll('.og-story-tabs button');if(!tabs.length)return;let index=0;const main=root.querySelector('.og-story-main');const countEl=root.querySelector('.og-story-count');const live=root.querySelector('.og-live');function reviewFromTab(tab){
 const image=tab.getAttribute('data-story-image')|| '';return {
-name: tab.getAttribute('data-story-name')|| '',text: tab.getAttribute('data-story-text')|| '',relative_time: tab.getAttribute('data-story-time')|| '',rating: tab.getAttribute('data-story-rating')|| rating,initials: tab.getAttribute('data-story-initials')|| '',gradient: tab.getAttribute('data-story-gradient')|| '',profile_photo_url: tab.getAttribute('data-story-avatar')|| '',photo_urls: image ? [image] : [],};}
+name: tab.getAttribute('data-story-name')|| '',text: tab.getAttribute('data-story-text')|| '',relative_time: tab.getAttribute('data-story-time')|| '',...(usesUnifiedReviewDates(opts)? {review_timestamp:tab.getAttribute('data-story-date-stamp')} : {}),...(Number(tab.getAttribute('data-story-demo-date-stamp'))>0 ? {demo_review_timestamp:tab.getAttribute('data-story-demo-date-stamp')} : {}),rating: tab.getAttribute('data-story-rating')|| rating,initials: tab.getAttribute('data-story-initials')|| '',gradient: tab.getAttribute('data-story-gradient')|| '',profile_photo_url: tab.getAttribute('data-story-avatar')|| '',photo_urls: image ? [image] : [],};}
 function paint(){
 const tab=tabs[index] || tabs[0];const r=reviewFromTab(tab);if(!main)return;main.classList.remove('og-enter');void main.offsetWidth;L.html(main,ogPhotoSpotlightMainHtml(r,index,opts,rating,count),null);main.classList.add('og-enter');const windowed=ogStoryTabWindow(index,tabs.length);tabs.forEach(function(el,i){
 el.hidden=i<windowed.start || i>=windowed.end;L.attribute(el,'aria-pressed',i===index ? 'true' : 'false',null);});if(countEl)L.text(countEl,ogStoryCountLabel(index,tabs.length),null);if(live)L.text(live,(r.name ||(L.msg("reviews.reviewer")))+'’s story',null);}
@@ -10103,12 +10543,12 @@ if(align==='center')shellCls+=' grw-badge-compact--align-center';else if(align==
 else shellCls+=' grw-intrinsic w-max max-w-full';if(cardTracer)shellCls+=' grw-badge--card-tracer';if(isInlineBadge){
 shellCls+=' flex-row flex-nowrap';} else {
 shellCls+=' grw-badge--logo-'+logoPos;}
-const badgeFill=resolvedBadgeShellFill(opts,t,isRatingCard,cardTracer);let shellStyle=(isGoogleTracerBorder(opts)? 'border:none;border-radius:'+googleTracerInnerRadius(badgeRadius,googleTracerWidth(opts))+';'
+const badgeFill=resolvedBadgeShellFill(opts,t,isRatingCard,cardTracer);const currentAppearance=usesCurrentBuilderAppearance(opts);const fillPriority=currentAppearance ? '!important' : '';let shellStyle=(currentAppearance ? '--grw-shell-bg:'+badgeFill+';' : '')+(isGoogleTracerBorder(opts)? 'border:none;border-radius:'+googleTracerInnerRadius(badgeRadius,googleTracerWidth(opts))+';'
 : isNoWidgetBorder(opts)? 'border:none;border-radius:'+badgeRadius+';'
 : 'border-radius:'+badgeRadius+';border:'+badgeBorderWidth+' solid '+badgeBorderColor+';')+spacingShellStyle();if(!isRatingCard && badgeStyle !=='reviews_button' && badgeStyle !=='review_request'){
-shellStyle+='background:'+badgeFill+';';}
+shellStyle+='background:'+badgeFill+fillPriority+';';}
 if(isRatingCard){
-shellStyle+='background:'+badgeFill+';box-shadow:'+shellShadowForOpts(opts,badgeCardShellShadow(t,cardTracer))+';';}
+shellStyle+='background:'+badgeFill+fillPriority+';box-shadow:'+shellShadowForOpts(opts,badgeCardShellShadow(t,cardTracer))+';';}
 if(badgeStyle==='reviews_button'){
 inner=("<span class=\"grw-badge-body flex items-center shrink-0 min-w-max\"><strong class=\"text-sm font-bold text-white tracking-tight\">"+L.msg("reviews.view_all")+"</strong>")+starsSpan+'</span>';shellStyle+='background:linear-gradient(135deg,'+t.accent+' 0%,'+t.accent+'cc 100%);color:#fff;border-color:transparent;box-shadow:0 10px 28px '+t.accent+'40;';}
 function finishPreviewBadgeWidget(tag,extraAttrs){
@@ -10253,7 +10693,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         if (!aiSummaryEnabledOpt(opts)) return false;
         if (!flyoutShowAiSummaryFlag(opts)) return false;
         if (layout && !isFeedLayoutKey(layout)) return false;
-        
+
         if (opts.ai_summary_upgrade_tease && isBuilderPreviewContext(opts)) return true;
         if (aiSummaryHasStoredContent(opts)) return true;
         
@@ -10360,13 +10800,13 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         return '<p class="grw-ai-summary-card__based-on">' + esc(label) + '</p>';
     }
 
-    
+
     function aiSummaryHeaderHtml(label, starsHtml, family, opts) {
         opts = opts || {};
         const showIcon = aiSummaryFlagOn(opts, 'ai_summary_show_icon');
         const showLabel = aiSummaryFlagOn(opts, 'ai_summary_show_label');
         const showStars = aiSummaryFlagOn(opts, 'ai_summary_show_stars');
-        
+
         const showPill = (family === 'classic_carousel' || family === 'review_ribbon' || family === 'carousel') && aiSummaryFlagOn(opts, 'ai_summary_show_pill');
         if (!showIcon && !showLabel && !showStars && !showPill) return '';
         const pillText = esc(String((opts.ai_summary_pill_label || 'AI')).trim() || 'AI');
@@ -10514,7 +10954,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
             '</div></div></div></div></div>';
     }
 
-    
+
     function classicCarouselAiHeaderHtml(label, count, c) {
         c = c || {};
         var icon = aiSummaryFlagOn(c, 'ai_summary_show_icon')
@@ -10625,14 +11065,151 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
 
 
 
+    function aiSummaryReferenceCss() {
+        return ".grw-ai-summary-v3{display:block;min-width:0;box-sizing:border-box;animation:none!important;overflow:visible!important}\n.grw-ai-summary-v3 .grw-ai-v3-card{display:grid;gap:9px;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:auto;min-height:0;margin:0;padding:16px;border:var(--ai-v3-border-width,1px) solid var(--ai-v3-border,#dce4f1);border-radius:var(--ai-v3-radius,16px);background:var(--ai-v3-paper,#fff);color:var(--ai-v3-ink,#111827);box-shadow:0 7px 20px #294b7a0c,0 1px 3px #294b7a0b;text-align:inherit;overflow-wrap:anywhere}\n.grw-ai-summary-v3[data-ai-v3-size=short] .grw-ai-v3-card{padding:12px;gap:7px}\n.grw-ai-summary-v3[data-ai-v3-size=long] .grw-ai-v3-card{padding:20px;gap:12px}\n.grw-ai-v3-header{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0}\n.grw-ai-v3-identity{display:grid;gap:2px;min-width:0;line-height:1.18}\n.grw-ai-v3-title{margin:0;font-size:var(--grw-font-size-review-text,14px);line-height:1.62;font-weight:700;letter-spacing:-.01em;color:var(--ai-v3-ink)}\n.grw-ai-v3-icon{display:flex;align-items:center;justify-content:center;flex:none;width:var(--grw-ai-icon-size,20px);height:var(--grw-ai-icon-size,20px);color:var(--ai-v3-icon,#155ee8)}\n.grw-ai-v3-icon svg{display:block;width:100%;height:100%;overflow:visible;animation:grw-ai-v3-sparkle 3s ease-in-out infinite;transform-origin:center}\n.grw-ai-v3-source{font-size:11px;line-height:1.3;color:var(--ai-v3-quiet,#59647d)}\n.grw-ai-v3-badge{display:inline-flex;align-items:center;flex:none;gap:4px;margin-inline-start:auto;padding:3px 7px;border-radius:100px;background:var(--ai-v3-badge-bg,#dbe8ff);color:var(--ai-v3-badge-text,#155ee8);font-size:10px;line-height:1.2;font-weight:650;max-width:100%;white-space:normal}\n.grw-ai-v3-badge svg{display:block;flex:none;width:13px;height:13px;color:var(--ai-v3-badge-icon,var(--ai-v3-accent));animation:grw-ai-v3-pulse 3.2s ease-in-out infinite}\n.grw-ai-v3-copy{min-width:0}\n.grw-ai-v3-headline{margin:0;font-size:var(--grw-font-size-review-text,14px);line-height:1.62;font-weight:700;letter-spacing:-.01em;color:var(--ai-v3-ink)}\n.grw-ai-summary-v3[data-ai-v3-size=long] .grw-ai-v3-headline{font-size:var(--grw-font-size-review-text,14px)}\n.grw-ai-v3-text,.grw-ai-v3-list{margin:7px 0 0;font-size:var(--grw-font-size-review-text,14px);line-height:1.62;font-weight:400;color:var(--ai-v3-muted,#545d76)}\n.grw-ai-v3-list{padding-inline-start:18px;display:grid;gap:5px}\n.grw-ai-v3-themes{padding-top:8px;border-top:1px solid var(--ai-v3-rule,#d6e1f5)}\n.grw-ai-v3-themes-label{margin:0 0 8px;font-size:13px;line-height:1.3;font-weight:700;color:var(--ai-v3-ink)}\n.grw-ai-v3-pills{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0;padding:0}\n.grw-ai-v3-pill{display:flex;align-items:center;gap:5px;padding:4px 7px;border-radius:999px;background:var(--ai-v3-theme-bg,linear-gradient(105deg,#dbe8ff,#d3e1fc));color:var(--ai-v3-theme-text,#14203a);font-size:11px;line-height:1.25;font-weight:600;min-width:0;overflow-wrap:anywhere}\n.grw-ai-v3-pill svg{display:block;flex:0 0 13px;width:13px;height:13px;color:var(--ai-v3-theme-icon,#155ee8)}\n.grw-ai-v3-footer{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px 8px;min-width:0}\n.grw-ai-v3-update{display:flex;align-items:center;gap:7px;font-size:11px;line-height:1.4;color:var(--ai-v3-quiet)}\n.grw-ai-v3-update svg{flex:none;width:15px;height:15px}\n.grw-ai-v3-read{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:5px 6px;border:0;border-radius:7px;background:transparent;color:var(--ai-v3-accent,#155ee8);font-family:inherit;font-size:12px;font-weight:600;line-height:1.3;cursor:pointer;text-decoration:none}\n.grw-ai-v3-read svg{flex:none;width:14px;height:14px}\n.grw-ai-v3-read:hover{background:var(--ai-v3-badge-bg);text-decoration:underline;text-underline-offset:2px}\n.grw-ai-v3-read:focus-visible,.grw-ai-v3-close:focus-visible{outline:2px solid var(--ai-v3-accent);outline-offset:3px}\n.grw-ai-summary-v3--still .grw-ai-v3-icon svg,.grw-ai-summary-v3--still .grw-ai-v3-badge svg,.grw-ai-summary-v3--still .grw-ai-sparkle-mark{animation:none}\n.grw-ai-v3-backdrop{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,20,46,.5)}\n.grw-ai-v3-dialog{position:relative;box-sizing:border-box;width:min(500px,100%);max-height:85dvh;overflow:auto;border-radius:16px;box-shadow:0 24px 78px #08142e52;outline:none;text-align:left}\n.grw-ai-v3-dialog .grw-ai-v3-card{padding:24px}\n.grw-ai-v3-close{position:absolute;top:8px;right:8px;z-index:1;display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:var(--ai-v3-badge-bg,#dbe8ff);color:var(--ai-v3-accent,#155ee8);font:20px/1 sans-serif;cursor:pointer}\n.grw-ai-v3-dialog .grw-ai-v3-header{padding-inline-end:20px}\n@keyframes grw-ai-v3-sparkle{0%,100%{transform:rotate(0deg) scale(1)}35%{transform:rotate(-9deg) scale(1.1)}70%{transform:rotate(7deg) scale(.95)}}\n@keyframes grw-ai-v3-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.84);opacity:.65}}\n@media(prefers-reduced-motion:reduce){.grw-ai-summary-v3 .grw-ai-v3-icon svg,.grw-ai-summary-v3 .grw-ai-v3-badge svg{animation:none!important}}\n\n.grw-ai-summary-v3{--ai-v3-slot:414px;margin-block-end:12px}\n.grw-ai-summary-v3[data-ai-v3-size=short]{--ai-v3-slot:265px}\n.grw-ai-summary-v3[data-ai-v3-size=long]{--ai-v3-slot:624px}\n.grw-ai-summary-v3[data-ai-v3-placement=wide]>.grw-ai-v3-card,.grw-ai-summary-v3[data-ai-v3-placement=compact]>.grw-ai-v3-card,.grw-ai-summary-v3[data-ai-v3-placement=ribbon]>.grw-ai-v3-card{width:min(100%,var(--ai-v3-slot))}\n.grw-ai-summary-v3[data-ai-v3-placement=tile]{margin-block-end:0}\n.grw-ai-summary-v3[data-ai-v3-placement=compact]{--ai-v3-slot:370px}\n.grw-ai-summary-v3[data-ai-v3-placement=compact][data-ai-v3-size=short]{--ai-v3-slot:240px}\n.grw-ai-summary-v3[data-ai-v3-placement=compact]>.grw-ai-v3-card{margin-inline:auto}\n.grw-ai-summary-v3[data-ai-v3-placement=ribbon][data-ai-v3-size=short]{--ai-v3-slot:600px}\n.grw-ai-summary-v3[data-ai-v3-placement=ribbon][data-ai-v3-size=short]>.grw-ai-v3-card{display:flex;align-items:center;flex-wrap:wrap;gap:12px}\n.grw-ai-summary-v3[data-ai-v3-placement=ribbon][data-ai-v3-size=short] .grw-ai-v3-copy{flex:1 1 160px}\n\n.grw-ai-summary-v3 .grw-ai-v3-card,.grw-ai-summary-v3 .grw-ai-v3-card :is(p,h3,span,button,ul,li){font-family:var(--ai-v3-font,var(--grw-font-family,inherit))!important}\n";
+    }
+
+    function aiSummaryReferenceVars(opts, t) {
+        const palette = {"light":{"ai_summary_bg_color":"#ffffff","ai_summary_border_color":"#dce4f1","ai_summary_icon_color":"#155ee8","ai_summary_theme_bg_color":"#dbe8ff","ai_summary_theme_icon_color":"#155ee8","ai_summary_theme_text_color":"#14203a","ai_summary_pill_bg_color":"#dbe8ff","ai_summary_pill_icon_color":"#155ee8","typo_ai_summary_label_color":"#111827","typo_ai_summary_headline_color":"#111827","typo_ai_summary_body_color":"#545d76","typo_ai_summary_pill_color":"#155ee8","typo_ai_summary_themes_label_color":"#111827"},"dark":{"ai_summary_bg_color":"#172336","ai_summary_border_color":"#405675","ai_summary_icon_color":"#a9c9ff","ai_summary_theme_bg_color":"#243957","ai_summary_theme_icon_color":"#a9c9ff","ai_summary_theme_text_color":"#cbe0ff","ai_summary_pill_bg_color":"#243957","ai_summary_pill_icon_color":"#a9c9ff","typo_ai_summary_label_color":"#f0f5ff","typo_ai_summary_headline_color":"#f0f5ff","typo_ai_summary_body_color":"#bdcbe1","typo_ai_summary_pill_color":"#a9c9ff","typo_ai_summary_themes_label_color":"#f0f5ff"}};
+        const base = palette[t && t.dark ? 'dark' : 'light'];
+        const vars = [];
+        const names = {
+            'ai_summary_bg_color':'paper','ai_summary_border_color':'border','ai_summary_icon_color':'icon',
+            'ai_summary_theme_bg_color':'theme-bg','ai_summary_theme_icon_color':'theme-icon','ai_summary_theme_text_color':'theme-text',
+            'ai_summary_pill_bg_color':'badge-bg','ai_summary_pill_icon_color':'badge-icon',
+            'typo_ai_summary_label_color':'ink','typo_ai_summary_body_color':'muted','typo_ai_summary_pill_color':'badge-text'
+        };
+        Object.keys(names).forEach(function(key){
+            let value=optionalHexOverride(opts,key)||base[key];
+            if(key==='ai_summary_theme_bg_color'&&String(value).toLowerCase()===base[key])value='linear-gradient(105deg,'+value+','+(t&&t.dark?'#2a4265':'#d3e1fc')+')';
+            vars.push('--ai-v3-'+names[key]+':'+value);
+        });
+        vars.push('--ai-v3-accent:'+base.ai_summary_icon_color);
+        if(aiSummaryStarColorOverride(opts))vars.push('--grw-ai-star-color:'+aiSummaryStarColorOverride(opts));
+        vars.push('--ai-v3-quiet:'+(t && t.dark?'#aebfd8':'#59647d'));
+        vars.push('--ai-v3-rule:'+(t && t.dark?'#32445f':'#d6e1f5'));
+        vars.push('--ai-v3-radius:'+sanitizeCssSize(opts.ai_summary_border_radius,'16px',0,48));
+        vars.push('--ai-v3-border-width:'+sanitizeCssSize(opts.ai_summary_border_width,'1px',0,12));
+        vars.push('--grw-ai-icon-size:'+aiSummaryIconSizePx(opts)+'px');
+        return vars.join(';')+';';
+    }
+
+    function aiSummaryReferenceSparkle() {
+        return '<svg aria-hidden="true" viewBox="0 0 30 30" fill="currentColor"><path d="M11 4.5c.4 0 .7.3.8.7l1.3 4.5a4.6 4.6 0 0 0 3.2 3.2l4.5 1.3a.9.9 0 0 1 0 1.7l-4.5 1.3a4.6 4.6 0 0 0-3.2 3.2l-1.3 4.5a.9.9 0 0 1-1.7 0l-1.3-4.5a4.6 4.6 0 0 0-3.2-3.2l-4.5-1.3a.9.9 0 0 1 0-1.7l4.5-1.3a4.6 4.6 0 0 0 3.2-3.2l1.3-4.5c.1-.4.5-.7.9-.7ZM25 1l1 3.2 3.2 1L26 6.3 25 9.5 24 6.3l-3.2-1.1L24 4.2 25 1ZM25 21l.9 2.7 2.7.9-2.7.9-.9 2.7-.9-2.7-2.7-.9 2.7-.9.9-2.7Z"/></svg>';
+    }
+
+    function aiSummaryReferenceHtml(opts, t, family, reviews, place, full) {
+        opts=opts||{};
+        const length=full?'long':aiSummaryLengthFromOpts(opts);
+        const on=function(key,fallback){const v=opts[key];return v==null||v===''?fallback:!(v===false||v===0||v==='0'||v==='false');};
+        const raw=String(opts.ai_summary_text||opts.ai_summary_list||'').trim();
+        const parts=aiSummaryParseTextParts(raw);
+        const sourceCount=parseInt(opts.ai_summary_review_count,10)||aiSummaryPlaceMeta(place,reviews).count;
+        const source=sourceCount>0?L.msg('reviews.google_count',{count:sourceCount}):'';
+        const animate=aiSummaryTypingEnabled(opts)&&!full;
+        const text=function(s){return aiSummaryTextRevealHtml(s,animate);};
+        const title=on('ai_summary_show_label',true)?'<span class="grw-ai-v3-title" data-grw-typo-role="ai_summary_label">'+esc(opts.ai_summary_label||L.msg('ai.title'))+'</span>':'';
+        const sourceHtml=on('ai_summary_show_source',length==='short')&&source?'<span class="grw-ai-v3-source">'+esc(source)+'</span>':'';
+        const icon=on('ai_summary_show_icon',true)?'<span class="grw-ai-v3-icon" data-grw-spacing="ai_summary_icon">'+aiSummaryReferenceSparkle()+'</span>':'';
+        const badgeLabel=String(opts.ai_summary_pill_label||'Powered by AI');
+        const badgeCopy=badgeLabel==='Powered by AI'?L.msg('branding.powered_by')+' AI':badgeLabel;
+        const badge=on('ai_summary_show_pill',true)?'<span class="grw-ai-v3-badge" data-grw-spacing="ai_summary_pill"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .8 9.9 6.1 15.2 8l-5.3 1.9L8 15.2 6.1 9.9.8 8l5.3-1.9L8 .8Z"/></svg><span data-grw-typo-role="ai_summary_pill">'+esc(badgeCopy)+'</span></span>':'';
+        let copy='';
+        if(on('ai_summary_show_headline',true)&&parts.headline) copy+='<h3 class="grw-ai-v3-headline" data-grw-typo-role="ai_summary_headline" data-grw-spacing="ai_summary_headline">'+text(parts.headline)+'</h3>';
+        if(full||on('ai_summary_show_body',true)) {
+            if(aiSummaryStyleFromOpts(opts)==='list') {
+                const items=aiSummaryParseListItems(opts.ai_summary_list||raw);
+                if(items.length)copy+='<ul class="grw-ai-v3-list" data-grw-typo-role="ai_summary_body" data-grw-spacing="ai_summary_body">'+items.map(function(item){return '<li>'+text(item)+'</li>';}).join('')+'</ul>';
+            } else if(parts.body)copy+='<p class="grw-ai-v3-text" data-grw-typo-role="ai_summary_body" data-grw-spacing="ai_summary_body">'+text(full||length==='long'?parts.body:(parts.body.length>160?parts.body.slice(0,157).replace(/\s+\S*$/,'')+'…':parts.body))+'</p>';
+        }
+        if(!raw)copy='<p class="grw-ai-v3-text" role="status">'+esc(L.msg('ai.generating'))+'</p>';
+        const limit=full?6:Math.max(1,Math.min(6,parseInt(opts.ai_summary_theme_limit,10)||2));
+        const themes=(full||on('ai_summary_show_themes',true))?aiSummaryParseThemes(opts).slice(0,limit):[];
+        let themeHtml='';
+        if(themes.length){
+            const label=(full||on('ai_summary_show_themes_label',false))?'<p class="grw-ai-v3-themes-label" data-grw-typo-role="ai_summary_themes_label">'+esc(opts.ai_summary_themes_label||L.msg('ai.themes'))+'</p>':'';
+            themeHtml='<div class="grw-ai-v3-themes" data-grw-spacing="ai_summary_themes">'+label+'<ul class="grw-ai-v3-pills">'+themes.map(function(theme){return '<li class="grw-ai-v3-pill">'+aiSummaryThemeIconSvg(aiSummaryThemeKind(theme))+'<span>'+esc(theme)+'</span></li>';}).join('')+'</ul></div>';
+        }
+        const update=on('ai_summary_show_update',false)?'<span class="grw-ai-v3-update">'+aiSummaryRefreshSvg()+esc(L.msg('ai.updated_automatically'))+'</span>':'';
+        const read=!full&&raw&&on('ai_summary_show_read_more',true)?'<button type="button" class="grw-ai-v3-read" style="'+currentButtonSizingStyle(opts,'ai_summary_read')+'" data-grw-ai-summary-read aria-haspopup="dialog"><span>'+esc(L.msg('ai.read_summary'))+'</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3.25 8h9m-3.75-3.75L12.25 8 8.5 11.75"/></svg></button>':'';
+        const placement=['feed_grid','feed_masonry','feed_slider','feed_classic_carousel','feed_classic_grid','feed_classic_masonry'].indexOf(opts.layout)>=0?'tile':(['feed_mini_slider','feed_quote_thread'].indexOf(opts.layout)>=0?'compact':opts.layout==='feed_review_ribbon'?'ribbon':'wide');
+        const still=(aiSummaryPictureAnimEnabled(opts)?'':' grw-ai-summary-v3--still')+(aiSummaryStarColorOverride(opts)?' grw-ai-summary-card--star-solid':'');
+        return '<div class="grw-ai-summary-card grw-ai-summary-card--'+esc(family||'list')+' grw-ai-summary-v3'+still+'" data-grw-ai-reference="1" data-ai-v3-placement="'+placement+'" data-grw-showcase-card data-ai-v3-size="'+length+'"'+aiSummaryAlignAttr(opts)+' style="'+esc(aiSummaryReferenceVars(opts,t))+'text-align:'+aiSummaryAlignOpt(opts)+';height:auto!important;min-height:0!important;max-height:none!important;align-self:start;break-inside:avoid;">'+
+            '<article class="grw-ai-v3-card" aria-label="'+esc(opts.ai_summary_label||L.msg('ai.title'))+'">'+
+            ((icon||title||sourceHtml||badge)?'<header class="grw-ai-v3-header">'+icon+'<span class="grw-ai-v3-identity">'+title+sourceHtml+'</span>'+badge+'</header>':'')+
+            (on('ai_summary_show_stars',false)?aiSummaryStarsHtml(opts,reviews,place):'')+
+            (copy?'<div class="grw-ai-v3-copy">'+copy+'</div>':'')+themeHtml+((update||read)?'<footer class="grw-ai-v3-footer">'+update+read+'</footer>':'')+'</article></div>';
+    }
+
+    function syncAiSummaryReferenceTypography(host, opts, sourceCard) {
+        if (!host || !usesCurrentBuilderAppearance(opts,3)) return;
+        const cards=host.querySelectorAll('[data-grw-ai-reference]');
+        if (!cards.length) return;
+        const sample=Array.prototype.find.call(host.querySelectorAll(OFFERED_TYPO_TARGETS.review_text+',.og-ribbon-card-text,.og-ribbon-review blockquote'),function(node){return !node.closest('.grw-ai-summary-card');});
+        const computed=sample?getComputedStyle(sample):null;
+        const source=sourceCard?getComputedStyle(sourceCard):null;
+        const value=function(key,fallback){return source&&source.getPropertyValue('--ai-v3-review-'+key).trim()||fallback;};
+        const size=value('size',computed&&parseFloat(computed.fontSize)>0?computed.fontSize:resolvedTypoSize(opts,'review_text','14px'));
+        let family=value('font',computed&&computed.fontFamily||fontFamilyFromOpts(opts));
+        if(!family||family==='inherit')family=getComputedStyle(host).fontFamily||'inherit';
+        const sampleLine=computed&&computed.lineHeight||'';
+        const ratio=value('line',parseFloat(sampleLine)>0?(sampleLine.indexOf('px')>=0?parseFloat(sampleLine)/parseFloat(size):parseFloat(sampleLine)):1.62);
+        const letter=value('letter',computed&&computed.letterSpacing||'normal');
+        const bodyWeight=value('weight',computed&&computed.fontWeight||resolvedTypoWeight(opts,'review_text',400));
+        cards.forEach(function(card){
+            const vars={font:family,size:size,line:ratio,letter:letter,weight:bodyWeight};
+            Object.keys(vars).forEach(function(key){card.style.setProperty('--ai-v3-review-'+key,String(vars[key]));});
+            card.style.setProperty('--ai-v3-font',family);
+            card.querySelectorAll('[data-grw-typo-role]').forEach(function(node){
+                const role=node.getAttribute('data-grw-typo-role');
+                const main=['ai_summary_label','ai_summary_headline','ai_summary_body','ai_summary_themes_label'].indexOf(role)>=0;
+                const customSize=String(opts['typo_'+role+'_size']||'').trim();
+                if(customSize)node.style.setProperty('font-size',resolvedTypoSize(opts,role,size),'important');
+                else if(main)node.style.setProperty('font-size',size,'important');
+                if(main){node.style.setProperty('line-height',String(ratio),'important');node.style.setProperty('letter-spacing',letter,'important');}
+                const customWeight=String(opts['typo_'+role+'_weight']||'').trim();
+                if(customWeight)node.style.setProperty('font-weight',String(resolvedTypoWeight(opts,role,400)),'important');
+                else if(role==='ai_summary_body')node.style.setProperty('font-weight',String(bodyWeight),'important');
+                const color=sanitizeTypoColor(opts['typo_'+role+'_color']);
+                if(color&&color!=='multicolour'){node.style.setProperty('color',color,'important');node.style.setProperty('-webkit-text-fill-color',color,'important');}
+            });
+        });
+    }
+
+    function wireAiSummaryReference(host, opts, place, reviews) {
+        if(!host||!usesCurrentBuilderAppearance(opts,3))return;
+        host.querySelectorAll('[data-grw-ai-summary-read]').forEach(function(button){
+            if(button.__grwAiReferenceBound)return;button.__grwAiReferenceBound=true;
+            button.addEventListener('click',function(event){
+                event.preventDefault();event.stopPropagation();
+                const previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+                const backdrop=document.createElement('div');backdrop.className='grw-ai-v3-backdrop';
+                const dialog=document.createElement('div');dialog.className='grw-ai-v3-dialog';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');L.attribute(dialog,'aria-label',opts.ai_summary_label||L.msg('ai.title'),opts);dialog.tabIndex=-1;
+                dialog.style.cssText=aiSummaryReferenceVars(opts,tokensFromOpts(opts));
+                L.html(dialog,'<button type="button" class="grw-ai-v3-close" aria-label="'+esc(L.msg('navigation.close'))+'">×</button>'+aiSummaryReferenceHtml(opts,tokensFromOpts(opts),'dialog',reviews,place,true),opts);
+                paintOfferedTypographyTargets(dialog,opts);
+                syncAiSummaryReferenceTypography(dialog,opts,button.closest('[data-grw-ai-reference]'));
+                backdrop.appendChild(dialog);document.body.appendChild(backdrop);
+                const close=dialog.querySelector('.grw-ai-v3-close');
+                function dismiss(){backdrop.remove();document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',key,true);if(button.isConnected)button.focus();}
+                function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss();}else if(e.key==='Tab'){e.preventDefault();close.focus();}}
+                close.addEventListener('click',dismiss);backdrop.addEventListener('click',function(e){if(e.target===backdrop)dismiss();});document.addEventListener('keydown',key,true);close.focus();
+            });
+        });
+    }
+
     function aiSummaryCardHtml(opts, t, family, reviews, place) {
         family = family || 'list';
         if (opts && opts.ai_summary_upgrade_tease && isBuilderPreviewContext(opts)) {
             return aiSummaryBuilderUpgradeHtml(opts, t, family);
         }
+        if (usesCurrentBuilderAppearance(opts, 3)) {
+            if (!aiSummaryHasStoredContent(opts) && !isBuilderPreviewContext(opts)) return '';
+            return aiSummaryReferenceHtml(opts, t, family, reviews, place, false);
+        }
         const rawText = aiSummaryTextForDisplay(opts);
         if (!rawText) {
-            
+
             return isBuilderPreviewContext(opts) ? aiSummaryBuilderLoadingHtml(opts, t, family) : '';
         }
         const label = esc(String((opts.ai_summary_label || L.msg("ai.title"))).trim() || L.msg("ai.title"));
@@ -10685,7 +11262,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         const photoUrls = reviewPhotoUrlsFromReview(review);
         const hasPhotos = showReviewImages && photoUrls.length > 0;
         const isMasonry = family === 'masonry';
-        
+
         const isGridCell = family === 'grid'
             ? !showcaseIsCarousel(opts)
             : (family === 'showcase' && isShowcaseStaticGrid(opts));
@@ -10707,7 +11284,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         const showDate = layoutShowsOpt(opts, family, 'date');
         const showStars = layoutShowsCardStarsOpt(opts, family);
         const showText = layoutShowsOpt(opts, family, 'review_text');
-        const showPosted = layoutShowsOpt(opts, family, 'google_posted') && !showDate;
+        const showPosted = !usesUnifiedReviewDates(opts) && layoutShowsOpt(opts, family, 'google_posted') && !showDate;
         const thumbAfterText = previewThumbReplacesCollage(opts) ? previewThumbRowPhotosHtml(review, showReviewImages, opts) : null;
         const photosHtml = thumbAfterText === null
             ? (feedReviewPhotosHtml(review, showReviewImages) || gridExamplesPhotoPlaceholderHtml(reviewIndex, review, showReviewImages, opts))
@@ -10737,7 +11314,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
             : '';
         const authorName = showAuthorName
             ? '<span style="font-size:' + tySize('review_author') + ';font-weight:' + tyWeight('review_author') + ';color:' + tyColor('review_author', t.dark ? '#f8fafc' : '#0f172a') + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">' +
-                esc(review.name) + '</span>' + reviewerVerifiedBadgeHtml(opts, family)
+                esc(displayReviewAuthorName(review, opts, review.name)) + '</span>' + reviewerVerifiedBadgeHtml(opts, family)
             : '';
         const footerRow = feedReviewCardFooterHtml(
             showAuthorName,
@@ -10793,9 +11370,9 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         const hideViewAll = isHero || isGallery;
         const isSliderFeed = isSliderFeedLayout(opts);
         const initial = hideViewAll || isSliderFeed ? allCount : Math.min(feedInitialReviewCount(opts), allCount);
-        
-        
-        
+
+
+
         const visibleItems = items.slice(0, initial);
         if (isStaticGrid) {
             opts = Object.assign({}, opts, { _gridPreviewItems: visibleItems });
@@ -10891,7 +11468,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         return (parseFloat(cs.fontSize) || 14) * 1.55;
     }
 
-    
+
     function gridLayoutHeight(el) {
         if (!el) return 0;
         return el.offsetHeight || 0;
@@ -11007,7 +11584,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
 
     const AI_SUMMARY_MIN_THEMES = 2;
 
-    
+
     function gridFitAiCellToRow(cell, rowHeight) {
         const card = cell && cell.el;
         const text = cell && cell.text;
@@ -11056,7 +11633,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         L.attribute(card, 'data-grw-ai-collapsed-themes', String(minThemes), null);
     }
 
-    
+
     function gridFitCellToRow(cell, rowHeight) {
         if (cell.kind === 'other') return;
         if (cell.kind === 'ai') {
@@ -11079,7 +11656,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         }
     }
 
-    
+
     function equalizeOneGridTrack(track) {
         if (!track || track.__grwEqualizing) return;
         const children = Array.prototype.slice.call(track.children || []);
@@ -11088,7 +11665,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         if (!cells.length) return;
         track.__grwEqualizing = true;
 
-        
+
         track.querySelectorAll('.grw-review-photos--placeholder').forEach(function (el) {
             el.style.setProperty('display', 'none', 'important');
             el.style.setProperty('height', '0', 'important');
@@ -11107,7 +11684,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
             if (cell.text) {
                 cell.wasExpanded = cell.text.classList.contains('grw-showcase-expanded');
                 cell.text.style.setProperty('flex', '0 0 auto', 'important');
-                
+
                 if (!cell.wasExpanded) gridUnclampText(cell.text);
             }
         });
@@ -11199,7 +11776,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
 
     function equalizeOneCarouselTrack(track) {
         if (!track || track.__grwEqualizing) return;
-        
+
         if (track.classList.contains('grw-classic-carousel-track')) return;
         const children = Array.prototype.slice.call(track.children || []);
         if (!children.length) return;
@@ -11235,9 +11812,9 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
     }
 
     function equalizeGridCardHeights(root) {
-        if (!root) return;
-        
-        
+        if (!root || root.closest('[data-grw-review-text-mode]')) return;
+
+
         if (isLayoutPickerPreviewRoot(root)) return;
         root.querySelectorAll(
             '.grw-showcase-track--grid,.grw-preview-showcase-track--grid,.grw-preview-showcase-track--examples'
@@ -11251,7 +11828,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
     const GRID_EQUALIZE_TRACK_SELECTOR =
         '.grw-showcase-track--grid,.grw-preview-showcase-track--grid,.grw-preview-showcase-track--examples,.grw-showcase-track--carousel,.grw-preview-showcase-track--carousel,.grw-showcase-track--rows,.grw-preview-showcase-track--rows';
 
-    
+
     function scheduleGridEqualizeSettle(root, run) {
         if (document.body && document.body.classList.contains('v3-home')) {
             var pending = false;
@@ -11304,7 +11881,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
                 img.addEventListener('error', run);
             });
         });
-        
+
         setTimeout(run, 250);
         setTimeout(run, 900);
     }
@@ -11514,7 +12091,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         return Math.min(6, n);
     }
 
-    
+
     function sliderFeedIdealVisibleCount(browserWidth, desktopColumns) {
         const w = Math.max(0, Number(browserWidth) || 0);
         if (w <= 767) return 1;
@@ -11564,7 +12141,7 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         const gap = sliderFeedTrackGap(track);
         const windowW = sliderFeedVisibleWindowWidth(viewport);
         if (windowW < 1) return null;
-        
+
         const requested = sliderFeedBrowserRequestedCount(track);
         const visible = sliderFeedResolveVisibleCount(windowW, gap, cards.length, requested);
         const width = sliderFeedCardWidth(windowW, visible, gap);
@@ -11819,23 +12396,23 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         const showDate = layoutShowsOpt(opts, 'carousel', 'date');
         const showStars = layoutShowsOpt(opts, 'carousel', 'slide_stars');
         const showText = layoutShowsOpt(opts, 'carousel', 'review_text');
-        const showPosted = layoutShowsOpt(opts, 'carousel', 'google_posted') && !showDate;
+        const showPosted = !usesUnifiedReviewDates(opts) && layoutShowsOpt(opts, 'carousel', 'google_posted') && !showDate;
         const slideAttr = reviewLightboxAttrs(reviewIndex, review.name, review.id);
         const starsRow = showStars
             ? '<div class="grw-feed-review-card__stars grw-carousel-slide__stars">' + previewStarsMarkup(review.rating, cardStarOpts(opts), t, 14) + '</div>'
             : '';
-        const dateRow = showDate && review.relative_time
+        const dateRow = showDate && (usesUnifiedReviewDates(opts) || review.relative_time)
             ? feedReviewDateLineHtml(review, t, opts, 'carousel', opts && opts.previewPlace)
             : '';
         const quoteHtml = showText
-            ? '<p class="text-base leading-relaxed ' + ((opts.carousel_review_italic === false || opts.carousel_review_italic === '0' || opts.carousel_review_italic === 0) ? '' : 'italic ') + ((opts.carousel_slide_fill === true || opts.carousel_slide_fill === '1' || opts.carousel_slide_fill === 1) ? 'max-w-full ' : 'max-w-md ') + 'mx-auto ' + t.reviewBody + '">“' + linkedReviewTextHtml(review.text) + '”</p>'
+            ? '<p style="line-height:1.6;max-width:' + ((opts.carousel_slide_fill === true || opts.carousel_slide_fill === '1' || opts.carousel_slide_fill === 1) ? '100%' : '420px') + ';" class="text-base ' + ((opts.carousel_review_italic === false || opts.carousel_review_italic === '0' || opts.carousel_review_italic === 0) ? '' : 'italic ') + 'mx-auto ' + t.reviewBody + '">“' + linkedReviewTextHtml(review.text) + '”</p>'
             : '';
         const postedRow = showPosted
             ? '<p class="mt-3 pt-3 border-t flex items-center justify-center gap-1.5 text-[10px] font-medium ' + t.muted + ' ' + (t.dark ? 'border-white/10' : 'border-slate-100') + '">' +
                 GOOGLE_SVG.replace('w-4 h-4', 'w-3.5 h-3.5') + ("<span>" + L.msg("reviews.posted") + "</span></p>")
             : '';
         const avatar = showAuthorAvatar ? authorAvatarHtml(review, true, opts).replace('w-10 h-10', 'w-11 h-11').replace('width="40" height="40"', 'width="44" height="44"') : '';
-        const authorNameHtml = showAuthorName ? esc(review.name) + reviewerVerifiedBadgeHtml(opts, 'carousel') : '';
+        const authorNameHtml = showAuthorName ? esc(displayReviewAuthorName(review, opts, review.name)) + reviewerVerifiedBadgeHtml(opts, 'carousel') : '';
         const authorBlock = (showAuthorName || showAuthorAvatar || showDate)
             ? '<div class="grw-feed-review-card__author">' +
                 (showAuthorAvatar ? avatar : '') +
@@ -12063,13 +12640,13 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
         const showStars = layoutShowsOpt(opts, family, 'card_stars');
         const showText = layoutShowsOpt(opts, family, 'review_text');
         const showReadMore = layoutShowsOpt(opts, family, 'read_more');
-        const showGoogleMark = layoutShowsOpt(opts, family, 'google_posted');
+        const showGoogleMark = !usesUnifiedReviewDates(opts) && layoutShowsOpt(opts, family, 'google_posted');
         const cardAttr = reviewLightboxAttrs(reviewIndex, review.name, review.id);
         const avatar = showAuthorAvatar ? authorAvatarHtml(review, true, opts).replace('w-10 h-10', 'w-10 h-10') : '';
         const nameHtml = showAuthorName
-            ? '<p class="grw-classic-carousel-card__name">' + esc(review.name) + '</p>'
+            ? '<p class="grw-classic-carousel-card__name">' + esc(displayReviewAuthorName(review, opts, review.name)) + '</p>'
             : '';
-        const dateHtml = showDate && review.relative_time
+        const dateHtml = usesUnifiedReviewDates(opts) ? unifiedReviewDateHtml(review,opts,family,opts.previewPlace,'p','grw-classic-carousel-card__date') : showDate && review.relative_time
             ? '<p class="grw-classic-carousel-card__date">' + esc(L.relative(review.relative_time)) + '</p>'
             : '';
         const googleMark = showGoogleMark
@@ -12094,6 +12671,8 @@ const cur=decodeAiThemeEntities(value).replace(/^[\s\[\]"']+|[\s\[\]"']+$/g, '')
             ? '<button type="button" class="grw-classic-carousel-card__more" hidden aria-expanded="false" aria-controls="' + reviewTextId + ("\">"+L.msg("reviews.read_more")+"</button>"): '';const feedCardBg=String((opts && opts.feed_card_bg_color)|| '').trim();const bgStyle=feedCardBg ? 'background:'+feedCardBg+';' : '';return '<article class="grw-classic-carousel-card grw-review-card grw-feed-review-card" data-grw-review'+cardAttr+' style="' + bgStyle + '">'+head+stars+text+more+'</article>';}
 function classicCarouselPreviewAiOpts(opts){
 return opts || {};}
+function classicCarouselLayoutStyle(){
+return '<style>'+'.grw-classic-carousel-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:100%;min-width:0;}'+'.grw-classic-carousel-layout--with-badge{grid-template-columns:max-content minmax(0,1fr);column-gap:46px;}'+'.grw-classic-carousel-badge-column{display:flex;align-items:center;justify-content:center;min-width:0;padding-inline:10px;}'+'.grw-preview-classic-carousel .grw-classic-carousel-badge-column>.lf-feed-header{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0!important;}'+'.grw-classic-carousel-layout>[data-grw-footer-actions]{grid-column:1/-1;}'+'[data-grw-header-style="separated"] .grw-classic-carousel-layout--with-badge{column-gap:var(--grw-feed-header-gap,10px);}'+'.grw-classic-carousel--stack .grw-classic-carousel-layout--with-badge,.wb-canvas-stage--mobile .grw-classic-carousel-layout--with-badge,.wb-canvas-frame[data-device="mobile"] .grw-classic-carousel-layout--with-badge{grid-template-columns:minmax(0,1fr);row-gap:8px;}'+'.grw-classic-carousel--stack .grw-classic-carousel-badge-column{padding-inline:0;}'+'@container grw-widget (max-width:480px){.grw-classic-carousel-layout--with-badge{grid-template-columns:minmax(0,1fr);row-gap:8px;}.grw-classic-carousel-badge-column{padding-inline:0;}}'+'@media(max-width:480px){.grw-classic-carousel-layout--with-badge{grid-template-columns:minmax(0,1fr);row-gap:8px;}.grw-classic-carousel-badge-column{padding-inline:0;}}'+'</style>';}
 function classicCarouselLayout(name,rating,count,reviews,opts,place){
 opts=classicCarouselPreviewAiOpts(opts);const theme=(opts && opts.theme)|| 'light';const t=tokensFromOpts(opts);const items=reviewsForPreview({ reviews: reviews },opts);const allCount=items.length;const initial=Math.max(3,Math.min(feedInitialReviewCount(opts),allCount || items.length));const visibleItems=items.slice(0,initial>0 ? initial : items.length);let cardsHtml;if(opts && opts.loading){
 cardsHtml=emptyReviewsBlock('Loading Google reviews…',t);} else if(visibleItems.length){
@@ -12102,7 +12681,33 @@ cardsHtml=emptyReviewsBlock(opts.reviewsError,t);} else {
 cardsHtml=emptyReviewsBlock(builderPreviewEmptyMessage(opts,'classic_carousel'),t);}
 const useHeader=!(opts &&(opts.classic_carousel_header_row===false || opts.classic_carousel_header_row==='0' || opts.classic_carousel_header_row===0));const badge=useHeader ? lfFeedHeaderHtml(rating,count,opts,place): classicCarouselBadgeHtml(rating,count,opts,t);const summaryCard=aiSummaryWrapHtml(opts,t,'classic_carousel','feed_classic_carousel',items,place ||(opts && opts.previewPlace));const hasCards=visibleItems.length && !(opts && opts.loading);const stage=hasCards
 ? '<div class="grw-classic-carousel-stage">'+'<div class="grw-classic-carousel-nav">'+("<button type=\"button\" class=\"grw-classic-carousel-prev\" aria-label=\""+L.msg("navigation.previous_reviews")+"\">‹</button>")+'<div class="grw-classic-carousel-viewport">'+'<div class="grw-classic-carousel-track" data-grw-reviews-inline data-grw-visible-count="' + visibleItems.length + '">'+(summaryCard || '')+cardsHtml+'</div>'+'</div>'+("<button type=\"button\" class=\"grw-classic-carousel-next\" aria-label=\""+L.msg("navigation.next_reviews")+"\">›</button>")+'</div>'+'<div class="grw-classic-carousel-dots" hidden></div>'+'</div>'
-: '<div class="grw-classic-carousel-stage"><div class="grw-classic-carousel-viewport">'+(summaryCard || '')+cardsHtml+'</div></div>';void name;return wrapPreviewWidgetShell(badge+stage,opts,theme,'grw-mock grw-preview-classic-carousel overflow-visible w-full min-w-0 '+(useHeader ? 'grw-classic-carousel--header ' : '')+((t.transparent ? 'grw-theme-transparent' :(t.dark ? 'grw-theme-dark' : 'grw-theme-light'))),'background:transparent;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;gap:46px;width:100%;max-width:100%;min-width:0;box-shadow:none;',' data-grw-preview-theme="' + esc(theme) + '"');}
+: '<div class="grw-classic-carousel-stage"><div class="grw-classic-carousel-viewport">'+(summaryCard || '')+cardsHtml+'</div></div>';const footer=usesBuilderAuditAppearance(opts)? feedReviewsFooterPreview(t,opts,place,'feed_classic_carousel',allCount,visibleItems.length): '';let content;if(usesCurrentBuilderAppearance(opts,15)|| !!(opts && opts.layoutPickerPreview)){
+content=classicCarouselLayoutStyle()+'<div class="grw-classic-carousel-layout' + (badge ? ' grw-classic-carousel-layout--with-badge' : '') + '">'+(badge ? '<div class="grw-classic-carousel-badge-column">'+badge+'</div>' : '')+stage+footer+'</div>';} else {
+content=badge+(usesBuilderAuditAppearance(opts)? '<div class="grw-classic-carousel-content" style="display:flex;flex-direction:column;flex:1 1 0;min-width:0;max-width:100%;">'+stage+footer+'</div>' : stage);}
+void name;return wrapPreviewWidgetShell(content,opts,theme,'grw-mock grw-preview-classic-carousel overflow-visible w-full min-w-0 '+(useHeader ? 'grw-classic-carousel--header ' : '')+((t.transparent ? 'grw-theme-transparent' :(t.dark ? 'grw-theme-dark' : 'grw-theme-light'))),'background:transparent;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;gap:46px;width:100%;max-width:100%;min-width:0;box-shadow:none;',' data-grw-preview-theme="' + esc(theme) + '"');}
+function classicCarouselSingleCardNavigator(track,listCards,visibleCount,positionIndex,maxScroll,scroll){
+var pendingIndex=null;var pendingLeft=null;var resizeLeft=null;function maximumIndex(){
+return Math.max(0,listCards().length-Math.max(1,visibleCount()));}
+function actualIndex(){
+var cards=listCards();var max=maximumIndex();if(!cards.length || max===0 || !(maxScroll()>1))return 0;if(track.scrollLeft>=maxScroll()-1)return max;if(typeof positionIndex==='function')return Math.max(0,Math.min(max,positionIndex()));var origin=cards[0].offsetLeft;var closest=0;var distance=Infinity;for(var i=0;i<=max;i++){
+var nextDistance=Math.abs(cards[i].offsetLeft-origin-track.scrollLeft);if(nextDistance<distance){ distance=nextDistance;closest=i;}
+}
+return closest;}
+function cancel(){ pendingIndex=null;pendingLeft=null;resizeLeft=null;}
+function position(){ return pendingIndex==null ? actualIndex(): Math.min(maximumIndex(),pendingIndex);}
+function remember(index,left){
+pendingIndex=Math.max(0,Math.min(maximumIndex(),index));pendingLeft=Math.max(0,Math.min(maxScroll(),left));resizeLeft=null;}
+function go(index,behavior,reanchor){
+var cards=listCards();if(!cards.length)return;var max=maximumIndex();var next=maxScroll()>1 ? Math.max(0,Math.min(max,index)): 0;var left=next>0 && next===max ? maxScroll(): Math.max(0,Math.min(maxScroll(),cards[next].offsetLeft-cards[0].offsetLeft));remember(next,left);if(reanchor && Math.abs(track.scrollLeft-left)<=1){ cancel();return;}
+resizeLeft=reanchor ? left : null;scroll(left,behavior);}
+function step(direction){
+var max=maximumIndex();if(!max || !(maxScroll()>1))return;var next=position()+direction;if(next>max)next=0;else if(next<0)next=max;go(next);}
+['pointerdown','touchstart','wheel','keydown'].forEach(function(name){
+track.addEventListener(name,cancel,{ passive: true });});track.addEventListener('scroll',function(){
+if(pendingLeft !=null && Math.abs(track.scrollLeft-pendingLeft)<=1){ pendingIndex=null;pendingLeft=null;}
+},{ passive: true });track.addEventListener('scrollend',cancel,{ passive: true });function reanchoring(){
+if(resizeLeft==null)return false;if(Math.abs(track.scrollLeft-resizeLeft)<=1)resizeLeft=null;return true;}
+return { step: step,go: go,position: position,remember: remember,cancel: cancel,maximumIndex: maximumIndex,reanchoring: reanchoring };}
 function initPreviewClassicCarousel(host){
 const root=host.querySelector('.grw-preview-classic-carousel');if(!root)return;const viewport=root.querySelector('.grw-classic-carousel-viewport');const track=root.querySelector('.grw-classic-carousel-track');if(!viewport || !track)return;if(track.__grwClassicCarouselBound)return;track.__grwClassicCarouselBound=true;const prevBtn=root.querySelector('.grw-classic-carousel-prev');const nextBtn=root.querySelector('.grw-classic-carousel-next');const dotsEl=root.querySelector('.grw-classic-carousel-dots');const cards=Array.prototype.slice.call(track.querySelectorAll('.grw-classic-carousel-card, .grw-ai-summary-card'));if(!cards.length){
 if(prevBtn)prevBtn.hidden=true;if(nextBtn)nextBtn.hidden=true;if(dotsEl)dotsEl.hidden=true;return;}
@@ -12124,7 +12729,7 @@ card.style.setProperty('border-color',hover ? '#cdd7e6' : '#e6e9ef','important')
 function wireClassicCardHover(card){
 if(!card || card.__grwClassicHover)return;card.__grwClassicHover=true;card.addEventListener('mouseenter',function(){ paintClassicCardChrome(card,true);});card.addEventListener('mouseleave',function(){ paintClassicCardChrome(card,false);});}
 function sizeCardsToViewport(){
-const ctx=classicCarouselPreviewContext();const rootWidth=root.clientWidth || 0;const stack=!ctx.mobile && rootWidth>0 && rootWidth<=570;root.classList.toggle('grw-classic-carousel--stack',stack);root.style.setProperty('flex-direction',stack ? 'column' : 'row','important');root.style.setProperty('align-items',stack ? 'stretch' : 'center','important');root.style.setProperty('gap',stack ? '0px' : '46px','important');const innerEl=root.querySelector(':scope > .grw-google-tracer-inner');if(innerEl){
+const ctx=classicCarouselPreviewContext();const rootWidth=root.clientWidth || 0;const stack=ctx.mobile ||(rootWidth>0 && rootWidth<=570);root.classList.toggle('grw-classic-carousel--stack',stack);root.style.setProperty('flex-direction',stack ? 'column' : 'row','important');root.style.setProperty('align-items',stack ? 'stretch' : 'center','important');root.style.setProperty('gap',stack ? '0px' : '46px','important');const innerEl=root.querySelector(':scope > .grw-google-tracer-inner');if(innerEl){
 innerEl.style.setProperty('flex-direction',stack ? 'column' : 'row','important');innerEl.style.setProperty('align-items',stack ? 'stretch' : 'center','important');innerEl.style.setProperty('gap',stack ? '0px' : '46px','important');}
 const width=viewport.clientWidth;if(!width)return;const style=window.getComputedStyle(track);const gap=parseFloat(style.columnGap || style.gap || '18')|| 18;const visible=visibleCardCount();const inner=Math.max(1,width-trackPaddingX());const cardW=Math.max(1,(inner-gap*Math.max(0,visible-1))/visible);const px=Math.round(cardW*100)/100+'px';liveCards().forEach(function(card){
 card.style.setProperty('flex','0 0 '+px,'important');card.style.setProperty('width',px,'important');card.style.setProperty('min-width',px,'important');card.style.setProperty('max-width',px,'important');wireClassicCardHover(card);if(!ctx.mobile && !card.matches(':hover')){
@@ -12157,7 +12762,7 @@ bestDist=dist;best=p;}
 }
 return best;}
 function scrollToPage(page){
-const list=liveCards();const count=pageCount();if(!list.length || count<1)return;page=((page % count)+count)% count;const visible=Math.max(1,visibleCardCount());const card=list[Math.min(list.length-1,page*visible)];if(!card)return;const max=Math.max(0,track.scrollWidth-track.clientWidth);let left=card.offsetLeft-list[0].offsetLeft;if(page===count-1)left=max;collapseReviews();if(typeof track.scrollTo==='function'){
+const list=liveCards();const count=pageCount();if(!list.length || count<1)return;page=((page % count)+count)% count;const visible=Math.max(1,visibleCardCount());const card=list[Math.min(list.length-1,page*visible)];if(!card)return;const max=Math.max(0,track.scrollWidth-track.clientWidth);let left=card.offsetLeft-list[0].offsetLeft;if(page===count-1)left=max;singleCardNav.remember(page===count-1 ? singleCardNav.maximumIndex(): page*visible,left);collapseReviews();if(typeof track.scrollTo==='function'){
 track.scrollTo({ left: left,behavior: previewPrefersReducedMotion()? 'auto' : 'smooth' });} else {
 track.scrollLeft=left;}
 }
@@ -12206,20 +12811,25 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
 
         function scrollToIndex(index) {
             collapseReviews();
-            const list = liveCards();
-            const maxIndex = Math.max(0, list.length - visibleCardCount());
-            const next = Math.max(0, Math.min(maxIndex, index));
-            const card = list[next];
-            const left = card ? (card.offsetLeft - list[0].offsetLeft) : 0;
-            if (typeof track.scrollTo === 'function') {
-                track.scrollTo({ left: left, behavior: previewPrefersReducedMotion() ? 'auto' : 'smooth' });
-            } else {
-                track.scrollLeft = left;
-            }
+            singleCardNav.go(index);
         }
 
         function scrollByCards(dir) {
-            scrollToPage(activePage() + dir);
+            collapseReviews();
+            singleCardNav.step(dir);
+        }
+
+        const singleCardNav = classicCarouselSingleCardNavigator(track, liveCards, visibleCardCount, currentIndex, maxScroll, function (left, behavior) {
+            if (typeof track.scrollTo === 'function') track.scrollTo({ left: left, behavior: behavior || (previewPrefersReducedMotion() ? 'auto' : 'smooth') });
+            else track.scrollLeft = left;
+        });
+        let navigationViewportWidth = viewport.clientWidth;
+        let navigationRootWidth = root.clientWidth;
+        let navigationCardWidth = 0;
+        function rememberNavigationGeometry() {
+            navigationViewportWidth = viewport.clientWidth;
+            navigationRootWidth = root.clientWidth;
+            navigationCardWidth = liveCards()[0] ? liveCards()[0].getBoundingClientRect().width : 0;
         }
 
         if (prevBtn) prevBtn.addEventListener('click', function (e) {
@@ -12254,12 +12864,17 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
             L.attribute(button, 'aria-expanded', expanded ? 'true' : 'false', null);
         });
         track.addEventListener('scroll', function () {
-            collapseReviews();
+            if (!singleCardNav.reanchoring()) collapseReviews();
             updateNav();
         }, { passive: true });
         if (typeof ResizeObserver === 'function') {
             const ro = new ResizeObserver(function () {
+                const index = singleCardNav.position();
                 sizeCardsToViewport();
+                const cardWidth = liveCards()[0] ? liveCards()[0].getBoundingClientRect().width : 0;
+                const changed = navigationViewportWidth !== viewport.clientWidth || navigationRootWidth !== root.clientWidth || navigationCardWidth !== cardWidth;
+                rememberNavigationGeometry();
+                if (changed) singleCardNav.go(index, 'auto', true);
                 measureReviews();
                 updateNav();
             });
@@ -12267,11 +12882,13 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
             ro.observe(track);
         }
         sizeCardsToViewport();
+        rememberNavigationGeometry();
         measureReviews();
         updateNav();
         if (typeof requestAnimationFrame === 'function') {
             requestAnimationFrame(function () {
                 sizeCardsToViewport();
+                rememberNavigationGeometry();
                 measureReviews();
                 updateNav();
             });
@@ -12360,7 +12977,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         const text = plain.length > 90 ? plain.slice(0, 87) + '…' : plain;
         const avatar = review.name
             ? '<div class="flex items-center gap-2 mb-2">' + authorAvatarHtml(review, true, opts).replace('w-10 h-10', 'w-7 h-7').replace('width="40" height="40"', 'width="28" height="28"') +
-              '<span class="text-[11px] font-bold truncate ' + t.reviewName + '">' + esc(review.name) + '</span></div>'
+              '<span class="text-[11px] font-bold truncate ' + t.reviewName + '">' + esc(displayReviewAuthorName(review, opts, review.name)) + '</span></div>'
             : '';
         return '<div class="grw-grid-card grw-review-card rounded-2xl border ' + t.gridCard + ring + '">' +
             avatar +
@@ -13037,7 +13654,322 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         return pillChipHtml(rating, count, theme, extraClass || undefined, opts);
     }
 
+    const CURRENT_ELEMENT_ORDERS = {"stacked":{"key":"stacked_element_order","layout":"badge_stacked","axis":"column","layoutKey":"stacked_logo_position","inlineValue":"left","join":["google_logo","title"],"elements":["google_logo","title","rating_label","stars","avatars","rating_value","review_count"],"default":["google_logo","title","rating_label","stars","avatars","rating_value","review_count"],"labels":{"google_logo":"Google logo","title":"Widget title","rating_label":"Rating label","rating_value":"Rating score","stars":"Star rating","review_count":"Review count","avatars":"Avatar photos"},"separatorKey":"stacked_element_separators","maxSeparators":8,"separatorDefaults":{"color":"","length":80,"unit":"px","thickness":1,"space_before":8,"space_after":8,"line_style":"solid"}},"request":{"key":"review_request_element_order","layout":"badge_review_request","axis":"column","layoutKey":"review_request_source_layout","inlineValue":"inline","join":["google_logo","kicker"],"elements":["avatars","google_logo","kicker","headline","body","write_review"],"default":["avatars","google_logo","kicker","headline","body","write_review"],"labels":{"google_logo":"Google logo","avatars":"Avatar photos","kicker":"Source label","headline":"Heading","body":"Body text","write_review":"Write a review button"},"separatorKey":"review_request_element_separators","maxSeparators":8,"separatorDefaults":{"color":"","length":80,"unit":"px","thickness":1,"space_before":8,"space_after":8,"line_style":"solid"}},"inline":{"key":"inline_element_order","layout":"badge_inline","axis":"row","elements":["rating_label","rating_value","stars","review_count","verified_badge","google_logo"],"default":["rating_label","separator_1","rating_value","stars","separator_2","review_count","verified_badge","google_logo"],"labels":{"google_logo":"Google logo","rating_label":"Rating label","rating_value":"Rating score","stars":"Star rating","review_count":"Review count","verified_badge":"Verified badge"},"separatorKey":"inline_element_separators","maxSeparators":8,"separatorDefaults":{"color":"","length":16,"unit":"px","thickness":1,"space_before":8,"space_after":8,"line_style":"solid"}},"inline_reviews":{"key":"inline_reviews_element_order","layout":"badge_inline_reviews","axis":"row","elements":["avatars","rating_label","stars","review_count","google_logo"],"default":["avatars","rating_label","stars","review_count","google_logo"],"labels":{"google_logo":"Google logo","rating_label":"Rating label","stars":"Star rating","review_count":"Review count","avatars":"Avatar photos"},"separatorKey":"inline_reviews_element_separators","maxSeparators":8,"separatorDefaults":{"color":"","length":16,"unit":"px","thickness":1,"space_before":8,"space_after":8,"line_style":"solid"}},"essential":{"key":"essential_element_order","layout":"badge_essential","axis":"row","elements":["rating_label","stars","rating_value","review_count","google_logo"],"default":["rating_label","stars","rating_value","review_count","separator_1","google_logo"],"labels":{"google_logo":"Google logo","rating_label":"Rating label","rating_value":"Rating score","stars":"Star rating","review_count":"Review count"},"separatorKey":"essential_element_separators","maxSeparators":8,"separatorDefaults":{"color":"","length":16,"unit":"px","thickness":1,"space_before":8,"space_after":8,"line_style":"solid"}},"text_rating":{"key":"text_rating_element_order","layout":"badge_text_rating","axis":"row","elements":["rating_label","rating_value","review_count","google_logo"],"default":["rating_label","rating_value","review_count","separator_1","google_logo"],"labels":{"google_logo":"Google logo","rating_label":"Rating label","rating_value":"Rating score","review_count":"Review count"},"separatorKey":"text_rating_element_separators","maxSeparators":8,"separatorDefaults":{"color":"","length":16,"unit":"px","thickness":1,"space_before":8,"space_after":8,"line_style":"solid"}},"micro_strip":{"key":"micro_strip_element_order","layout":"badge_micro_strip","axis":"row","elements":["avatars","rating_label","rating_value","stars","review_count","google_logo"],"default":["avatars","rating_label","rating_value","stars","review_count","google_logo"],"labels":{"google_logo":"Google logo","rating_label":"Rating label","rating_value":"Rating score","stars":"Star rating","review_count":"Review count","avatars":"Avatar photos"},"separatorKey":"micro_strip_element_separators","maxSeparators":8,"separatorDefaults":{"color":"","length":16,"unit":"px","thickness":1,"space_before":8,"space_after":8,"line_style":"solid"}},"classic_sticker":{"key":"classic_sticker_element_order","layout":"sticker_light","axis":"column","elements":["rating_label","rating_value","stars","review_count","google_logo"],"default":["rating_label","rating_value","stars","review_count","google_logo"],"labels":{"google_logo":"Google logo","rating_label":"Rating label","rating_value":"Rating score","stars":"Star rating","review_count":"Review count"},"separatorKey":"classic_sticker_element_separators","maxSeparators":8,"separatorDefaults":{"color":"","length":80,"unit":"px","thickness":1,"space_before":8,"space_after":8,"line_style":"solid"}},"bold_sticker":{"key":"bold_sticker_element_order","layout":"sticker_bold","axis":"column","elements":["rating_label","rating_value","stars","review_count","google_logo"],"default":["rating_label","rating_value","stars","review_count","google_logo"],"labels":{"google_logo":"Google logo","rating_label":"Rating label","rating_value":"Rating score","stars":"Star rating","review_count":"Review count"},"separatorKey":"bold_sticker_element_separators","maxSeparators":8,"separatorDefaults":{"color":"","length":80,"unit":"px","thickness":1,"space_before":8,"space_after":8,"line_style":"solid"}}};
+    function currentElementOrder(opts, kind) {
+        const d = CURRENT_ELEMENT_ORDERS[kind];
+        let raw = opts[d.key];
+        try { if (typeof raw === 'string') raw = JSON.parse(raw || '[]'); } catch (error) { raw = []; }
+        return Array.from(new Set((Array.isArray(raw) ? raw : []).filter(function (id) { return d.default.indexOf(id) >= 0; }).concat(d.default)));
+    }
+    function currentOrderGroups(order, definition, joined) {
+        const out = [];
+        order.forEach(function (id) {
+            if (joined && definition.join.indexOf(id) >= 0) { if (out.indexOf('source') < 0) out.push('source'); }
+            else out.push(id);
+        });
+        return out;
+    }
+    function applyRevisionFiveElementOrder(host, opts) {
+        if (!host || !usesCurrentBuilderAppearance(opts, 5)) return;
+        const kind = opts.layout === 'badge_stacked' ? 'stacked' : opts.layout === 'badge_review_request' ? 'request' : '';
+        if (!kind) return;
+        const d = CURRENT_ELEMENT_ORDERS[kind];
+        const joined = (opts[d.layoutKey] || d.inlineValue) === d.inlineValue;
+        if (!opts[d.key] && joined) return;
+        const order = currentElementOrder(opts, kind);
+        const nodes = {};
+        if (kind === 'stacked') {
+            const shell = host.querySelector('.grw-compact-badge--stacked'); if (!shell) return;
+            const main = shell.querySelector(':scope>.grw-google-tracer-inner') || shell;
+            const source = shell.querySelector('.grw-compact-source');
+            nodes.google_logo = source ? Array.from(source.children).find(function (el) { return !el.classList.contains('grw-stacked-title'); }) : shell.querySelector('[data-grw-order-item="google_logo"]')?.firstElementChild;
+            nodes.title = shell.querySelector('.grw-stacked-title');
+            nodes.rating_label = shell.querySelector('.grw-stacked-rating-label--flow');
+            nodes.stars = shell.querySelector('.grw-compact-stars');
+            nodes.avatars = shell.querySelector('.grw-avatar-stack');
+            nodes.rating_value = shell.querySelector('.grw-compact-value');
+            nodes.review_count = shell.querySelector('.grw-compact-meta');
+            if (joined && (nodes.google_logo || nodes.title)) {
+                const group = source || document.createElement('span');
+                group.className = 'grw-compact-source grw-stacked-source--left';
+                group.replaceChildren(...[nodes.google_logo, nodes.title].filter(Boolean)); nodes.source = group;
+            }
+            const fragment = document.createDocumentFragment();
+            currentOrderGroups(order,d,joined).forEach(function(id){
+                if (!nodes[id]) return;
+                const row=document.createElement('span');row.className='grw-stacked-order-row grw-stacked-order-row--'+id;row.setAttribute('data-grw-order-item',id);row.append(nodes[id]);fragment.append(row);
+            });
+            main.replaceChildren(fragment);main.classList.add('grw-stacked-ordered-flow');
+        } else {
+            const main = host.querySelector('.lf-request-main'); if (!main) return;
+            const source = main.querySelector('.lf-request-source:not(.grw-request-source-label)');
+            nodes.google_logo = source?.querySelector('[data-grw-google-logo-slot]') || main.querySelector('[data-grw-order-item="google_logo"]');
+            nodes.kicker = main.querySelector('.grw-request-source-label');
+            if (!nodes.kicker && source) {
+                const text = Array.from(source.childNodes).filter(function(n){return n.nodeType===3;}).map(function(n){return n.textContent;}).join('').trim();
+                if (text) { nodes.kicker=document.createElement('span');nodes.kicker.className='lf-request-source grw-request-source-label';nodes.kicker.textContent=text;nodes.kicker.setAttribute('data-grw-typo-role','review_request_kicker'); }
+            }
+            nodes.avatars=main.querySelector('.lf-faces');nodes.headline=main.querySelector('.lf-request-title');nodes.body=main.querySelector('.lf-request-body');nodes.write_review=main.querySelector('.lf-primary');
+            if (joined && (nodes.google_logo || nodes.kicker)) {
+                const group=source || document.createElement('span');group.className='lf-request-source';group.replaceChildren(...[nodes.google_logo,nodes.kicker].filter(Boolean));nodes.source=group;
+            }
+            const fragment=document.createDocumentFragment();
+            currentOrderGroups(order,d,joined).forEach(function(id){if(nodes[id]){nodes[id].setAttribute('data-grw-order-item',id);fragment.append(nodes[id]);}});
+            main.replaceChildren(fragment);main.classList.add('grw-request-ordered-main');
+        }
+    }
+
+    function expandedElementOrderDefinition(opts) {
+        const layout = String(opts && opts.layout || '');
+        return Object.keys(CURRENT_ELEMENT_ORDERS).map(function (kind) {
+            return Object.assign({kind: kind}, CURRENT_ELEMENT_ORDERS[kind]);
+        }).find(function (definition) { return definition.layout === layout; });
+    }
+
+    function expandedElementOrder(opts, definition) {
+        let raw = opts[definition.key];
+        const blank = raw == null || raw === '';
+        try { if (typeof raw === 'string') raw = JSON.parse(raw || '[]'); } catch (error) { raw = null; }
+        if (blank || !Array.isArray(raw)) return definition.default.slice();
+        const atoms = definition.elements || definition.default;
+        const out = [];
+        raw.forEach(function (id) {
+            if (typeof id !== 'string' || (atoms.indexOf(id) < 0 && !/^separator_[1-8]$/.test(id)) || out.indexOf(id) >= 0) return;
+            out.push(id);
+        });
+        atoms.forEach(function (id) { if (out.indexOf(id) < 0) out.push(id); });
+        return out;
+    }
+
+    function expandedSeparatorStyles(opts, definition, id) {
+        let values = opts[definition.separatorKey];
+        try { if (typeof values === 'string') values = JSON.parse(values || '{}'); } catch (error) { values = null; }
+        const raw = values && typeof values === 'object' && !Array.isArray(values) && values[id] && typeof values[id] === 'object' && !Array.isArray(values[id]) ? values[id] : {};
+        const defaults = definition.separatorDefaults || {};
+        function number(key, fallback, max) {
+            const value = Number(raw[key] == null || raw[key] === '' ? (defaults[key] == null ? fallback : defaults[key]) : raw[key]);
+            return Math.max(key === 'space_before' || key === 'space_after' ? 0 : 1, Math.min(max, Number.isFinite(value) ? value : fallback));
+        }
+        const unit = definition.axis === 'column' && (raw.unit || defaults.unit) === '%' ? '%' : 'px';
+        const color = String(raw.color == null ? (defaults.color || '') : raw.color).trim();
+        return {
+            color: /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color) ? color : '',
+            unit: unit,
+            length: number('length', definition.axis === 'column' ? 80 : 16, unit === '%' ? 100 : 1000),
+            thickness: number('thickness', 1, 12),
+            space_before: number('space_before', 8, 64),
+            space_after: number('space_after', 8, 64),
+            line_style: usesCurrentBuilderAppearance(opts,12) && ['none','solid','dotted','dashed'].indexOf(raw.line_style || defaults.line_style) >= 0 ? (raw.line_style || defaults.line_style) : 'solid'
+        };
+    }
+
+    function expandedSeparatorNode(id, opts, definition, before, after) {
+        const values = expandedSeparatorStyles(opts, definition, id);
+        const line = document.createElement('span');
+        line.className = 'grw-order-separator';
+        line.setAttribute('data-grw-order-item', id);
+        line.setAttribute('aria-hidden', 'true');
+        line.style.setProperty('background-color', values.color || 'currentColor');
+        line.style.setProperty('opacity', values.color ? '1' : '.3');
+        const row = definition.axis === 'row';
+        line.style.setProperty('width', (row ? values.thickness + 'px' : values.length + values.unit));
+        line.style.setProperty('height', (row ? values.length : values.thickness) + 'px');
+        if (values.line_style !== 'solid') {
+            line.style.setProperty('background-color','transparent');
+            if (values.line_style !== 'none') line.style.setProperty(row ? 'border-left' : 'border-top',values.thickness+'px '+values.line_style+' '+(values.color || 'currentColor'),'important');
+        }
+        // Each preceding gap is removed once; the following gap is removed here only when followed by an atom.
+        // This keeps zero spacing exact for edge/consecutive separators while ordinary element gaps remain intact.
+        const lead = values.space_before + 'px' + (before ? ' - var(--grw-expanded-order-gap)' : '');
+        const trail = values.space_after + 'px' + (after && !/^separator_/.test(after) ? ' - var(--grw-expanded-order-gap)' : '');
+        line.style.setProperty(row ? 'margin-inline-start' : 'margin-block-start', 'calc(' + lead + ')');
+        line.style.setProperty(row ? 'margin-inline-end' : 'margin-block-end', 'calc(' + trail + ')');
+        return line;
+    }
+
+    function splitExpandedInlineCount(nodes, kind) {
+        if (!nodes.stars) return;
+        const inlineCount = nodes.stars.querySelector('.grw-stars-count-inline');
+        if (!inlineCount || nodes.review_count) return;
+        if (kind === 'classic_sticker' || kind === 'bold_sticker') {
+            const wrapper = document.createElement('span');
+            wrapper.className = kind === 'bold_sticker' ? 'grw-sticker-bold__count' : 'grw-sticker-classic__count';
+            wrapper.setAttribute('data-grw-sticker-element', 'review_count');
+            wrapper.setAttribute('data-grw-spacing', 'review_count');
+            wrapper.append(inlineCount);
+            nodes.review_count = wrapper;
+        } else {
+            nodes.review_count = inlineCount;
+            inlineCount.setAttribute('data-grw-badge-element', 'review_count');
+            inlineCount.remove();
+        }
+    }
+
+    function resizeExpandedOrderSticker(main, nodes, order, opts, definition) {
+        const shape = main.closest('.grw-sticker-shape');
+        if (!shape) return;
+        if (!shape.hasAttribute('data-grw-order-base-floor')) {
+            shape.setAttribute('data-grw-order-base-floor', String(parseFloat(shape.style.getPropertyValue('--grw-sticker-floor')) || 96));
+            shape.setAttribute('data-grw-order-base-max', String(parseFloat(shape.style.getPropertyValue('--grw-sticker-max')) || 220));
+        }
+        const base = Number(shape.getAttribute('data-grw-order-base-floor'));
+        const max = Number(shape.getAttribute('data-grw-order-base-max'));
+        const separators = order.filter(function (id) { return /^separator_/.test(id); });
+        const extra = separators.reduce(function (sum, id) {
+            const values = expandedSeparatorStyles(opts, definition, id);
+            return sum + values.thickness + values.space_before + values.space_after + 3;
+        }, isShortReviewCountFormat(opts) && nodes.review_count && nodes.stars ? 19 : 0);
+        shape.style.setProperty('--grw-sticker-floor', Math.ceil(base + extra) + 'px');
+        shape.style.setProperty('--grw-sticker-max', Math.ceil(max + extra) + 'px');
+    }
+
+    function applyExpandedElementOrder(host, opts) {
+        const d = expandedElementOrderDefinition(opts);
+        if (!host || !d) return;
+        injectExpandedElementOrderStyles();
+        const kind = d.kind;
+        const nodes = {};
+        let main;
+        if (kind === 'stacked' || kind === 'request') {
+            // Keep the revision-five atom extraction/grouping private to its original two layouts.
+            const canonical = Object.assign({}, opts);
+            canonical[d.key] = JSON.stringify(d.elements || d.default);
+            applyRevisionFiveElementOrder(host, canonical);
+            main = kind === 'stacked' ? host.querySelector('.grw-stacked-ordered-flow') : host.querySelector('.lf-request-main');
+            if (!main) return;
+            Array.from(main.children).forEach(function (node) {
+                const id = node.getAttribute('data-grw-order-item');
+                if (id) nodes[id] = node;
+            });
+        } else if (kind === 'inline') {
+            main = host.querySelector('.grw-badge-inline-body');
+            if (!main) return;
+            (d.elements || []).forEach(function (id) { nodes[id] = main.querySelector('[data-grw-badge-element="' + id + '"]'); });
+            splitExpandedInlineCount(nodes, kind);
+        } else if (kind === 'classic_sticker' || kind === 'bold_sticker') {
+            main = host.querySelector(kind === 'classic_sticker' ? '.grw-sticker-classic__content' : '.grw-sticker-bold__content');
+            if (!main) return;
+            (d.elements || []).forEach(function (id) { nodes[id] = main.querySelector('[data-grw-sticker-element="' + id + '"]'); });
+            splitExpandedInlineCount(nodes, kind);
+        } else {
+            const selectors = {inline_reviews:'.grw-compact-badge--inline-reviews',essential:'.grw-compact-badge--essential',text_rating:'.grw-compact-badge--text',micro_strip:'.grw-compact-badge--micro'};
+            const shell = host.querySelector(selectors[kind] || ':not(*)');
+            if (!shell) return;
+            main = shell.querySelector(':scope>.grw-google-tracer-inner') || shell;
+            nodes.google_logo = main.querySelector('.grw-compact-google');
+            nodes.rating_label = main.querySelector('[data-grw-spacing="rating_label"]');
+            nodes.rating_value = main.querySelector('.grw-compact-value');
+            nodes.stars = main.querySelector('.grw-compact-stars');
+            nodes.review_count = main.querySelector('.grw-compact-meta');
+            nodes.avatars = main.querySelector('.grw-avatar-stack');
+        }
+        const joined = d.join && (opts[d.layoutKey] || d.inlineValue) === d.inlineValue;
+        const ordered = joined ? currentOrderGroups(expandedElementOrder(opts, d), d, true) : expandedElementOrder(opts, d);
+        let visible = ordered.filter(function (id) { return /^separator_[1-8]$/.test(id) || nodes[id]; });
+        const rawOrder = opts[d.key];
+        if (rawOrder == null || (typeof rawOrder === 'string' && !rawOrder.trim())) {
+            // Layout-default dividers need content on both sides. Explicit arrangements retain
+            // edge/consecutive separators because the user placed those items deliberately.
+            const bounded = [];
+            visible.forEach(function (id) {
+                if (!/^separator_[1-8]$/.test(id) || (bounded.length && !/^separator_[1-8]$/.test(bounded[bounded.length - 1]))) bounded.push(id);
+            });
+            if (/^separator_[1-8]$/.test(bounded[bounded.length - 1])) bounded.pop();
+            visible = bounded;
+        }
+        const fragment = document.createDocumentFragment();
+        visible.forEach(function (id, index) {
+            const node = /^separator_[1-8]$/.test(id)
+                ? expandedSeparatorNode(id, opts, d, visible[index - 1], visible[index + 1])
+                : nodes[id];
+            node.setAttribute('data-grw-order-item', id);
+            fragment.append(node);
+        });
+        main.replaceChildren(fragment);
+        main.classList.add('grw-expanded-order-flow');
+        main.setAttribute('data-grw-order-axis', d.axis || 'column');
+        const gap = kind === 'inline' ? 'var(--grw-gap-inline,8px)' : kind === 'stacked' ? '4px' : (kind === 'classic_sticker' || kind === 'bold_sticker') ? 'var(--grw-sticker-gap,3px)' : kind === 'request' ? '14px' : 'var(--grw-gap-element,14px)';
+        main.style.setProperty('--grw-expanded-order-gap', gap);
+        main.style.setProperty('gap', 'var(--grw-expanded-order-gap)', 'important');
+        if (kind === 'classic_sticker' || kind === 'bold_sticker') resizeExpandedOrderSticker(main, nodes, visible, opts, d);
+    }
+
+    function applyCurrentElementOrder(host, opts) {
+        if (usesCurrentBuilderAppearance(opts, 6)) applyExpandedElementOrder(host, opts || {});
+        else applyRevisionFiveElementOrder(host, opts);
+    }
+
+    function injectExpandedElementOrderStyles() {
+        if (document.querySelector('style[data-grw-element-order-six]')) return;
+        const style = document.createElement('style');
+        style.setAttribute('data-grw-element-order-six', '1');
+        style.textContent =
+            '.grw-expanded-order-flow[data-grw-order-axis]{gap:var(--grw-expanded-order-gap)!important;}' +
+            '.grw-expanded-order-flow[data-grw-order-axis="row"]{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;}' +
+            '.grw-expanded-order-flow[data-grw-order-axis="column"]{display:flex!important;flex-direction:column!important;align-items:center!important;}' +
+            '.grw-expanded-order-flow>.grw-order-separator{display:block!important;flex:0 0 auto!important;align-self:center!important;border:0!important;border-radius:0;max-width:100%;min-width:0;min-height:0;padding:0!important;line-height:0;pointer-events:none;box-sizing:border-box;}' +
+            '.grw-expanded-order-flow>.grw-order-separator+.grw-stacked-order-row--avatars{margin-top:0;}' +
+            '.grw-expanded-order-flow>.grw-stacked-order-row--avatars:has(+.grw-order-separator){margin-bottom:0;}' +
+            '.grw-expanded-order-flow>.grw-order-separator::before,.grw-expanded-order-flow>.grw-order-separator::after{content:none!important;}';
+        (document.head || document.documentElement).appendChild(style);
+    }
+
+    function injectCurrentRatingAppearanceStyles() {
+        if (document.querySelector('style[data-grw-rating-appearance-five]')) return;
+        const style = document.createElement('style');
+        style.setAttribute('data-grw-rating-appearance-five','1');
+        style.textContent =
+            '.grw-compact-badge.grw-badge.grw-stacked-ordered-flow,.grw-compact-badge .grw-google-tracer-inner.grw-stacked-ordered-flow{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;}' +
+            '.grw-stacked-order-row{display:flex;justify-content:center;min-width:0;max-width:100%;text-align:center;}' +
+            '.grw-stacked-order-row--avatars{margin-block:4px;}' +
+            '.grw-stacked-ordered-flow .grw-stacked-title{font-size:var(--grw-font-size-reviews-button-title,15px)!important;font-weight:var(--grw-font-weight-reviews-button-title,500)!important;color:var(--grw-color-reviews-button-title,currentColor)!important;line-height:1.3;white-space:normal;overflow-wrap:anywhere;}' +
+            '.grw-stacked-order-row>.grw-stacked-rating-label--flow{container-type:normal;display:block;width:auto;max-width:100%;white-space:normal;line-height:1.25;font-size:var(--grw-font-size-rating-label,12px);font-weight:var(--grw-font-weight-rating-label,600);color:var(--grw-color-rating-label,currentColor);}' +
+            '.grw-lf .lf-request-main.grw-request-ordered-main{display:flex;flex-direction:column;align-items:center;gap:14px;}' +
+            '.grw-lf .grw-request-ordered-main>[data-grw-order-item]{margin-top:0;margin-bottom:0;max-width:100%;}' +
+            '.grw-lf .grw-request-ordered-main>.lf-request-title,.grw-lf .grw-request-ordered-main>.lf-request-body{align-self:stretch;width:100%;}' +
+            '.grw-lf .grw-request-ordered-main>[data-grw-order-item=google_logo]{display:flex;align-items:center;justify-content:center;}' +
+            '.grw-stacked-title-layout .grw-stacked-reputation{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;max-width:100%;}' +
+            '.grw-stacked-title-layout .grw-stacked-reputation>.grw-stacked-rating-label--flow{container-type:normal;display:block;min-width:0;max-width:100%;width:auto;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25;font-size:var(--grw-font-size-rating-label,12px);font-weight:var(--grw-font-weight-rating-label,600);color:var(--grw-color-rating-label,currentColor);}' +
+            '.grw-stacked-title-layout .grw-compact-source{max-width:100%;min-width:0;gap:8px;}' +
+            '.grw-stacked-title-layout .grw-stacked-source--above,.grw-stacked-title-layout .grw-stacked-source--below{flex-direction:column;gap:6px;}' +
+            '.grw-stacked-title-layout .grw-compact-source>.grw-stacked-title{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:var(--grw-font-size-reviews-button-title,15px)!important;font-weight:var(--grw-font-weight-reviews-button-title,500)!important;color:var(--grw-color-reviews-button-title,currentColor)!important;line-height:1.3;}';
+        (document.head || document.documentElement).appendChild(style);
+    }
+
     function build(place, layout, opts) {
+        const html = buildWithAiSummary(place, layout, opts);
+        if (!usesCurrentBuilderAppearance(opts, 5) && !usesBuilderAuditAppearance(opts)) return html;
+        injectCurrentRatingAppearanceStyles();
+        const fragment = document.createElement('div');
+        fragment.innerHTML = html;
+        syncAuditSpecializedFooter(fragment, Object.assign({}, opts || {}, {layout: (opts && opts.layout) || layout}), place);
+        applyCurrentElementOrder(fragment, Object.assign({}, opts || {}, {layout: (opts && opts.layout) || layout}));
+        applyCurrentStarSpacing(fragment, Object.assign({}, opts || {}, {layout: (opts && opts.layout) || layout}));
+        return fragment.innerHTML;
+    }
+
+    function buildWithAiSummary(place, layout, opts) {
+        const html = buildOriginalWidgetMarkup(place, layout, opts);
+        const canonical = opts && opts.layout || layout;
+        if (!usesCurrentBuilderAppearance(opts, 3) || !isFeedLayoutKey(canonical) || !aiSummaryShowsOpt(opts, canonical) || String(html).indexOf('class="grw-ai-summary-card') >= 0) return html;
+        const positions = {
+            feed_classic_grid:['.lf-grid','afterbegin'], feed_classic_list:['.lf-list','afterbegin'],
+            feed_classic_masonry:['.lf-masonry','afterbegin'], feed_classic_slider:['.lf-classic-body','beforebegin'],
+            feed_mini_slider:['.grw-mini-slider','beforebegin'], feed_review_mosaic:['.grw-mosaic','beforebegin'],
+            feed_photo_spotlight:['.og-photo','beforebegin'], feed_quote_thread:['.grw-qt-widget','beforebegin'],
+            feed_signature_showcase:['.grw-ss-header','afterend']
+        };
+        const position = positions[canonical];
+        if (!position) return html;
+        const fragment = document.createElement('div'); fragment.innerHTML = html;
+        const seat = fragment.querySelector(position[0]);
+        if (!seat) return html;
+        const card = aiSummaryCardHtml(opts, tokensFromOpts(opts), layoutFamily(layout), opts.reviews || [], place);
+        if (card) seat.insertAdjacentHTML(position[1], card);
+        return fragment.innerHTML;
+    }
+
+    function buildOriginalWidgetMarkup(place, layout, opts) {
         injectSpacingStyles();
         if (!place || !place.business_name) return '';
         opts = opts || {};
@@ -13052,7 +13984,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         layoutCtx = applyBuilderMarketingPreviewOpts(layoutCtx);
         opts = layoutCtx.opts;
         let count = previewCountOrDemo(place, '120');
-        if (opts.builderPreview && previewHasActiveContentFilters(opts)) {
+        if (opts.builderPreview && !usesBuilderAuditAppearance(opts) && previewHasActiveContentFilters(opts)) {
             count = reviewsForPreview(place, opts).length;
             place = Object.assign({}, place, { review_count: count });
         }
@@ -13090,7 +14022,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         const branding = brandingFooter(opts, t.dark);
         const widget = wrapTypoRoot(body + branding, opts, theme);
 
-        // Stack upgrade notice above the widget (badge/sticker preview mounts are flex-row by default).
+
         if (upgrade) {
             return '<div class="wb-preview-layout-upgrade-stack">' + upgrade + widget + '</div>';
         }
@@ -13113,7 +14045,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         if (root.classList && root.classList.contains('grw-google-wordmark')) return true;
         const mark = root.classList && (root.classList.contains('grw-google-mark') || root.hasAttribute('data-grw-google-mark'))
             ? root
-            : root.querySelector('.grw-google-mark, [data-grw-google-mark]');
+            : root.querySelector('.grw-google-mark,[data-grw-google-mark]');
         const svgHost = mark || root;
         const svg = svgHost.querySelector('svg.grw-google-wordmark')
             || svgHost.querySelector('svg');
@@ -13153,20 +14085,21 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         function patchWrapStyles(wrap, svgPx, boxPx) {
             if (!wrap) return false;
             if (!googleLogoWrapMatchesStyle(wrap, opts)) return false;
+            const current = usesCurrentBuilderAppearance(opts, 2) || usesBuilderAuditAppearance(opts);
             const dims = googleLogoDimensions(opts, svgPx, boxPx);
             const chrome = googleLogoChrome(opts, t, dims);
-            if (!chrome.showBg && !chrome.showBorder) {
+            if (!chrome.showBg && !chrome.showBorder && !current) {
                 wrap.style.boxShadow = '';
                 wrap.style.background = '';
                 wrap.style.borderRadius = '';
                 wrap.style.padding = '';
                 wrap.style.width = '';
                 wrap.style.height = '';
-                const bareMark = wrap.querySelector('.grw-google-mark, [data-grw-google-mark]');
+                const bareMark = wrap.querySelector('.grw-google-mark,[data-grw-google-mark]');
                 if (bareMark) bareMark.style.padding = '';
                 return true;
             }
-            const background = chrome.showBg ? chrome.bg : chrome.ringBg;
+            const background = chrome.showBg ? chrome.bg : (current ? 'transparent' : chrome.ringBg);
             const boxStyle = googleLogoExpandedBoxStyle(dims, chrome);
             wrap.style.background = background;
             wrap.style.borderRadius = chrome.radius;
@@ -13175,7 +14108,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
             const heightMatch = boxStyle.match(/height:(\d+)px/);
             if (widthMatch) wrap.style.width = widthMatch[1] + 'px';
             if (heightMatch) wrap.style.height = heightMatch[1] + 'px';
-            const mark = wrap.querySelector('.grw-google-mark, [data-grw-google-mark]');
+            const mark = wrap.querySelector('.grw-google-mark,[data-grw-google-mark]');
             if (mark) {
                 mark.style.padding = chrome.borderInset > 0 ? chrome.borderInset + 'px' : '';
             }
@@ -13187,10 +14120,10 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
             return true;
         }
 
-        host.querySelectorAll('.grw-google-mark-wrap, [data-grw-google-mark-wrap]').forEach(function (wrap) {
-            const inFeed = !!wrap.closest('.grw-feed-header__logo, .grw-feed-header');
+        host.querySelectorAll('.grw-google-mark-wrap,[data-grw-google-mark-wrap]').forEach(function (wrap) {
+            const inFeed = !!wrap.closest('.grw-feed-header__logo,.grw-feed-header');
             const inBadge = !!wrap.closest('.grw-badge');
-            const inSticker = !!wrap.closest('.grw-sticker, .grw-pill-chip');
+            const inSticker = !!wrap.closest('.grw-sticker,.grw-pill-chip');
             if (inFeed) {
                 if (!feedHeaderShowsGoogleLogoRowOpt(opts, normalizedLayout)) return;
                 if (patchWrapStyles(wrap, 24, '44px')) patched = true;
@@ -13211,7 +14144,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
 
         if (googleLogoStyleOpt(opts) === 'full' && opts.google_logo_show_bg !== false) {
             host.querySelectorAll('[data-grw-sticker-google-on-dark-wrap]').forEach(function (wrap) {
-                if (!wrap.closest('.grw-sticker, .grw-pill-chip')) return;
+                if (!wrap.closest('.grw-sticker,.grw-pill-chip')) return;
                 if (!googleLogoWrapMatchesStyle(wrap, opts)) return;
                 const heightPx = wrap.closest('.grw-sticker-bold__logo') ? 11 : 14;
                 const chrome = googleLogoChrome(opts, t, { svgPx: resolvedGoogleLogoSvgPx(opts, heightPx), isFull: true });
@@ -13230,7 +14163,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         const showLogo = layoutShowsGoogleLogoOpt(opts, 'pill', 'google_logo');
         const stickerStyle = stickerStyleOpt(opts);
         let patched = false;
-        host.querySelectorAll('.grw-sticker-bold__logo, .grw-sticker-classic__logo, .grw-sticker-tag__logo').forEach(function (slot) {
+        host.querySelectorAll('.grw-sticker-bold__logo,.grw-sticker-classic__logo,.grw-sticker-tag__logo').forEach(function (slot) {
             if (!showLogo) {
                 L.html(slot, '', opts);
                 L.attribute(slot, 'hidden', 'hidden', opts);
@@ -13317,11 +14250,11 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         }
 
         const markParams = badgeLogoChromeParams(opts);
-        host.querySelectorAll('.grw-google-mark-wrap, [data-grw-google-mark-wrap], .grw-google-mark, [data-grw-google-mark]').forEach(function (markEl) {
-            if (markEl.closest('[data-grw-google-logo-slot], .grw-feed-header__logo')) return;
+        host.querySelectorAll('.grw-google-mark-wrap,[data-grw-google-mark-wrap],.grw-google-mark,[data-grw-google-mark]').forEach(function (markEl) {
+            if (markEl.closest('[data-grw-google-logo-slot],.grw-feed-header__logo')) return;
             if (markEl.closest('[data-grw-inline-badge-logo]') && !markEl.hasAttribute('data-grw-inline-badge-logo')) return;
             const inBadge = !!markEl.closest('.grw-badge');
-            const inSticker = !!markEl.closest('.grw-sticker, .grw-pill-chip');
+            const inSticker = !!markEl.closest('.grw-sticker,.grw-pill-chip');
             const inFeed = !!markEl.closest('.grw-feed-header');
             if (inFeed) {
                 if (!feedHeaderShowsGoogleLogoRowOpt(opts, normalizedLayout)) return;
@@ -13359,6 +14292,9 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
     function patchPillStickerChromeInPreview(host, opts, place) {
         if (!host || !host.querySelector('.grw-typo-root')) return false;
         opts = previewOptsWithThemeChrome(opts);
+        host.querySelectorAll('.grw-typo-root').forEach(function (root) {
+            L.attribute(root, 'style', replaceCssCustomProperties(root.getAttribute('style'), widgetChromeCssVariables(opts, opts.theme || 'light')), opts);
+        });
         const layout = host.getAttribute('data-layout') || opts.layout || '';
         if (layoutFamily(layout) !== 'pill') return false;
         place = place || host.__grwLightboxPlace || (opts && opts.previewPlace) || null;
@@ -13417,6 +14353,9 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         badgeOpts.previewPlace = place;
         const typoRoot = host.querySelector('.grw-typo-root');
         if (!typoRoot) return false;
+
+
+        L.attribute(typoRoot, 'style', replaceCssCustomProperties(typoRoot.getAttribute('style'), typographyCssVariables(badgeOpts, theme) + ';' + widgetChromeCssVariables(badgeOpts, theme)), opts);
         L.html(typoRoot, badgeLayout(name, rating, count, theme, badgeOpts, place, host.__grwDrawerReviews || (opts && opts.previewReviews) || []), opts);
         patchGoogleLogoChromeInPreview(host, badgeOpts, place);
         host.__grwLightboxOpts = Object.assign({}, host.__grwLightboxOpts || {}, badgeOpts);
@@ -13488,13 +14427,13 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
             if (!outerR) {
                 outerR = googleTracerOuterRadius(opts, '16px');
             }
-            const hasTagSticker = !!el.querySelector(':scope > .grw-google-tracer-inner > .grw-sticker-tag');
+            const hasTagSticker = !!el.querySelector(':scope>.grw-google-tracer-inner>.grw-sticker-tag');
             const innerR = hasTagSticker ? stickerTagTracerInnerRadiusForWidth(width) : googleTracerInnerRadiusShorthand(outerR, width);
             L.attribute(el, 'style', (next ? next + ';' : '') + '--grw-tracer-width:' + width + ';--grw-google-tracer-inner-radius:' + innerR + ';--grw-google-tracer-outer-radius:' + outerR + ';', opts);
             el.style.setProperty('padding', width, 'important');
             el.style.setProperty('padding-block', width, 'important');
             el.style.setProperty('padding-inline', width, 'important');
-            const inner = el.querySelector(':scope > .grw-google-tracer-inner');
+            const inner = el.querySelector(':scope>.grw-google-tracer-inner');
             if (inner) {
                 el.style.setProperty('--grw-google-tracer-inner-radius', innerR);
                 inner.style.setProperty('border-radius', innerR, 'important');
@@ -13513,7 +14452,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         const widthClass = feedPreviewShellWidthClass(opts, layout);
         const stripClasses = ['max-w-xl', 'max-w-2xl', 'max-w-3xl', 'max-w-full'];
         let patched = false;
-        host.querySelectorAll('.grw-mock, .grw-widget-shell, .grw-preview-showcase, .grw-preview-carousel, .grw-widget').forEach(function (shell) {
+        host.querySelectorAll('.grw-mock,.grw-widget-shell,.grw-preview-showcase,.grw-preview-carousel,.grw-widget').forEach(function (shell) {
             if (shell.closest('.grw-badge') || shell.closest('.grw-pill-chip')) return;
             stripClasses.forEach(function (cls) { shell.classList.remove(cls); });
             shell.classList.add('w-full');
@@ -13627,7 +14566,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
                 el.style.setProperty('--grw-feed-header-gap', gapPx);
                 el.style.setProperty('gap', gapPx, 'important');
                 el.style.setProperty('row-gap', gapPx, 'important');
-                const main = el.querySelector(':scope > .grw-feed-main > .grw-google-tracer-inner, :scope > .grw-google-tracer.grw-feed-main > .grw-google-tracer-inner, :scope > .grw-feed-main');
+                const main = el.querySelector(':scope>.grw-feed-main>.grw-google-tracer-inner,:scope>.grw-google-tracer.grw-feed-main>.grw-google-tracer-inner,:scope>.grw-feed-main');
                 if (main && main !== el) applyFeedShellStyle(main);
                 patched = true;
                 return;
@@ -13664,13 +14603,13 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
                 patchGoogleTracerWidthInPreview(host, opts);
                 tracer.classList.toggle('grw-no-widget-border', isNoWidgetBorder(opts));
             }
-            applyFeedShellStyle(tracer.querySelector(':scope > .grw-google-tracer-inner'));
+            applyFeedShellStyle(tracer.querySelector(':scope>.grw-google-tracer-inner'));
         });
 
-        typoRoot.querySelectorAll(':scope > .grw-mock, :scope > .grw-widget-shell, :scope > .grw-preview-showcase, :scope > .grw-preview-carousel, :scope > .og-ribbon, .og-ribbon').forEach(patchShellEl);
+        typoRoot.querySelectorAll(':scope>.grw-mock,:scope>.grw-widget-shell,:scope>.grw-preview-showcase,:scope>.grw-preview-carousel,:scope>.og-ribbon,.og-ribbon').forEach(patchShellEl);
 
         if (!patched) {
-            typoRoot.querySelectorAll(feedShellRootSelectors() + ', .grw-google-tracer > .grw-google-tracer-inner').forEach(applyFeedShellStyle);
+            typoRoot.querySelectorAll(feedShellRootSelectors() + ',.grw-google-tracer>.grw-google-tracer-inner').forEach(applyFeedShellStyle);
         }
 
         return patched;
@@ -13683,7 +14622,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         const t = tokensFromOpts(Object.assign({ theme: theme }, opts));
         const cardShadow = isSliderFeedLayout(opts) ? 'none' : cardShadowForOpts(opts, t.shellShadow);
         let patched = false;
-        host.querySelectorAll('.grw-feed-review-card, .grw-preview-showcase-card, .grw-grid-card, .grw-masonry-item, .grw-list-review.grw-review-card').forEach(function (card) {
+        host.querySelectorAll('.grw-feed-review-card,.grw-preview-showcase-card,.grw-grid-card,.grw-masonry-item,.grw-list-review.grw-review-card').forEach(function (card) {
             let style = String(card.getAttribute('style') || '');
             style = style.replace(/box-shadow\s*:\s*[^;]+;?/gi, '').replace(/;\s*;/g, ';').trim();
             if (style && !/;\s*$/.test(style)) style += ';';
@@ -13721,11 +14660,11 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
             patched = true;
         }
 
-        // The typo-root is the full-width outer wrapper. It must never carry the
-        // shell shadow itself (grw-shadow-xl), otherwise an extra shadowed
-        // container with its own ring/border appears around the badge and the
-        // shadow bleeds to the preview edges. At render time it only ever carries
-        // grw-no-shadow (see widgetChromeExtraClass); mirror that here.
+
+
+
+
+
         host.querySelectorAll('.grw-typo-root').forEach(function (el) {
             if (!el) return;
             el.classList.remove('grw-shadow-xl');
@@ -13741,7 +14680,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
             '.grw-preview-showcase',
             '.grw-preview-carousel',
             '.grw-feed-shell',
-            '.grw-google-tracer > .grw-google-tracer-inner',
+            '.grw-google-tracer>.grw-google-tracer-inner',
         ].join(',')).forEach(applyShadowClasses);
 
         return patched;
@@ -13778,6 +14717,9 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
     function patchAppearanceBackgroundInPreview(host, opts, place) {
         if (!host) return false;
         let patched = patchFeedCardBackgroundInPreview(host, opts);
+        const family = layoutFamily(host.getAttribute('data-layout') || (opts && opts.layout) || '');
+        if (family === 'badge') patched = patchBadgeChromeInPreview(host, opts, place) || patched;
+        if (family === 'pill') patched = patchPillStickerChromeInPreview(host, opts, place) || patched;
         patched = patchFeedHeaderInPreview(host, opts, place) || patched;
         patched = applySeparatedHeaderChrome(host, opts) || patched;
         patched = patchSpacingInPreview(host, opts) || patched;
@@ -13800,7 +14742,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         return String(cssBlock || '') + next;
     }
 
-    /** Concept badges bake spacing vars on the shell. Inherited typo-root vars lose to those. */
+
     function refreshBakedConceptSpacingVars(host, opts) {
         if (!host) return false;
         const spacingCss = resolvedSpacing(opts || {}).css;
@@ -13845,7 +14787,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         const px = badgeAvatarSizePx(opts);
         const cssPx = px + 'px';
         let patched = false;
-        host.querySelectorAll('.grw-typo-root, .grw-avatar-proof').forEach(function (el) {
+        host.querySelectorAll('.grw-typo-root,.grw-avatar-proof').forEach(function (el) {
             el.style.setProperty('--grw-badge-avatar-size', cssPx);
             patched = true;
         });
@@ -13858,11 +14800,11 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         const px = ribbonHeaderAvatarSizePx(opts);
         const cssPx = px + 'px';
         let patched = false;
-        host.querySelectorAll('.grw-typo-root, .grw-og, .og-ribbon').forEach(function (el) {
+        host.querySelectorAll('.grw-typo-root,.grw-og,.og-ribbon').forEach(function (el) {
             el.style.setProperty('--grw-ribbon-header-avatar-size', cssPx);
             patched = true;
         });
-        host.querySelectorAll('.og-face-stack img, .og-face-stack .grw-review-avatar-initials, .og-face-stack .og-avatar').forEach(function (el) {
+        host.querySelectorAll('.og-face-stack img,.og-face-stack .grw-review-avatar-initials,.og-face-stack .og-avatar').forEach(function (el) {
             L.attribute(el, 'width', String(px), opts);
             L.attribute(el, 'height', String(px), opts);
             el.style.setProperty('width', cssPx, 'important');
@@ -13887,11 +14829,12 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         if (layout.indexOf('badge_') === 0 || layout.indexOf('sticker_') === 0) {
             opts.widget_align = 'center';
         }
-        if (layout === 'feed_grid' || layout === 'feed_masonry' || layout === 'feed_classic_masonry') {
+        if (opts.exampleLayoutDefaults !== true
+            && (layout === 'feed_grid' || layout === 'feed_masonry' || layout === 'feed_classic_masonry')) {
             opts.feed_columns = 3;
             opts.feed_rows = 2;
         }
-        // Prompt 89 mosaic is a 3 by 2 tile: two photos and two quotes, so the last row is full.
+
         if (layout === 'feed_review_mosaic') {
             opts.maxReviews = 4;
             opts.max_reviews = 4;
@@ -13934,26 +14877,26 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         if (el.querySelector('[data-grw-mini-slider]')) {
             initPreviewMiniSlider(el);
         }
-        // The homepage gallery keeps the server snapshot and skips the normal mount,
-        // so a snapshot that hid the arrows never gets measured again.
+
+
         if (el.querySelector('.grw-preview-classic-carousel')) {
             initPreviewClassicCarousel(el);
         }
-        el.querySelectorAll('.grw-preview-showcase, .grw-preview-carousel').forEach(function (root) {
-            var viewport = root.querySelector('.grw-preview-showcase-viewport, .grw-preview-carousel-viewport') || root;
+        el.querySelectorAll('.grw-preview-showcase,.grw-preview-carousel').forEach(function (root) {
+            var viewport = root.querySelector('.grw-preview-showcase-viewport,.grw-preview-carousel-viewport') || root;
             var show = viewport.scrollWidth > viewport.clientWidth + 8;
-            root.querySelectorAll('.grw-preview-showcase-next, .grw-preview-showcase-prev, .grw-preview-carousel-next, .grw-preview-carousel-prev').forEach(function (btn) {
+            root.querySelectorAll('.grw-preview-showcase-next,.grw-preview-showcase-prev,.grw-preview-carousel-next,.grw-preview-carousel-prev').forEach(function (btn) {
                 if (!show) return;
                 btn.hidden = false;
                 btn.style.display = 'grid';
             });
         });
-        el.querySelectorAll('.grw-preview-showcase-next, .grw-preview-showcase-prev, .grw-preview-carousel-next, .grw-preview-carousel-prev').forEach(function (btn) {
+        el.querySelectorAll('.grw-preview-showcase-next,.grw-preview-showcase-prev,.grw-preview-carousel-next,.grw-preview-carousel-prev').forEach(function (btn) {
             if (btn.__grwKeptBound) return;
             btn.__grwKeptBound = true;
             btn.addEventListener('click', function (event) {
                 event.preventDefault();
-                var root = btn.closest('.grw-preview-showcase, .grw-preview-carousel');
+                var root = btn.closest('.grw-preview-showcase,.grw-preview-carousel');
                 if (!root) return;
                 var back = btn.classList.contains('grw-preview-showcase-prev') || btn.classList.contains('grw-preview-carousel-prev');
                 var track = root.querySelector('.grw-preview-carousel-track');
@@ -13976,7 +14919,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
                     }
                     return;
                 }
-                var viewport = root.querySelector('.grw-preview-showcase-viewport, .grw-preview-carousel-viewport') || root;
+                var viewport = root.querySelector('.grw-preview-showcase-viewport,.grw-preview-carousel-viewport') || root;
                 viewport.scrollBy({ left: (back ? -1 : 1) * Math.max(180, viewport.clientWidth * 0.8), behavior: 'auto' });
             });
         });
@@ -13997,21 +14940,22 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
     }
 
     const OFFERED_TYPO_TARGETS = {
-        showcase_title: '.grw-showcase-title h3, .grw-feed-widget-title h3, .grw-preview-showcase-title h3, .lf-feed-title',
-        business_name: '.grw-feed-header__name, .grw-ss-source strong, .og-story-source strong',
-        rating_label: '.grw-feed-header__label, .grw-badge-label, .lf-feed-label, .grw-rs-label-text, .grw-ss-rating small, .grw-compact-badge > strong, .grw-classic-carousel-badge__label',
-        rating_value: '.grw-feed-header__score, .grw-badge-value, .lf-feed-score, .grw-rs-value, .grw-ss-rating b, .grw-mosaic-value, .og-story-value, .grw-qt-rating b, .grw-pp-score, .grw-compact-value, .grw-avatar-proof-score',
-        review_count: '.grw-compact-meta, .grw-compact-meta b, .grw-stacked-rated, .grw-badge-count, .grw-stars-count-inline, .grw-pill-count, .lf-feed-count, .grw-rs-footer-count, .grw-mosaic-count, .og-story-count-label, .grw-avatar-total, .grw-avatar-count, .grw-ss-all-reviews strong, .grw-classic-carousel-badge__count',
-        review_text: '.grw-feed-review-card__excerpt, .grw-showcase-excerpt, .grw-list-review__text, .lf-text, .grw-mini-slider-text, .grw-qt-quote, .grw-ss-quote, .grw-mosaic-quote blockquote, .og-story-quote blockquote, .grw-pp-quote, .grw-classic-carousel-card__text, .grw-rs-quotation blockquote, .grw-preview-carousel-slide__quote > p',
-        link: '.grw-mini-slider-read, .grw-qt-read, .lf-more, .grw-rs-full, .og-story .og-link, .grw-ss-read-more, .grw-pp-read-more, .grw-classic-carousel-card__more, .grw-feed-read-more',
-        ai_summary_label: '.grw-rs-label, .grw-ai-summary-card__title, .grw-ai-summary-card__label',
+        reviews_button_title: '.grw-stacked-title',
+        showcase_title: '.grw-showcase-title h3,.grw-feed-widget-title h3,.grw-preview-showcase-title h3,.lf-feed-title',
+        business_name: '.grw-feed-header__name,.grw-ss-source strong,.og-story-source strong',
+        rating_label: '.grw-feed-header__label,.grw-badge-label,.grw-stacked-rating-label--flow,.lf-feed-label,.grw-rs-label-text,.grw-ss-rating small,.grw-compact-badge>strong,.grw-classic-carousel-badge__label',
+        rating_value: '.grw-feed-header__score,.grw-badge-value,.lf-feed-score,.grw-rs-value,.grw-ss-rating b,.grw-mosaic-value,.og-story-value,.grw-qt-rating b,.grw-pp-score,.grw-compact-value,.grw-avatar-proof-score',
+        review_count: '.grw-compact-meta,.grw-compact-meta b,.grw-stacked-rated,.grw-badge-count,.grw-stars-count-inline,.grw-pill-count,.lf-feed-count,.grw-rs-footer-count,.grw-mosaic-count,.og-story-count-label,.grw-avatar-total,.grw-avatar-count,.grw-ss-all-reviews strong,.grw-classic-carousel-badge__count',
+        review_text: '.grw-feed-review-card__excerpt,.grw-showcase-excerpt,.grw-list-review__text,.lf-text,.grw-mini-slider-text,.grw-qt-quote,.grw-ss-quote,.grw-mosaic-quote blockquote,.og-story-quote blockquote,.grw-pp-quote,.grw-classic-carousel-card__text,.grw-rs-quotation blockquote,.grw-preview-carousel-slide__quote>p',
+        link: '.grw-mini-slider-read,.grw-qt-read,.lf-more,.grw-rs-full,.og-story .og-link,.grw-ss-read-more,.grw-pp-read-more,.grw-classic-carousel-card__more,.grw-feed-read-more',
+        ai_summary_label: '.grw-rs-label,.grw-ai-summary-card__title,.grw-ai-summary-card__label',
         ai_summary_pill: '.grw-ai-summary-card__ai-pill',
         ai_summary_headline: '.grw-ai-summary-card__headline',
-        ai_summary_body: '.grw-ai-summary-card__text, .grw-ai-summary-card__list-item, .grw-ai-summary-card__text .grw-ai-summary-card__word, .grw-ai-summary-card__list-item .grw-ai-summary-card__word',
+        ai_summary_body: '.grw-ai-summary-card__text,.grw-ai-summary-card__list-item,.grw-ai-summary-card__text .grw-ai-summary-card__word,.grw-ai-summary-card__list-item .grw-ai-summary-card__word',
         ai_summary_themes_label: '.grw-ai-summary-card__themes-label',
-        review_author: '.grw-feed-review-card__author-row, .grw-feed-review-card__author, .lf-person strong, .grw-mini-slider-name, .grw-qt-name, .grw-ss-tab strong, .grw-ss-credit strong, .grw-mosaic-author span, .og-story-name, .grw-rs-quoted-name, .grw-classic-carousel-card__name, .grw-pp-person strong',
-        review_date: '.grw-feed-review-card__date, .grw-review-date, .lf-person small, .grw-qt-date, .grw-ss-tab small, .grw-ss-review-top span, .og-story-date, .grw-classic-carousel-card__date, .grw-pp-person small',
-        button: '.lf-primary, .grw-feed-header__cta .grw-write-review, .grw-feed-header__cta a, .grw-feed-header__cta button'
+        review_author: '.grw-feed-review-card__author-row,.grw-feed-review-card__author,.lf-person strong,.grw-mini-slider-name,.grw-qt-name,.grw-ss-tab strong,.grw-ss-credit strong,.grw-mosaic-author span,.og-story-name,.grw-rs-quoted-name,.grw-classic-carousel-card__name,.grw-pp-person strong',
+        review_date: '.grw-feed-review-card__date,.grw-review-date,.lf-person small,.grw-qt-date,.grw-ss-tab small,.og-story-date,.grw-classic-carousel-card__date,.grw-pp-person small',
+        button: '.lf-primary,.grw-feed-header__cta .grw-write-review,.grw-feed-header__cta a,.grw-feed-header__cta button'
     };
 
     function offeredTypoColor(opts, role) {
@@ -14040,6 +14984,10 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
             const id = face && face.getAttribute('aria-controls');
             const pop = (id && document.getElementById(id)) || root.querySelector('.grw-pp-popover');
             if (!pop) return;
+            if (usesBuilderAuditAppearance(opts)) {
+                root.__grwPocketOpts = opts;
+                L.configure(pop, opts);
+            }
             const typoRoot = (root.closest && root.closest('.grw-typo-root')) || host.querySelector('.grw-typo-root');
             copyTypoVarsOnto(typoRoot, pop);
             paintOfferedTypographyTargets(pop, opts);
@@ -14075,7 +15023,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
     function paintDarkConceptQuotes(host, opts) {
         if (!host || !opts) return;
         const dark = String(opts.theme || '').toLowerCase() === 'dark';
-        host.querySelectorAll('.grw-ss-quote, .og-story-quote blockquote').forEach(function (el) {
+        host.querySelectorAll('.grw-ss-quote,.og-story-quote blockquote').forEach(function (el) {
             if (el.closest && el.closest('.grw-ai-summary-card')) return;
             if (!dark) {
                 if (el.getAttribute('data-grw-dark-quote') === '1') {
@@ -14131,12 +15079,22 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         }
         if (count == null) return;
         const phrase = formatReviewCount(count, opts);
-        host.querySelectorAll('.grw-compact-meta b, .lf-feed-count, .grw-mosaic-count, .og-story-count-label, .grw-ss-all-reviews strong').forEach(function (el) {
+        host.querySelectorAll('.grw-compact-meta b,.lf-feed-count,.grw-mosaic-count,.og-story-count-label,.grw-ss-all-reviews strong').forEach(function (el) {
             if (el.classList.contains('grw-compact-value')) return;
+            if (usesBuilderAuditAppearance(opts) && el.matches('.grw-ss-all-reviews strong') && reviewCountFormatFromConfig(opts) !== 'custom') {
+                L.text(el, L.number(count), opts);
+                return;
+            }
             L.text(el, phrase, opts);
         });
-        host.querySelectorAll('.grw-rs-footer-count, .grw-avatar-count').forEach(function (el) {
-            if (el.closest('[data-grw-google-logo-slot], .grw-compact-google, .grw-google-mark')) return;
+        host.querySelectorAll('.grw-rs-footer-count,.grw-avatar-count').forEach(function (el) {
+            if (usesCurrentBuilderAppearance(opts, 12) && el.classList.contains('grw-avatar-count')) {
+                const visible = layoutShowsReviewCountOpt(opts, 'badge');
+                el.classList.toggle('grw-review-count-with-verified', !!(visible && reviewCountWithVerifiedClass(opts, 'badge')));
+                L.html(el, visible ? withReviewCountVerifiedBadge(esc(phrase), opts, 'badge') : '', opts);
+                return;
+            }
+            if (el.closest('[data-grw-google-logo-slot],.grw-compact-google,.grw-google-mark')) return;
             replaceLeadingText(el, phrase, opts);
         });
     }
@@ -14145,7 +15103,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         if (!host || !opts) return;
         const size = resolvedTypoSize(opts, 'rating_value', '44px');
         const weight = resolvedTypoWeight(opts, 'rating_value', 700);
-        host.querySelectorAll('.grw-feed-header__score, [data-grw-spacing="rating_value"]').forEach(function (el) {
+        host.querySelectorAll('.grw-feed-header__score,[data-grw-spacing="rating_value"]').forEach(function (el) {
             const style = el.getAttribute('style') || '';
             if (style.indexOf('font-size') < 0 && style.indexOf('font-weight') < 0) return;
             if (style.indexOf('font-size') >= 0) el.style.setProperty('font-size', size, 'important');
@@ -14153,7 +15111,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         });
     }
 
-    /** Inline font-size:!important beats the injected stylesheet. Repaint from the role named on the element. */
+
     function refreshRoleTypographyInlineInPreview(host, opts) {
         if (!host || !opts) return;
         host.querySelectorAll('[style*="--grw-color-"]').forEach(function (el) {
@@ -14172,25 +15130,244 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         });
     }
 
-    function starPaintScope(el) {
+    function builderAuditStarScope(el, opts) {
+        if (el.closest('.grw-ai-summary-card')) return 'ai';
+        if (el.closest('.grw-reviews-drawer,.grw-drawer-panel,.grw-flyout-panel,[data-grw-flyout]')) {
+            return el.closest('.grw-popup-review-row,.grw-flyout-review-card') ? 'card' : 'flyout';
+        }
+        if (el.closest('.grw-pp-rating-button')) return 'widget';
+        const layout = String(opts.layout || '');
+        if (layout === 'feed_photo_spotlight' || layout === 'feed_review_mosaic' || el.classList.contains('grw-rs-stars')) return 'header';
+        if (el.classList.contains('grw-qt-stars') || el.classList.contains('grw-mini-slider-stars') || el.classList.contains('og-stars')) return 'card';
+        if (el.closest('.lf-feed-header,.grw-feed-header,.grw-ss-header,.grw-classic-carousel-badge')) return 'header';
+        if (el.closest('.grw-feed-review-card,.grw-grid-card,.grw-list-review,.grw-masonry-item,.grw-carousel-slide,.grw-preview-carousel-slide,.grw-classic-carousel-card,.lf-card,.og-ribbon-card,.grw-ss-panel,.grw-ss-quote,.grw-mini-slider-card,.grw-qt-quote,.grw-pp-popover,[data-grw-review-card]')) return 'card';
+        return /^(badge_|sticker_)/.test(layout) ? 'widget' : 'header';
+    }
+
+    function applyBuilderAuditStarAppearance(host, opts) {
+        if (!host || !usesBuilderAuditAppearance(opts)) return;
+        const family = fontFamilyFromOpts(opts);
+        host.querySelectorAll('.grw-qt-widget,.grw-qt-quote').forEach(function (quote) {
+            quote.style.setProperty('font-family', !family || family === 'inherit' ? 'inherit' : cssFontFamilyInlineValue(family), 'important');
+        });
+        [host].concat(Array.from(host.querySelectorAll('span,.grw-qt-stars,.grw-rs-stars,.grw-mini-slider-stars,.og-stars,.lf-stars'))).forEach(function (row) {
+            if (row.closest('.grw-ai-summary-card')) return;
+            let stars = Array.from(row.children);
+            const glyphs = String(row.textContent || '').replace(/\s/g, '');
+            const svg = stars.length === 5 && stars.every(function (star) { return star.tagName.toLowerCase() === 'svg'; });
+            const glyph = /^[★☆]{5}$/.test(glyphs) && (!stars.length || (stars.length === 5 && stars.every(function (star) { return /^[★☆]$/.test(star.textContent.trim()); })));
+            if (!svg && !glyph) return;
+            const scope = builderAuditStarScope(row, opts);
+            const config = scope === 'header' ? headerStarOpts(opts) : scope === 'card' ? cardStarOpts(opts) : scope === 'flyout' ? flyoutStarOpts(opts) : opts;
+            const px = resolveStarSize(config, parseFloat(row.style.getPropertyValue('--grw-star-px')) || parseFloat(row.style.fontSize) || 16);
+            const color = resolveStarColorFromOpts(config);
+            if (!stars.length) {
+                row.textContent = '';
+                Array.from(glyphs).forEach(function (text) {
+                    const star = document.createElement('span');
+                    star.className = 'grw-audit-star'; star.textContent = text; row.appendChild(star);
+                });
+                stars = Array.from(row.children);
+            }
+            row.style.setProperty('--grw-star-px', px + 'px');
+            row.style.setProperty('font-size', px + 'px', 'important');
+            if (!color.multicolour) row.style.setProperty('color', color.hex, 'important');
+            const palette = ['#4285f4','#ea4335','#fbbc05','#4285f4','#34a853'];
+            stars.forEach(function (star, index) {
+                star.style.setProperty('color', color.multicolour ? palette[index] : color.hex, 'important');
+                if (svg) {
+                    star.style.setProperty('width', px + 'px', 'important');
+                    star.style.setProperty('height', px + 'px', 'important');
+                    star.querySelectorAll('path,polygon').forEach(function (shape) {
+                        if (shape.getAttribute('fill') !== 'none') shape.style.setProperty('fill', 'currentColor', 'important');
+                    });
+                }
+            });
+        });
+    }
+
+    function starPaintScope(el, opts) {
+        if (usesBuilderAuditAppearance(opts)) return el.closest('.grw-reviews-drawer,.grw-drawer-panel,.grw-flyout-panel,[data-grw-flyout]') ? 'flyout' : builderAuditStarScope(el, opts);
         if (!el || !el.closest) return 'header';
         if (el.closest('.grw-ai-summary-card')) return 'ai';
         if (el.classList && (el.classList.contains('grw-qt-stars') || el.classList.contains('grw-mini-slider-stars') || el.classList.contains('grw-rs-stars') || el.classList.contains('og-stars'))) return 'card';
-        if (el.closest('.grw-reviews-drawer, .grw-drawer-panel, .grw-flyout-panel, [data-grw-flyout]')) return 'flyout';
-        if (el.closest('.lf-feed-header, .grw-feed-header, .grw-ss-header, .grw-pp-rating-button, .grw-classic-carousel-badge')) return 'header';
-        if (el.closest('.grw-feed-review-card, .grw-grid-card, .grw-list-review, .grw-masonry-item, .grw-preview-carousel-slide, .grw-classic-carousel-card, .lf-card, .og-ribbon-card, .grw-qt-quote, .grw-ss-panel, .grw-ss-quote, .grw-mini-slider-card, .grw-mosaic-quote, .og-story-quote, [data-grw-review-card]')) return 'card';
+        if (el.closest('.grw-reviews-drawer,.grw-drawer-panel,.grw-flyout-panel,[data-grw-flyout]')) return 'flyout';
+        if (el.closest('.lf-feed-header,.grw-feed-header,.grw-ss-header,.grw-pp-rating-button,.grw-classic-carousel-badge')) return 'header';
+        if (el.closest('.grw-feed-review-card,.grw-grid-card,.grw-list-review,.grw-masonry-item,.grw-preview-carousel-slide,.grw-classic-carousel-card,.lf-card,.og-ribbon-card,.grw-qt-quote,.grw-ss-panel,.grw-ss-quote,.grw-mini-slider-card,.grw-mosaic-quote,.og-story-quote,[data-grw-review-card]')) return 'card';
+        if (usesCurrentBuilderAppearance(opts, 2) && /^(badge_|sticker_)/.test(String(opts.layout || ''))) return 'widget';
         return 'header';
+    }
+
+    function rememberPaintedStarSpacing(row) {
+        if (!row.__grwPaintedStarState) {
+            const properties = {};
+            ['display','align-items','column-gap','letter-spacing','min-height','filter'].forEach(function (name) {
+                properties[name] = [row.style.getPropertyValue(name), row.style.getPropertyPriority(name)];
+            });
+            row.__grwPaintedStarState = { html: row.innerHTML, properties: properties, spacing: row.getAttribute('data-grw-star-spacing') };
+        } else if (!Array.from(row.children).some(function (star) { return star.hasAttribute('data-grw-painted-star'); })) {
+            row.__grwPaintedStarState.html = row.innerHTML;
+        }
+        row.setAttribute('data-grw-star-origin', encodeURIComponent(JSON.stringify(row.__grwPaintedStarState)));
+    }
+
+    function restorePaintedStarSpacing(row) {
+        let saved = row.__grwPaintedStarState;
+        if (!saved) { try { saved = JSON.parse(decodeURIComponent(row.getAttribute('data-grw-star-origin') || '')); } catch (error) {} }
+        if (!saved || typeof saved.html !== 'string' || !saved.properties) return false;
+        row.innerHTML = saved.html;
+        Object.keys(saved.properties).forEach(function (name) {
+            const value = saved.properties[name];
+            if (value[0]) row.style.setProperty(name, value[0], value[1]);
+            else row.style.removeProperty(name);
+        });
+        if (saved.spacing == null) row.removeAttribute('data-grw-star-spacing');
+        else row.setAttribute('data-grw-star-spacing', saved.spacing);
+        row.removeAttribute('data-grw-painted-star-spacing');
+        row.removeAttribute('data-grw-star-origin');
+        delete row.__grwPaintedStarState;
+        return true;
+    }
+
+    function paintedSvgStarBox(svg, viewBox) {
+        try { const box=svg.getBBox(); if (box.width>0&&box.height>0) return [box.x,box.y,box.width,box.height]; } catch (error) {}
+        const xs=[],ys=[];
+        svg.querySelectorAll('polygon,path').forEach(function (shape) {
+            if (shape.tagName.toLowerCase()==='polygon') {
+                const values=String(shape.getAttribute('points')||'').match(/-?\d*\.?\d+/g)||[];
+                for(let i=0;i+1<values.length;i+=2){xs.push(Number(values[i]));ys.push(Number(values[i+1]));}
+                return;
+            }
+            const tokens=String(shape.getAttribute('d')||'').match(/[a-zA-Z]|-?\d*\.?\d+(?:e[-+]?\d+)?/g)||[];
+            let i=0,command='',x=0,y=0,startX=0,startY=0;
+            while(i<tokens.length){
+                if(/^[a-zA-Z]$/.test(tokens[i]))command=tokens[i++];
+                if(command==='z'||command==='Z'){x=startX;y=startY;command='';continue;}
+                if(!/^[mMlLhHvV]$/.test(command))return;
+                const relative=command===command.toLowerCase();
+                if(command==='H'||command==='h')x=(relative?x:0)+Number(tokens[i++]);
+                else if(command==='V'||command==='v')y=(relative?y:0)+Number(tokens[i++]);
+                else {x=(relative?x:0)+Number(tokens[i++]);y=(relative?y:0)+Number(tokens[i++]);if(command==='M'||command==='m'){startX=x;startY=y;command=relative?'l':'L';}}
+                if(!Number.isFinite(x)||!Number.isFinite(y))return;
+                xs.push(x);ys.push(y);
+            }
+        });
+        return xs.length?[Math.min.apply(null,xs),Math.min.apply(null,ys),Math.max.apply(null,xs)-Math.min.apply(null,xs),Math.max.apply(null,ys)-Math.min.apply(null,ys)]:viewBox;
+    }
+
+    function tightenPaintedStarRow(row, spacing) {
+        const stars = Array.from(row.children);
+        if (stars.length !== 5) return;
+        const computed = function (el) { try { return window.getComputedStyle(el); } catch (error) { return {}; } };
+        const rowCss = computed(row);
+        const fontPx = parseFloat(row.style.getPropertyValue('--grw-star-px')) || parseFloat(row.style.fontSize) || parseFloat(rowCss.fontSize) || 16;
+        const ai = row.closest('.grw-ai-summary-card');
+        const solidAi = ai && ai.classList.contains('grw-ai-summary-card--star-solid');
+        const points = [[12,2],[15.09,8.26],[22,9.27],[17,14.14],[18.18,21.02],[12,17.77],[5.82,21.02],[7,14.14],[2,9.27],[8.91,8.26]];
+        const percent = function (point) { return ((point[0]-2)*5).toFixed(5)+'% '+((point[1]-2)*100/19.02).toFixed(5)+'%'; };
+        const outline = points.map(percent);
+        const inner = points.map(function (p) { return percent([12+(p[0]-12)*.6,12+(p[1]-12)*.6]); });
+        const filledClip = 'polygon('+outline.join(',')+')';
+        const emptyClip = 'polygon(evenodd,'+outline.concat(outline[0],inner,inner[0],outline[0]).join(',')+')';
+        let height = stars.every(function (star) { return star.tagName.toLowerCase() === 'svg'; }) ? 0 : fontPx;
+        stars.forEach(function (star) {
+            star.style.setProperty('margin','0','important');
+            star.style.setProperty('flex-shrink','0');
+            if (star.tagName.toLowerCase() === 'svg') {
+                const css = computed(star);
+                let saved = star.__grwPaintedSvg;
+                if (!saved) {
+                    const viewBox = String(star.getAttribute('viewBox') || '0 0 24 24').match(/-?\d*\.?\d+/g).map(Number);
+                    const box = paintedSvgStarBox(star, viewBox);
+                    saved = star.__grwPaintedSvg = { viewBox:viewBox, box:box, width:parseFloat(css.width)||parseFloat(star.getAttribute('width'))||fontPx, height:parseFloat(css.height)||parseFloat(star.getAttribute('height'))||fontPx };
+                } else if (star.style.width !== saved.lastWidth || star.style.height !== saved.lastHeight) {
+                    saved.width = parseFloat(css.width)||fontPx; saved.height = parseFloat(css.height)||fontPx;
+                }
+                star.setAttribute('viewBox',saved.box.join(' '));
+                star.setAttribute('preserveAspectRatio','none');
+                saved.lastWidth = (saved.width*saved.box[2]/saved.viewBox[2])+'px';
+                saved.lastHeight = (saved.height*saved.box[3]/saved.viewBox[3])+'px';
+                star.style.setProperty('width',saved.lastWidth,'important');
+                star.style.setProperty('height',saved.lastHeight,'important');
+                saved.lastWidth = star.style.width; saved.lastHeight = star.style.height;
+                height = Math.max(height,saved.height);
+            } else {
+                const glyph = star.getAttribute('data-grw-star-glyph') || star.textContent.trim();
+                star.setAttribute('data-grw-star-glyph',glyph);
+                star.style.setProperty('display','inline-block','important');
+                star.style.setProperty('width',(fontPx*20/24)+'px','important');
+                star.style.setProperty('height',(fontPx*19.02/24)+'px','important');
+                star.style.setProperty('font-size','0','important');
+                star.style.setProperty('line-height','0','important');
+                star.style.setProperty('background-clip','border-box','important');
+                star.style.setProperty('-webkit-background-clip','border-box','important');
+                star.style.setProperty('background-color',solidAi?'var(--grw-ai-star-color,#3B82F6)':'currentColor','important');
+                star.style.setProperty('background-image',ai&&!solidAi?'var(--grw-ai-star-gradient)':'none','important');
+                star.style.setProperty('clip-path',glyph==='☆'?emptyClip:filledClip,'important');
+                star.style.setProperty('-webkit-clip-path',glyph==='☆'?emptyClip:filledClip,'important');
+            }
+            star.setAttribute('data-grw-painted-star','1');
+        });
+        row.setAttribute('data-grw-painted-star-spacing','1');
+        row.style.setProperty('display','inline-flex');
+        row.style.setProperty('align-items','center');
+        row.style.setProperty('column-gap',spacing+'px','important');
+        row.style.setProperty('letter-spacing','0','important');
+        row.style.setProperty('min-height',height+'px');
+    }
+
+    function applyCurrentStarSpacing(host, opts) {
+        if (!host || (!usesCurrentBuilderAppearance(opts, 5) && !usesBuilderAuditAppearance(opts))) return;
+        let restored = false;
+        host.querySelectorAll('[data-grw-painted-star-spacing]').forEach(function (row) {
+            const scope = starPaintScope(row, opts);
+            const key = scope === 'widget' ? 'star_spacing' : (scope === 'ai' ? 'ai_summary_star_spacing' : scope+'_star_spacing');
+            if (!row.__grwPaintedStarState || !(usesCurrentBuilderAppearance(opts, 12) || usesBuilderAuditAppearance(opts)) || opts[key] === '' || opts[key] == null) restored = restorePaintedStarSpacing(row) || restored;
+        });
+        if (restored) refreshScopedStarSizesInPreview(host, opts);
+        applyBuilderAuditStarAppearance(host, opts);
+        host.querySelectorAll('span,.grw-qt-stars,.grw-ss-stars,.grw-rs-stars,.grw-mini-slider-stars,.og-stars,.lf-stars').forEach(function (el) {
+            const children = Array.from(el.children);
+            const glyphs = String(el.textContent || '').replace(/\s/g, '');
+            const svgRow = children.length === 5 && children.every(function (child) { return child.tagName.toLowerCase() === 'svg'; });
+            const glyphRow = /^[★☆]{5}$/.test(glyphs) && (!children.length || (children.length === 5 && children.every(function (child) { return /^[★☆]$/.test(child.textContent.trim()); })));
+            if (!svgRow && !glyphRow) return;
+            let scope = starPaintScope(el, opts);
+            const key = scope === 'widget' ? 'star_spacing' : (scope === 'ai' ? 'ai_summary_star_spacing' : scope+'_star_spacing');
+            const value = opts[key];
+            const isAuto = value === '' || value == null;
+            if (isAuto && !(scope === 'widget' && opts.layout === 'badge_stacked')) return;
+            const spacing = isAuto ? 0 : Math.max(0, Math.min(20, Number(value) || 0));
+            if (!isAuto && (usesCurrentBuilderAppearance(opts, 12) || usesBuilderAuditAppearance(opts))) rememberPaintedStarSpacing(el);
+            if (glyphRow && !children.length) {
+                el.textContent = '';
+                Array.from(glyphs).forEach(function (glyph) {
+                    const star = document.createElement('span'); star.className = 'grw-spaced-star'; star.textContent = glyph; el.appendChild(star);
+                });
+            }
+            el.setAttribute('data-grw-star-spacing', scope);
+            el.style.setProperty('display','inline-flex');
+            el.style.setProperty('align-items','center');
+            el.style.setProperty('column-gap',spacing+'px','important');
+            el.style.setProperty('letter-spacing','0','important');
+            Array.from(el.children).forEach(function (star) {
+                star.style.setProperty('margin','0','important');
+                star.style.setProperty('letter-spacing','0','important');
+                star.style.setProperty('flex-shrink','0');
+            });
+            if (!isAuto && (usesCurrentBuilderAppearance(opts, 12) || usesBuilderAuditAppearance(opts))) tightenPaintedStarRow(el, spacing);
+        });
     }
 
     function refreshScopedStarSizesInPreview(host, opts) {
         if (!host || !opts) return;
-        host.querySelectorAll('.grw-mock-stars, .grw-stars, .lf-stars, .grw-pp-stars, .grw-qt-stars, .grw-ss-stars, .grw-rs-stars, .grw-mini-slider-stars, .og-stars').forEach(function (el) {
-            const scope = starPaintScope(el);
-            const starOpts = scope === 'ai'
+        host.querySelectorAll('.grw-mock-stars,.grw-stars,.lf-stars,.grw-pp-stars,.grw-qt-stars,.grw-ss-stars,.grw-rs-stars,.grw-mini-slider-stars,.og-stars').forEach(function (el) {
+            const scope = starPaintScope(el, opts);
+            const starOpts = usesBuilderAuditAppearance(opts) && el.closest('.grw-popup-review-row,.grw-flyout-review-card') ? cardStarOpts(opts) : scope === 'ai'
                 ? aiSummaryStarOpts(opts)
                 : (scope === 'card'
                     ? cardStarOpts(opts)
-                    : (scope === 'flyout' ? flyoutStarOpts(opts) : headerStarOpts(opts)));
+                    : (scope === 'flyout' ? flyoutStarOpts(opts) : (scope === 'widget' ? opts : headerStarOpts(opts))));
             const mode = String(starOpts.star_size_mode || 'default').toLowerCase();
             const style = el.getAttribute('style') || '';
             if (mode === 'default' && style.indexOf('font-size') < 0 && style.indexOf('--grw-star-px') < 0 && !el.querySelector('svg')) return;
@@ -14235,13 +15412,24 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         refreshBakedRatingScoreSizeInPreview(host, opts);
         refreshRoleTypographyInlineInPreview(host, opts);
         paintOfferedTypographyTargets(host, opts);
+        syncAiSummaryReferenceTypography(host,opts);
         paintDarkConceptQuotes(host, opts);
         syncDetachedPocketPopoverTypography(host, opts);
         patchOfferedRatingCopy(host, opts);
         refreshScopedStarSizesInPreview(host, opts);
+        applyCurrentStarSpacing(host, opts);
+        applyCurrentWidgetButtonControls(host, opts);
+        applyCurrentReviewPhotoControls(host, opts);
         patchPlacementInPreview(host, opts);
         patchGoogleTracerWidthInPreview(host, opts);
         patchWidgetShellBorderInPreview(host, opts);
+        refreshReviewDateFontVariable(host, opts);
+        if (usesCurrentBuilderAppearance(opts, 12)) {
+            host.querySelectorAll('.grw-review-count-verified').forEach(function (badge) {
+                badge.setAttribute('style', verifiedBadgeInlineStyle(opts, 'review_count'));
+            });
+        }
+        syncCurrentReviewCountBadges(host, opts);
         return true;
     }
 
@@ -14304,18 +15492,18 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         host.querySelectorAll('.grw-preview-carousel-footer').forEach(function (el) {
             L.html(el, '', null);
         });
-        host.querySelectorAll('.grw-preview-showcase > .grw-preview-showcase-body.pb-4, .grw-preview-showcase > .grw-showcase-slider-footer').forEach(function (el) {
+        host.querySelectorAll('.grw-preview-showcase>.grw-preview-showcase-body.pb-4,.grw-preview-showcase>.grw-showcase-slider-footer').forEach(function (el) {
             if (el.querySelector('.grw-preview-showcase-shell') || el.querySelector('[data-grw-reviews-inline]')) return;
             el.remove();
         });
-        host.querySelectorAll('.grw-list-body, .grw-widget-shell, .grw-mock, .grw-preview-showcase, .grw-preview-carousel').forEach(function (container) {
-            container.querySelectorAll(':scope > .grw-drawer-cta, :scope > .grw-show-more-wrap').forEach(function (el) {
+        host.querySelectorAll('.grw-list-body,.grw-widget-shell,.grw-mock,.grw-preview-showcase,.grw-preview-carousel').forEach(function (container) {
+            container.querySelectorAll(':scope>.grw-drawer-cta,:scope>.grw-show-more-wrap').forEach(function (el) {
                 el.remove();
             });
         });
-        host.querySelectorAll('.grw-drawer-cta, .grw-show-more-wrap').forEach(function (el) {
+        host.querySelectorAll('[data-grw-footer-actions],.grw-drawer-cta,.grw-show-more-wrap').forEach(function (el) {
             if (el.closest('.grw-reviews-drawer-root')) return;
-            if (!el.closest('.grw-mock, .grw-typo-root, .grw-embed')) return;
+            if (!el.closest('.grw-mock,.grw-typo-root,.grw-embed')) return;
             el.remove();
         });
     }
@@ -14353,6 +15541,10 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         if (!host || !host.querySelector('.grw-typo-root')) return false;
         opts = Object.assign({}, opts || {});
         const layout = host.getAttribute('data-layout') || opts.layout || '';
+        if (syncAuditSpecializedFooter(host, opts, place || host.__grwLightboxPlace || opts.previewPlace)) {
+            applyCurrentWidgetButtonControls(host, opts);
+            return true;
+        }
         const family = layoutFamily(layout);
         if (['list', 'carousel', 'grid', 'masonry', 'showcase'].indexOf(family) < 0) return false;
         if (!opts.theme) {
@@ -14408,7 +15600,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         const count = place && place.review_count != null ? place.review_count : 0;
         if (family === 'classic_carousel') {
             const html = classicCarouselBadgeHtml(rating, count, opts, t);
-            const badgeEl = host.querySelector('[data-grw-classic-badge], .grw-classic-carousel-badge');
+            const badgeEl = host.querySelector('[data-grw-classic-badge],.grw-classic-carousel-badge');
             if (!html) {
                 if (badgeEl) badgeEl.remove();
                 return true;
@@ -14455,7 +15647,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         const showTitle = layoutShowsOpt(opts, family, 'title');
         const root = (sliderFeedV2(opts) ? host.querySelector('.grw-slider-v2') : null) || host.querySelector('.grw-mock') || host.querySelector('.grw-typo-root');
         if (!root) return false;
-        let titleEl = root.querySelector('.grw-feed-widget-title, .grw-preview-showcase-title');
+        let titleEl = root.querySelector('.grw-feed-widget-title,.grw-preview-showcase-title');
         if (!showTitle) {
             if (titleEl) titleEl.remove();
             return true;
@@ -14511,7 +15703,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
     function builderPreviewInlinePlaceSearchEnabled(opts) {
         if (opts && opts.inlinePlaceSearch === false) return false;
         if (!opts || !opts.builderPreview) return false;
-        return !!document.getElementById('place_id');
+        return opts.inlinePlaceSearch === true || !!document.getElementById('place_id');
     }
 
     function builderPreviewEmptyStateMessage(opts) {
@@ -14532,294 +15724,813 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
             + '<div class="wb-preview-empty-search" data-wb-inline-place-search>'
             + '<div class="wb-preview-empty-search__hero">'
             + '<div class="wb-preview-empty-search__illus" aria-hidden="true">' + heroIcon + '</div>'
-            + ("<h3 class=\"wb-preview-empty-search__title\">"+L.msg("builder.find")+"</h3>")+'<p class="wb-preview-empty-search__message">'+esc(message)+'</p>'+'</div>'+'<div class="wb-preview-empty-search__field wb-business-search">'+("<label class=\"sr-only\" for=\"wb-inline-place-search\">"+L.msg("builder.search_google")+"</label>")+'<div class="wb-place-search-field wb-place-search-field--canvas">'+searchIcon+'<input type="text" id="wb-inline-place-search" data-wb-inline-place-input class="wb-place-search-field__input wb-preview-empty-search__input" placeholder="Business name, city, street…" autocomplete="off">'+spinner+'</div>'+'<div data-wb-inline-place-results class="wb-business-search__results wb-preview-empty-search__results"></div>'+'<div id="wb-inline-recent-places" class="wb-recent-places wb-preview-empty-search__recent hidden" data-wb-recent-places hidden>'+("<p class=\"wb-recent-places__label\">"+L.msg("builder.businesses")+"</p>")+'<div class="wb-recent-places__list" role="list"></div>'+'</div>'+'</div>'+'<div class="wb-preview-empty-search__domain" data-wb-preview-domain-mount></div>'+'</div>';}
-function builderPreviewEmptyStateClass(opts){
-if(builderPreviewInlinePlaceSearchEnabled(opts)){
-return opts.emptyClass || 'wb-preview-placeholder wb-preview-placeholder--search';}
-return opts.emptyClass || 'min-h-[220px] border-2 border-dashed border-gray-200 rounded-xl p-4 flex items-center justify-center text-gray-400 text-sm bg-gray-50';}
-function mountPreviewNow(el,place,layout,opts){
-opts=L.defaults(opts || {});if(el)L.configure(el,opts);if(!el)return;opts=opts || {};if(opts.builderPreview){
-place=builderPreviewResolvePlace(place,opts);}
-if(!place){
-const useInlineSearch=builderPreviewInlinePlaceSearchEnabled(opts);el.className=builderPreviewEmptyStateClass(opts);L.html(el,useInlineSearch
-? builderPreviewEmptyStateHtml(opts):(opts.emptyHtml ||(L.msg("builder.search"))),opts);el.classList.add('wb-preview-placeholder');el.removeAttribute('data-grw-mounted');el.removeAttribute('data-layout');if(opts.builderPreview){
-el.style.setProperty('width','100%','important');el.style.setProperty('max-width','100%','important');el.style.setProperty('align-self','stretch','important');}
-if(useInlineSearch && typeof window.wbWireInlinePlaceSearch==='function'){
-window.wbWireInlinePlaceSearch(el);}
-if(useInlineSearch && typeof window.wbMountPreviewDomainField==='function'){
-const domainMount=el.querySelector('[data-wb-preview-domain-mount]');if(domainMount){
-window.wbMountPreviewDomainField(domainMount);}
-}
-return;}
-el.classList.remove('wb-preview-placeholder');let layoutCtx=syncPreviewLayoutOpts(layout==='header' ? 'sticker_light' : layout,opts);layoutCtx=applyBuilderMarketingPreviewOpts(layoutCtx);opts=examplesPreviewOpts(applyThemeChrome(layoutCtx.opts),layoutCtx.canonical);L.configure(el,opts);if(!opts.demo && place && typeof place.review_summary==='string' && place.review_summary.trim()){
-if(!String(opts.ai_summary_text || '').trim()){
-opts.ai_summary_text=place.review_summary.trim();}
-opts.ai_summary_enabled=true;} else if(!opts.demo && isMarketingExamplesPage()){
-opts.ai_summary_text='';opts.ai_summary_list='';opts.ai_summary_themes=[];}
-if(el.hasAttribute('data-grw-marketing-preview')){
-opts.marketingPreview=true;}
-const normalizedLayout=layoutCtx.family;const canonicalLayout=layoutCtx.canonical;const theme=(opts && opts.theme)|| 'light';L.attribute(el,'data-layout',canonicalLayout,opts);L.attribute(el,'data-grw-mounted','1',opts);if(isLayoutPickerPreviewContext(opts)){
-L.attribute(el,'data-grw-layout-picker-preview','1',opts);opts.filledClass=layoutPickerPreviewFilledClass(canonicalLayout);disableFlyoutForLayoutPickerPreview(opts);} else {
-el.removeAttribute('data-grw-layout-picker-preview');}
-if(opts.previewVariant){
-L.attribute(el,'data-preview-variant',opts.previewVariant,opts);} else {
-el.removeAttribute('data-preview-variant');}
-if(opts.previewVariant==='hero'){
-el.className=mergeMarketingMountClasses(el,opts.filledClass || 'w-full text-left');} else if(canonicalLayout.indexOf('badge_')===0){
-el.className=mergeMarketingMountClasses(el,opts.filledClass || builderPreviewFilledClassDefault(canonicalLayout,opts));} else if(normalizedLayout==='pill'){
-el.className=mergeMarketingMountClasses(el,opts.filledClass || builderPreviewFilledClassDefault(canonicalLayout,opts));} else {
-el.className=mergeMarketingMountClasses(el,opts.filledClass || builderPreviewFilledClassDefault(canonicalLayout,opts));}
-if(opts &&(opts.theme==='light' || opts.theme==='dark')){
-L.attribute(el,'data-preview-theme',opts.theme,opts);}
+            + ("<h3 class=\"wb-preview-empty-search__title\">" + L.msg("builder.find") + "</h3>")
+            + '<p class="wb-preview-empty-search__message">' + esc(message) + '</p>'
+            + '</div>'
+            + '<div class="wb-preview-empty-search__field wb-business-search">'
+            + ("<label class=\"sr-only\" for=\"wb-inline-place-search\">" + L.msg("builder.search_google") + "</label>")
+            + '<div class="wb-place-search-field wb-place-search-field--canvas">'
+            + searchIcon
+            + '<input type="text" id="wb-inline-place-search" data-wb-inline-place-input class="wb-place-search-field__input wb-preview-empty-search__input" placeholder="Business name, city, street…" autocomplete="off">'
+            + spinner
+            + '</div>'
+            + '<div data-wb-inline-place-results class="wb-business-search__results wb-preview-empty-search__results"></div>'
+            + '<div id="wb-inline-recent-places" class="wb-recent-places wb-preview-empty-search__recent hidden" data-wb-recent-places hidden>'
+            + ("<p class=\"wb-recent-places__label\">" + L.msg("builder.businesses") + "</p>")
+            + '<div class="wb-recent-places__list" role="list"></div>'
+            + '</div>'
+            + '</div>'
+            + '<div class="wb-preview-empty-search__domain" data-wb-preview-domain-mount></div>'
+            + '</div>';
+    }
+
+    function builderPreviewEmptyStateClass(opts) {
+        if (builderPreviewInlinePlaceSearchEnabled(opts)) {
+            return opts.emptyClass || 'wb-preview-placeholder wb-preview-placeholder--search';
+        }
+        return opts.emptyClass || 'min-h-[220px] border-2 border-dashed border-gray-200 rounded-xl p-4 flex items-center justify-center text-gray-400 text-sm bg-gray-50';
+    }
+
+    function mountPreviewNow(el, place, layout, opts) {
+        opts = L.defaults(opts || {});
+        if (el) L.configure(el, opts);
+        if (!el) return;
+        opts = opts || {};
+        if (opts.builderPreview) {
+            place = builderPreviewResolvePlace(place, opts);
+        }
+        if (!place) {
+            const useInlineSearch = builderPreviewInlinePlaceSearchEnabled(opts);
+            el.className = builderPreviewEmptyStateClass(opts);
+            L.html(el, useInlineSearch
+                ? builderPreviewEmptyStateHtml(opts)
+                : (opts.emptyHtml || (L.msg("builder.search"))), opts);
+            el.classList.add('wb-preview-placeholder');
+            el.removeAttribute('data-grw-mounted');
+            el.removeAttribute('data-layout');
+            if (opts.builderPreview) {
+                el.style.setProperty('width', '100%', 'important');
+                el.style.setProperty('max-width', '100%', 'important');
+                el.style.setProperty('align-self', 'stretch', 'important');
+            }
+            if (useInlineSearch && typeof window.wbWireInlinePlaceSearch === 'function') {
+                window.wbWireInlinePlaceSearch(el);
+            }
+            if (useInlineSearch && typeof window.wbMountPreviewDomainField === 'function') {
+                const domainMount = el.querySelector('[data-wb-preview-domain-mount]');
+                if (domainMount) {
+                    window.wbMountPreviewDomainField(domainMount);
+                }
+            }
+            return;
+        }
+        el.classList.remove('wb-preview-placeholder');
+        let layoutCtx = syncPreviewLayoutOpts(layout === 'header' ? 'sticker_light' : layout, opts);
+        layoutCtx = applyBuilderMarketingPreviewOpts(layoutCtx);
+        opts = examplesPreviewOpts(applyThemeChrome(layoutCtx.opts), layoutCtx.canonical);
+        L.configure(el, opts);
+        if (el.hasAttribute('data-grw-marketing-preview')) {
+            opts.marketingPreview = true;
+        }
+        if (!opts.demo && place && typeof place.review_summary === 'string' && place.review_summary.trim()) {
+            if (!String(opts.ai_summary_text || '').trim()) {
+                opts.ai_summary_text = place.review_summary.trim();
+            }
+            if (!usesCurrentBuilderAppearance(opts,3)) opts.ai_summary_enabled = true;
+        } else if (!opts.demo && isMarketingExamplesPage()) {
+            opts.ai_summary_text = '';
+            opts.ai_summary_list = '';
+            opts.ai_summary_themes = [];
+        }
+        rememberReviewDateInheritedFont(el, opts);
+        const normalizedLayout = layoutCtx.family;
+        const canonicalLayout = layoutCtx.canonical;
+        const theme = (opts && opts.theme) || 'light';
+        L.attribute(el, 'data-layout', canonicalLayout, opts);
+        L.attribute(el, 'data-grw-mounted', '1', opts);
+        if (isLayoutPickerPreviewContext(opts)) {
+            L.attribute(el, 'data-grw-layout-picker-preview', '1', opts);
+            opts.filledClass = layoutPickerPreviewFilledClass(canonicalLayout);
+            disableFlyoutForLayoutPickerPreview(opts);
+        } else {
+            el.removeAttribute('data-grw-layout-picker-preview');
+        }
+        if (opts.previewVariant) {
+            L.attribute(el, 'data-preview-variant', opts.previewVariant, opts);
+        } else {
+            el.removeAttribute('data-preview-variant');
+        }
+        if (opts.previewVariant === 'hero') {
+            el.className = mergeMarketingMountClasses(el, opts.filledClass || 'w-full text-left');
+        } else if (canonicalLayout.indexOf('badge_') === 0) {
+            el.className = mergeMarketingMountClasses(el, opts.filledClass || builderPreviewFilledClassDefault(canonicalLayout, opts));
+        } else if (normalizedLayout === 'pill') {
+            el.className = mergeMarketingMountClasses(el, opts.filledClass || builderPreviewFilledClassDefault(canonicalLayout, opts));
+        } else {
+            el.className = mergeMarketingMountClasses(el, opts.filledClass || builderPreviewFilledClassDefault(canonicalLayout, opts));
+        }
+        if (opts && (opts.theme === 'light' || opts.theme === 'dark')) {
+            L.attribute(el, 'data-preview-theme', opts.theme, opts);
+        }
+        try {
+            ensurePreviewGoogleFont(opts);
+            injectSpacingStyles();
+            if (isGoogleTracerBorder(opts)) injectGoogleTracerStyles();
+        } catch (error) {
+            console.error('[GRW preview] mount prep failed:', error);
+        }
+        if (opts.builderPreview && isWbFlyoutPanelActive()) {
+            closeAllBuilderOverlayLayers();
+        }
+
+    function bindPendingListPhotoUrls(root) {
+        if (!root || !root.querySelectorAll) {
+            grwPendingListPhotoUrls = [];
+            return;
+        }
+        const nodes = root.querySelectorAll('.grw-list-review-photos:not(.grw-review-photos--thumb-row):not(.grw-panel-review-thumbs)');
+        Array.prototype.forEach.call(nodes, function (node) {
+            if (!grwPendingListPhotoUrls.length) return;
+            node.__grwPhotoUrls = grwPendingListPhotoUrls.shift();
+        });
+        grwPendingListPhotoUrls = [];
+    }
+
+    function fitOneReviewPhotoRow(row) {
+        if (!row || row.classList.contains('grw-panel-review-thumbs')) return;
+        const width = row.clientWidth;
+        if (!(width > 0)) return;
+        const isNew = row.classList.contains('grw-review-photos--thumb-row');
+        const gap = isNew ? 6 : 8;
+        let size = isNew ? (parseInt(row.getAttribute('data-grw-thumb-size'), 10) || 56) : 0;
+        if (!isNew) {
+            const sample = row.querySelector('.grw-review-photos__cell');
+            size = sample ? sample.getBoundingClientRect().width : 0;
+            if (!(size > 0)) return;
+        }
+        let urls = row.__grwPhotoUrls;
+        if (!urls || !urls.length) {
+            urls = Array.prototype.map.call(row.querySelectorAll('.grw-review-photos__img'), function (img) {
+                return img.getAttribute('src') || '';
+            }).filter(Boolean);
+        }
+        if (!urls.length) return;
+        let fit = Math.floor((width + gap) / (size + gap));
+        if (!isFinite(fit) || fit < 1) fit = 1;
+        if (fit > urls.length) fit = urls.length;
+        const hidden = urls.length - fit;
+        let cells = '';
+        for (let i = 0; i < fit; i++) {
+            const extra = (i === fit - 1 && hidden > 0) ? ('+' + hidden) : '';
+            cells += feedReviewPhotoCellHtml(urls[i], extra, i);
+        }
+        if (row.innerHTML === cells) return;
+        L.html(row, cells, opts);
+        if (!isNew) row.style.flexWrap = 'nowrap';
+    }
+
+    function fitReviewPhotoRows(root) {
+        bindPendingListPhotoUrls(root);
+        if (!root || !root.querySelectorAll) return;
+        root.querySelectorAll('.grw-review-photos--thumb-row,.grw-list-review-photos').forEach(function (row) {
+            fitOneReviewPhotoRow(row);
+        });
+    }
+
+    function watchReviewPhotoRows(root) {
+        fitReviewPhotoRows(root);
+        if (!root || root.__grwPhotoRowWatch) return;
+        root.__grwPhotoRowWatch = true;
+        let queued = false;
+        const run = function () {
+            queued = false;
+            fitReviewPhotoRows(root);
+        };
+        if (typeof ResizeObserver === 'function') {
+            const observer = new ResizeObserver(function () {
+                if (queued) return;
+                queued = true;
+                if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
+                else run();
+            });
+            observer.observe(root);
+        }
+        window.addEventListener('resize', function () {
+            if (queued) return;
+            queued = true;
+            if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
+            else run();
+        });
+    }
+
+        grwPendingListPhotoUrls = [];
+        let html = '';
+        try {
+            html = build(place, normalizedLayout, opts);
+        } catch (error) {
+            console.error('[GRW preview] build failed:', error);
+        }
+        if (!String(html || '').trim()) {
+            html = builderPreviewMountFallbackHtml(opts, theme);
+        }
+        rememberOgRibbonPreviewUi(el);
+        var ssrComparable = '';
+
+        var grwKeepSsrMarkup = (el.getAttribute('data-grw-ssr') === '1' || el.getAttribute('data-grw-ssr-kept') === '1') && !!el.querySelector('.grw-typo-root') && !(sliderFeedV2(opts) && opts.builderPreview);
+        if (!grwKeepSsrMarkup && el.getAttribute('data-grw-ssr') === '1') {
+            var ssrClone = el.cloneNode(true);
+            ssrClone.querySelectorAll('template').forEach(function (node) { node.remove(); });
+            ssrComparable = ssrClone.innerHTML || '';
+        }
+        if (grwKeepSsrMarkup || (ssrComparable && ssrComparable.replace(/\s+/g, '') === String(html || '').replace(/\s+/g, ''))) {
+            if (document.documentElement.getAttribute('data-home-hero-theme') !== 'dark') {
+                el.querySelectorAll('template[data-grw-ssr-dark]').forEach(function (node) { node.remove(); });
+            }
+        } else {
+            L.html(el, html, opts);
+        }
+        if (grwKeepSsrMarkup) {
+            L.attribute(el, 'data-grw-ssr-kept', '1', opts);
+            el.__grwSkipSsrReflow = 1;
+        }
+        el.removeAttribute('data-grw-ssr');
+        if (!el.querySelector('.grw-typo-root')) {
+            L.html(el, builderPreviewMountFallbackHtml(opts, theme, 'Preview returned empty content.'), opts);
+        }
+        wireBuilderBrandingDismiss(el);
+        wireFeedReviewPhotoErrors(el);
+        const lightboxReviews = reviewsForPreview({ reviews: (opts && opts.reviews) || (place && place.reviews) || [] }, opts);
+        el.__grwLightboxReviews = lightboxReviews;
+        el.__grwLightboxOpts = opts;
+        el.__grwLightboxPlace = place;
+        try {
+            el.toggleAttribute('data-grw-review-text-mode', Boolean(GrwReviewText.mode(opts)));
+            wireReviewPhotoLightbox(el);
+            wireShowcaseReadMore(el);
+            if (!el.__grwSkipSsrReflow) {
+            watchReviewPhotoRows(el);
+            wireGridCardHeightEqualize(el);
+            if (normalizedLayout === 'carousel') {
+                initPreviewCarousel(el);
+            }
+            if (normalizedLayout === 'classic_carousel') {
+                initPreviewClassicCarousel(el);
+            }
+            if (normalizedLayout === 'mini_slider') {
+                initPreviewMiniSlider(el);
+            }
+            if (normalizedLayout === 'quote_thread') {
+                initPreviewQuoteThread(el, opts);
+            }
+            if (normalizedLayout === 'signature_showcase') {
+                initPreviewSignatureShowcase(el, opts);
+            }
+            if (normalizedLayout === 'pocket_proof') {
+                initPreviewPocketProof(el, opts);
+            }
+            if (normalizedLayout === 'reputation_snapshot') {
+                initPreviewReputationSnapshot(el);
+            }
+            if (normalizedLayout === 'review_mosaic') {
+                initPreviewReviewMosaic(el);
+            }
+            if (el.querySelector('.grw-lf')) {
+                initPreviewLfReadMore(el);
+            }
+            GrwReviewText.mount(el, opts, canonicalLayout, L);
+            if (el.querySelector('[data-grw-lf="slider"]')) {
+                initPreviewLfClassicSlider(el);
+            }
+            if (el.querySelector('[data-grw-og-ribbon]')) {
+                initPreviewOgRibbon(el);
+            }
+            if (el.querySelector('[data-grw-og-story]')) {
+                initPreviewOgStory(el);
+            }
+            if (normalizedLayout === 'showcase') {
+                if (!isShowcaseStaticGrid(opts) && (showcaseIsCarousel(opts) || showcaseRowCount(opts) > 1)) {
+                    initPreviewShowcase(el);
+                }
+            }
+            el.__grwDrawerReviews = drawerReviewsFrom(opts);
+            wireReviewsDrawer(el, place, opts);
+            const t = tokensFromOpts(opts);
+            if (el.querySelector('.grw-masonry-columns')) {
+                watchMasonryColumns(el);
+            }
+            if (normalizedLayout === 'list' || normalizedLayout === 'grid' || normalizedLayout === 'masonry') {
+                wireInlineReviewsExpand(el, opts, normalizedLayout, t);
+            } else if (normalizedLayout === 'carousel') {
+                wireInlineReviewsExpand(el, opts, 'carousel', t);
+            } else if (normalizedLayout === 'showcase') {
+                const gridShowcase = feedStyleOpt(opts) === 'grid';
+                wireInlineReviewsExpand(el, opts, gridShowcase ? 'grid-showcase' : 'showcase', t);
+            }
+            } else {
+                wireKeptSsrControls(el);
+            }
+        } catch (error) {
+            console.error('[GRW preview] mount wiring failed:', error);
+        }
+        if (!el.__grwSkipSsrReflow) {
+            patchTypographyInPreview(el, opts);
+            if (isGoogleTracerBorder(opts)) patchGoogleTracerWidthInPreview(el, opts);
+            injectCustomCssInPreview(el, opts.custom_css || '');
+        }
+        applyCurrentWidgetButtonControls(el, opts);
+        applyCurrentReviewPhotoControls(el, opts);
+        syncCurrentReviewCountBadges(el, opts);
+        applyCurrentStarSpacing(el, opts);
+        wireAiSummaryReference(el, opts, place, opts.reviews || []);
+        if (opts.builderPreview) {
+            if (!isWbFlyoutPanelActive() || opts.flyout_enabled === false) {
+                closeAllBuilderOverlayLayers();
+            }
+            resetBuilderPageScrollLock();
+            patchPlacementInPreview(el, opts);
+            ensureBuilderPreviewFullyVisible();
+            if (isWbFlyoutPanelActive() && opts.flyout_enabled !== false) {
+                const previewRoot = el.closest('[data-wb-preview-root],[data-grwi-preview-root]') || el;
+                syncBuilderFlyoutDrawer(previewRoot, place, el.__grwDrawerReviews || drawerReviewsFrom(opts), opts);
+            }
+        }
+        refreshReviewDateFontVariable(el, opts);
+        if (opts.layoutPickerPreview && typeof el.__wbAfterLayoutPickerMount === 'function') {
+            el.__wbAfterLayoutPickerMount();
+        }
+    }
+
+    var homepagePickerQueue = [];
+    var homepagePickerPumping = false;
+    var homepagePickerWatched = [];
+
+    function homepagePickerMock(el) {
+        return (el && el.closest && el.closest('[data-wb-layout-mock]')) || el;
+    }
+
+
+    function homepagePickerBox(el) {
+        var mock = homepagePickerMock(el);
+        if (!mock || !mock.closest) return mock || el;
+        return mock.closest('.wb-layout-card__preview') || mock;
+    }
+
+    function homepagePickerSelected(el) {
+        var mock = homepagePickerMock(el);
+        var key = mock && mock.getAttribute ? (mock.getAttribute('data-layout') || '') : '';
+        if (!key) return false;
+        var checked = document.querySelector('.layout-radio:checked');
+        return !!(checked && checked.value === key);
+    }
+
+    function homepagePickerLaidOut(rect) {
+        return !!(rect && rect.width && rect.height);
+    }
+
+    function homepagePickerNearView(el) {
+        var node = homepagePickerBox(el);
+        if (!node || !node.getBoundingClientRect) return true;
+        var rect = node.getBoundingClientRect();
+        if (!homepagePickerLaidOut(rect)) return false;
+        var vh = window.innerHeight || 800;
+        var vw = window.innerWidth || 1200;
+        if (rect.bottom > -vh && rect.top < (vh * 2) && rect.right > 0 && rect.left < vw) return true;
+        var panel = document.querySelector('.wb-section[data-wb-panel="layout"].is-active');
+        if (panel && panel.getBoundingClientRect) {
+            var panelRect = panel.getBoundingClientRect();
+            if (homepagePickerLaidOut(panelRect)
+                && rect.bottom > (panelRect.top - 250)
+                && rect.top < (panelRect.bottom + 250)
+                && rect.right > panelRect.left
+                && rect.left < panelRect.right) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function homepageYield(done) {
+        if (window.scheduler && typeof window.scheduler.yield === 'function') {
+            window.scheduler.yield().then(done);
+            return;
+        }
+        if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(function () { setTimeout(done, 0); });
+            return;
+        }
+        setTimeout(done, 0);
+    }
+
+    var slowHomepagePickerQueue = [];
+    var slowHomepagePickerTimer = null;
+
+    function scheduleSlowHomepagePickerPaint(el) {
+        if (!el || el.__grwPickerSlow) return;
+        el.__grwPickerSlow = true;
+        slowHomepagePickerQueue.push(el);
+        if (slowHomepagePickerTimer) return;
+        slowHomepagePickerTimer = setTimeout(drainSlowHomepagePickerPaint, 8000);
+    }
+
+    function drainSlowHomepagePickerPaint() {
+        slowHomepagePickerTimer = null;
+        var el = slowHomepagePickerQueue.shift();
+        if (el && el.isConnected && (!el.getAttribute || el.getAttribute('data-grw-mounted') !== '1')) {
+            el.__grwPickerPaintAnyway = true;
+            enqueueHomepagePickerMount(el);
+        }
+        if (slowHomepagePickerQueue.length) {
+            slowHomepagePickerTimer = setTimeout(drainSlowHomepagePickerPaint, 500);
+        }
+    }
+
+    function pumpHomepagePickerMounts() {
+        if (homepagePickerPumping) return;
+        homepagePickerPumping = true;
+        function step() {
+            var start = performance.now();
+            while (homepagePickerQueue.length && (performance.now() - start) < 40) {
+                var el = homepagePickerQueue.shift();
+                if (!el) continue;
+                el.__grwPickerEnqueued = false;
+                var args = el.__grwPickerArgs;
+                if (!args || !el.isConnected) continue;
+                if (el.getAttribute && el.getAttribute('data-grw-mounted') === '1') continue;
+
+
+
+                if (!el.__grwPickerPaintAnyway && !homepagePickerSelected(el) && !homepagePickerNearView(el)) {
+                    watchHomepagePickerMount(el);
+                    scheduleSlowHomepagePickerPaint(el);
+                    continue;
+                }
+                try {
+                    mountPreviewNow(el, args[0], args[1], args[2]);
+                } catch (error) {
+                    console.error('[GRW preview] layout thumb mount failed:', error);
+                }
+            }
+            if (homepagePickerQueue.length) {
+                homepageYield(step);
+                return;
+            }
+            homepagePickerPumping = false;
+            setTimeout(function () {
+                try { window.dispatchEvent(new Event('resize')); } catch (error) {}
+            }, 0);
+        }
+        homepageYield(step);
+    }
+
+    function enqueueHomepagePickerMount(el, priority) {
+        if (!el) return;
+        if (el.__grwPickerEnqueued) {
+            if (priority) {
+                var idx = homepagePickerQueue.indexOf(el);
+                if (idx > 0) {
+                    homepagePickerQueue.splice(idx, 1);
+                    homepagePickerQueue.unshift(el);
+                }
+            }
+            return;
+        }
+        el.__grwPickerEnqueued = true;
+        if (priority || homepagePickerSelected(el)) homepagePickerQueue.unshift(el);
+        else homepagePickerQueue.push(el);
+        pumpHomepagePickerMounts();
+    }
+
+    function flushHomepagePickerMounts() {
+        homepagePickerWatched.slice().forEach(function (el) {
+            enqueueHomepagePickerMount(el);
+        });
+        document.querySelectorAll('[data-wb-layout-mock]').forEach(function (mock) {
+            var target = mock.querySelector('[data-wb-layout-target]');
+            if (!target || !target.__grwPickerArgs) return;
+            if (target.getAttribute('data-grw-mounted') === '1') return;
+            enqueueHomepagePickerMount(target);
+        });
+    }
+
+    function watchHomepagePickerMount(el) {
+        var mock = homepagePickerMock(el);
+        var box = homepagePickerBox(el);
+        if (!mock || !box) return;
+        box.__grwMountEl = el;
+        mock.__grwMountEl = el;
+        if (homepagePickerWatched.indexOf(el) === -1) homepagePickerWatched.push(el);
+
+        function forget() {
+            el.__grwPickerWatching = false;
+            var idx = homepagePickerWatched.indexOf(el);
+            if (idx >= 0) homepagePickerWatched.splice(idx, 1);
+            if (window.__grwHomePickerIO) {
+                try { window.__grwHomePickerIO.unobserve(box); } catch (error) {}
+            }
+            if (window.__grwHomePickerRO) {
+                try { window.__grwHomePickerRO.unobserve(box); } catch (error) {}
+            }
+        }
+
+        function tryNow() {
+            if (!el.isConnected || (el.getAttribute && el.getAttribute('data-grw-mounted') === '1')) {
+                forget();
+                return;
+            }
+            if (homepagePickerSelected(el) || homepagePickerNearView(el)) {
+                forget();
+                enqueueHomepagePickerMount(el);
+            }
+        }
+
+        if (el.__grwPickerWatching) {
+            tryNow();
+            return;
+        }
+        el.__grwPickerWatching = true;
+
+        var panel = document.querySelector('.wb-section[data-wb-panel="layout"].is-active');
+        var ioRoot = (panel && panel.clientHeight > 0) ? panel : null;
+        if (typeof IntersectionObserver === 'function'
+            && (!window.__grwHomePickerIO || window.__grwHomePickerIORoot !== ioRoot)) {
+            if (window.__grwHomePickerIO) {
+                try { window.__grwHomePickerIO.disconnect(); } catch (error) {}
+            }
+            window.__grwHomePickerIORoot = ioRoot;
+            window.__grwHomePickerIO = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    var target = entry.target.__grwMountEl || entry.target;
+                    if (!homepagePickerSelected(target) && !homepagePickerNearView(target)) return;
+                    if (window.__grwHomePickerIO) {
+                        try { window.__grwHomePickerIO.unobserve(entry.target); } catch (error) {}
+                    }
+                    enqueueHomepagePickerMount(target, true);
+                });
+            }, { root: ioRoot, rootMargin: ioRoot ? '240px 0px' : '100% 0px' });
+            homepagePickerWatched.forEach(function (pending) {
+                var pendingBox = homepagePickerBox(pending);
+                if (pendingBox && window.__grwHomePickerIO) window.__grwHomePickerIO.observe(pendingBox);
+            });
+        }
+        var boxRect = box.getBoundingClientRect ? box.getBoundingClientRect() : null;
+        if (window.__grwHomePickerIO && homepagePickerLaidOut(boxRect)) {
+            window.__grwHomePickerIO.observe(box);
+        } else if (!window.__grwHomePickerIO) {
+            enqueueHomepagePickerMount(el);
+        }
+        if (typeof ResizeObserver === 'function') {
+            if (!window.__grwHomePickerRO) {
+                window.__grwHomePickerRO = new ResizeObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        var target = entry.target.__grwMountEl || entry.target;
+                        if (homepagePickerSelected(target) || homepagePickerNearView(target)) {
+                            enqueueHomepagePickerMount(target, true);
+                        }
+                    });
+                });
+            }
+            window.__grwHomePickerRO.observe(box);
+        }
+        tryNow();
+        if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(function () {
+                tryNow();
+                requestAnimationFrame(tryNow);
+            });
+        }
+        [50, 200, 500, 1000].forEach(function (ms) {
+            setTimeout(tryNow, ms);
+        });
+        if (!window.__grwHomePickerPanelHook) {
+            window.__grwHomePickerPanelHook = true;
+            document.addEventListener('wb-panel-activated', function (event) {
+                if (!event || !event.detail) return;
+                if (event.detail.panel !== 'layout' && event.detail.panel !== 'style') return;
+                flushHomepagePickerMounts();
+            });
+            document.addEventListener('scroll', function (event) {
+                var scrolling = event.target;
+                if (!scrolling || !scrolling.getAttribute) return;
+                if (scrolling.getAttribute('data-wb-panel') !== 'layout') return;
+                homepagePickerWatched.slice().forEach(function (el) {
+                    if (homepagePickerSelected(el) || homepagePickerNearView(el)) {
+                        enqueueHomepagePickerMount(el, true);
+                    }
+                });
+            }, true);
+        }
+    }
+
+    function scheduleHomepageLayoutPickerMount(el, place, layout, opts) {
+        el.__grwPickerArgs = [place, layout, opts];
+        enqueueHomepagePickerMount(el);
+    }
+
+    function mount(el, place, layout, opts) {
+        if (!el) return;
+        opts = opts || {};
+
+
+
+        var marketingGalleryMini = el.closest && el.closest('[data-grw-home-gallery-mini]');
+        if (opts.layoutPickerPreview && document.body && document.body.classList.contains('v3-home') && !marketingGalleryMini) {
+            scheduleHomepageLayoutPickerMount(el, place, layout, opts);
+            return;
+        }
+        mountPreviewNow(el, place, layout, opts);
+    }
+
+    async function loadPlaceReviews(placeId, fetchOpts) {
+        fetchOpts = Object.assign({}, fetchOpts || {});
+        const previewPhotos = !!fetchOpts.previewPhotos;
+        delete fetchOpts.previewPhotos;
+        let detailsUrl = '/api/v1/places/' + encodeURIComponent(placeId);
+        if (previewPhotos) detailsUrl += '?preview_photos=1';
+        const unavailable = 'Search is unavailable right now. Try again.';
+        try {
+            const res = (window.GrwRecaptcha && typeof GrwRecaptcha.fetchWithRecaptcha === 'function')
+                ? await GrwRecaptcha.fetchWithRecaptcha(detailsUrl, fetchOpts, 'places_details')
+                : await fetch(detailsUrl, fetchOpts);
+            const data = await res.json();
+            if (!res.ok || data.error) {
+                return {
+                    place: null,
+                    reviews: [],
+                    demo: !!data.demo,
+                    error: data.error || 'Could not load Google reviews for preview.',
+                };
+            }
+            return {
+                place: data.place || null,
+                reviews: data.reviews || [],
+                demo: !!data.demo,
+                error: null,
+            };
+        } catch (err) {
+            return {
+                place: null,
+                reviews: [],
+                demo: false,
+                error: unavailable,
+            };
+        }
+    }
+
+    var previewRuntimeApi = {
+        build: function (place, layout, opts) {
+            opts = opts || {};
+            const markup = L.markup(build(place, layout, L.defaults(opts)), opts);
+            if (!(usesCurrentBuilderAppearance(opts, 15) || opts.layoutPickerPreview)) return markup;
+            const host = document.createElement('div');
+            host.innerHTML = markup;
+            syncCurrentReviewCountBadges(host, Object.assign({}, opts, {layout: opts.layout || layout}));
+            return host.innerHTML;
+        },
+        mount: mount,
+        resolveBuilderPlace: builderPreviewResolvePlace,
+        esc: esc,
+        locationLabel: locationLabel,
+        ratingLabel: function (rating, opts) { return L.resolve(ratingLabel(rating, opts), L.context(null, opts)); },
+        ratingLabelFromConfig: function (rating, opts) { return L.resolve(ratingLabelFromConfig(rating, opts), L.context(null, opts)); },
+        formatReviewCount: function (count, opts) { return L.resolve(formatReviewCount(count, opts), L.context(null, opts)); },
+        padMarketingReviews: padMarketingReviews,
+        feedColumns: feedColumns,
+        feedRows: feedRows,
+        feedGridSlotCount: feedGridSlotCount,
+        feedInitialReviewCount: feedInitialReviewCount,
+        builderPreviewReviewPadTarget: builderPreviewReviewPadTarget,
+        loadPlaceReviews: loadPlaceReviews,
+        flushHomepagePickerMounts: flushHomepagePickerMounts,
+        initShowcaseNav: initPreviewShowcase,
+        openReviewsDrawer: openReviewsDrawer,
+        closeReviewsDrawer: closeReviewsDrawer,
+        closeScopedReviewsDrawer: closeScopedReviewsDrawer,
+        closeAllBuilderOverlayLayers: closeAllBuilderOverlayLayers,
+        resetBuilderPageScrollLock: resetBuilderPageScrollLock,
+        patchGoogleLogoWrapStylesInPreview: patchGoogleLogoWrapStylesInPreview,
+        patchGoogleColoredWordInPreview: patchGoogleColoredWordInPreview,
+        patchGoogleLogoStyleInPreview: patchGoogleLogoStyleInPreview,
+        patchGoogleLogoChromeInPreview: patchGoogleLogoChromeInPreview,
+        patchBadgeChromeInPreview: patchBadgeChromeInPreview,
+        patchPillStickerChromeInPreview: patchPillStickerChromeInPreview,
+        patchIntrinsicAlignmentInPreview: patchIntrinsicAlignmentInPreview,
+        patchContentAlignmentInPreview: patchContentAlignmentInPreview,
+        patchFeedHeaderInPreview: patchFeedHeaderInPreview,
+        patchFeedWidgetTitleInPreview: patchFeedWidgetTitleInPreview,
+        patchFeedReviewsFooterInPreview: patchFeedReviewsFooterInPreview,
+        patchOgRibbonFooterInPreview: patchOgRibbonFooterInPreview,
+        patchCardStarsInPreview: patchCardStarsInPreview,
+        patchShowcaseChromeInPreview: patchShowcaseChromeInPreview,
+        patchFlyoutChromeInPreview: patchFlyoutChromeInPreview,
+        patchSpacingInPreview: patchSpacingInPreview,
+        patchTypographyInPreview: patchTypographyInPreview,
+        patchGoogleTracerWidthInPreview: patchGoogleTracerWidthInPreview,
+        patchPlacementInPreview: patchPlacementInPreview,
+        applyBuilderPreviewHostWidth: applyBuilderPreviewHostWidth,
+        patchWidgetShellBorderInPreview: patchWidgetShellBorderInPreview,
+        patchIntrinsicShellShadowInPreview: patchIntrinsicShellShadowInPreview,
+        patchBadgeLogoStackAlignInPreview: patchBadgeLogoStackAlignInPreview,
+        patchFeedCardBackgroundInPreview: patchFeedCardBackgroundInPreview,
+        patchAppearanceBackgroundInPreview: patchAppearanceBackgroundInPreview,
+        patchRibbonHeaderAvatarSizeInPreview: patchRibbonHeaderAvatarSizeInPreview,
+        patchBadgeAvatarSizeInPreview: patchBadgeAvatarSizeInPreview,
+        placementShellStyle: widgetPlacementShellStyle,
+        patchCustomCssInPreview: patchCustomCssInPreview,
+        applyThemeChrome: applyThemeChrome,
+        syncBuilderFlyoutDrawer: syncBuilderFlyoutDrawer,
+        builderPreviewFilledClass: builderPreviewFilledClassDefault,
+        ensureBuilderPreviewFullyVisible: ensureBuilderPreviewFullyVisible,
+        resetBuilderCanvasScroll: resetBuilderCanvasScroll,
+        isWbFlyoutPanelActive: isWbFlyoutPanelActive,
+        showMoreReviews: showMoreReviews,
+        openReviewPhotoLightbox: openReviewPhotoLightbox,
+        closeReviewPhotoLightbox: closeReviewPhotoLightbox,
+        applySelectiveDemoReviewText: applySelectiveDemoReviewText,
+        passesPreviewReviewFilters: passesPreviewReviewFilters,
+        reviewsForPreview: reviewsForPreview,
+    };
+    [
+        'patchCardStarsInPreview', 'patchFeedHeaderInPreview', 'patchBadgeChromeInPreview',
+        'patchPillStickerChromeInPreview', 'patchShowcaseChromeInPreview', 'patchAppearanceBackgroundInPreview',
+        'patchGoogleLogoStyleInPreview', 'patchGoogleLogoChromeInPreview'
+    ].forEach(function (name) {
+        const patch = previewRuntimeApi[name];
+        previewRuntimeApi[name] = function (host, opts) {
+            const result = patch.apply(this, arguments);
+            applyCurrentElementOrder(host, opts);
+            applyCurrentStarSpacing(host, opts);
+            return result;
+        };
+    });
+    ['patchTypographyInPreview', 'patchSpacingInPreview', 'patchGoogleLogoWrapStylesInPreview', 'patchBadgeLogoStackAlignInPreview'].forEach(function (name) {
+        const patch = previewRuntimeApi[name];
+        previewRuntimeApi[name] = function (host, opts) {
+            const result = patch.apply(this, arguments);
+            if (usesCurrentBuilderAppearance(opts, 6)) {
+                applyCurrentElementOrder(host, opts);
+                applyCurrentStarSpacing(host, opts);
+            }
+            refreshReviewDateFontVariable(host, opts);
+            return result;
+        };
+    });
+    ['patchPlacementInPreview', 'patchWidgetShellBorderInPreview', 'patchGoogleTracerWidthInPreview'].forEach(function (name) {
+        const patch = previewRuntimeApi[name];
+        previewRuntimeApi[name] = function (host, opts) {
+            const result = patch.apply(this, arguments);
+            refreshReviewDateFontVariable(host, opts);
+            return result;
+        };
+    });
+
+
+
+    (function publishGrwPreviewRuntime(runtime) {
+        var root = (typeof globalThis !== 'undefined') ? globalThis
+            : (typeof window !== 'undefined') ? window
+            : (typeof self !== 'undefined') ? self
+            : this;
+        if (!root || !runtime || typeof runtime.locationLabel !== 'function') {
+            return;
+        }
+        try {
+            Object.defineProperty(root, 'GrwPreview', {
+                configurable: true,
+                enumerable: true,
+                writable: true,
+                value: runtime,
+            });
+        } catch (err) {
+            try { root.GrwPreview = runtime; } catch (err2) {}
+        }
+        if (root.GrwPreview !== runtime) {
+            try { delete root.GrwPreview; } catch (err3) {}
+            try { root.GrwPreview = runtime; } catch (err4) {}
+        }
+        try {
+            if (typeof window !== 'undefined') {
+                window.GrwPreview = runtime;
+            }
+        } catch (err5) {}
+        var assigned = root.GrwPreview === runtime && typeof root.GrwPreview.locationLabel === 'function';
+        var doc = (root.document && root.document.documentElement)
+            ? root.document
+            : ((typeof document !== 'undefined') ? document : null);
+        if (assigned && doc && doc.documentElement && typeof doc.documentElement.setAttribute === 'function') {
+            L.attribute(doc.documentElement, 'data-grw-preview-ready', '1', null);
+        } else if (doc && doc.documentElement && typeof doc.documentElement.removeAttribute === 'function') {
+            doc.documentElement.removeAttribute('data-grw-preview-ready');
+        }
+    }).call((typeof globalThis !== 'undefined') ? globalThis : this, previewRuntimeApi);
+})();
 try {
-ensurePreviewGoogleFont(opts);injectSpacingStyles();if(isGoogleTracerBorder(opts))injectGoogleTracerStyles();} catch(error){
-console.error('[GRW preview] mount prep failed:',error);}
-if(opts.builderPreview && isWbFlyoutPanelActive()){
-closeAllBuilderOverlayLayers();}
-function bindPendingListPhotoUrls(root){
-if(!root || !root.querySelectorAll){
-grwPendingListPhotoUrls=[];return;}
-const nodes=root.querySelectorAll('.grw-list-review-photos:not(.grw-review-photos--thumb-row):not(.grw-panel-review-thumbs)');Array.prototype.forEach.call(nodes,function(node){
-if(!grwPendingListPhotoUrls.length)return;node.__grwPhotoUrls=grwPendingListPhotoUrls.shift();});grwPendingListPhotoUrls=[];}
-function fitOneReviewPhotoRow(row){
-if(!row || row.classList.contains('grw-panel-review-thumbs'))return;const width=row.clientWidth;if(!(width>0))return;const isNew=row.classList.contains('grw-review-photos--thumb-row');const gap=isNew ? 6 : 8;let size=isNew ?(parseInt(row.getAttribute('data-grw-thumb-size'),10)|| 56): 0;if(!isNew){
-const sample=row.querySelector('.grw-review-photos__cell');size=sample ? sample.getBoundingClientRect().width : 0;if(!(size>0))return;}
-let urls=row.__grwPhotoUrls;if(!urls || !urls.length){
-urls=Array.prototype.map.call(row.querySelectorAll('.grw-review-photos__img'),function(img){
-return img.getAttribute('src')|| '';}).filter(Boolean);}
-if(!urls.length)return;let fit=Math.floor((width+gap)/(size+gap));if(!isFinite(fit)|| fit<1)fit=1;if(fit>urls.length)fit=urls.length;const hidden=urls.length-fit;let cells='';for(let i=0;i<fit;i++){
-const extra=(i===fit-1 && hidden>0)?('+'+hidden): '';cells+=feedReviewPhotoCellHtml(urls[i],extra,i);}
-if(row.innerHTML===cells)return;L.html(row,cells,opts);if(!isNew)row.style.flexWrap='nowrap';}
-function fitReviewPhotoRows(root){
-bindPendingListPhotoUrls(root);if(!root || !root.querySelectorAll)return;root.querySelectorAll('.grw-review-photos--thumb-row, .grw-list-review-photos').forEach(function(row){
-fitOneReviewPhotoRow(row);});}
-function watchReviewPhotoRows(root){
-fitReviewPhotoRows(root);if(!root || root.__grwPhotoRowWatch)return;root.__grwPhotoRowWatch=true;let queued=false;const run=function(){
-queued=false;fitReviewPhotoRows(root);};if(typeof ResizeObserver==='function'){
-const observer=new ResizeObserver(function(){
-if(queued)return;queued=true;if(typeof requestAnimationFrame==='function')requestAnimationFrame(run);else run();});observer.observe(root);}
-window.addEventListener('resize',function(){
-if(queued)return;queued=true;if(typeof requestAnimationFrame==='function')requestAnimationFrame(run);else run();});}
-grwPendingListPhotoUrls=[];let html='';try {
-html=build(place,normalizedLayout,opts);} catch(error){
-console.error('[GRW preview] build failed:',error);}
-if(!String(html || '').trim()){
-html=builderPreviewMountFallbackHtml(opts,theme);}
-rememberOgRibbonPreviewUi(el);var ssrComparable='';var grwKeepSsrMarkup=(el.getAttribute('data-grw-ssr')==='1' || el.getAttribute('data-grw-ssr-kept')==='1')&& !!el.querySelector('.grw-typo-root')&& !(sliderFeedV2(opts)&& opts.builderPreview);if(!grwKeepSsrMarkup && el.getAttribute('data-grw-ssr')==='1'){
-var ssrClone=el.cloneNode(true);ssrClone.querySelectorAll('template').forEach(function(node){ node.remove();});ssrComparable=ssrClone.innerHTML || '';}
-if(grwKeepSsrMarkup ||(ssrComparable && ssrComparable.replace(/\s+/g,'')===String(html || '').replace(/\s+/g,''))){
-if(document.documentElement.getAttribute('data-home-hero-theme')!=='dark'){
-el.querySelectorAll('template[data-grw-ssr-dark]').forEach(function(node){ node.remove();});}
-} else {
-L.html(el,html,opts);}
-if(grwKeepSsrMarkup){
-L.attribute(el,'data-grw-ssr-kept','1',opts);el.__grwSkipSsrReflow=1;}
-el.removeAttribute('data-grw-ssr');if(!el.querySelector('.grw-typo-root')){
-L.html(el,builderPreviewMountFallbackHtml(opts,theme,'Preview returned empty content.'),opts);}
-wireBuilderBrandingDismiss(el);wireFeedReviewPhotoErrors(el);const lightboxReviews=reviewsForPreview({ reviews:(opts && opts.reviews)||(place && place.reviews)|| [] },opts);el.__grwLightboxReviews=lightboxReviews;el.__grwLightboxOpts=opts;el.__grwLightboxPlace=place;try {
-wireReviewPhotoLightbox(el);wireShowcaseReadMore(el);if(!el.__grwSkipSsrReflow){
-watchReviewPhotoRows(el);wireGridCardHeightEqualize(el);if(normalizedLayout==='carousel'){
-initPreviewCarousel(el);}
-if(normalizedLayout==='classic_carousel'){
-initPreviewClassicCarousel(el);}
-if(normalizedLayout==='mini_slider'){
-initPreviewMiniSlider(el);}
-if(normalizedLayout==='quote_thread'){
-initPreviewQuoteThread(el);}
-if(normalizedLayout==='signature_showcase'){
-initPreviewSignatureShowcase(el);}
-if(normalizedLayout==='pocket_proof'){
-initPreviewPocketProof(el);}
-if(normalizedLayout==='reputation_snapshot'){
-initPreviewReputationSnapshot(el);}
-if(normalizedLayout==='review_mosaic'){
-initPreviewReviewMosaic(el);}
-if(el.querySelector('.grw-lf')){
-initPreviewLfReadMore(el);}
-if(el.querySelector('[data-grw-lf="slider"]')){
-initPreviewLfClassicSlider(el);}
-if(el.querySelector('[data-grw-og-ribbon]')){
-initPreviewOgRibbon(el);}
-if(el.querySelector('[data-grw-og-story]')){
-initPreviewOgStory(el);}
-if(normalizedLayout==='showcase'){
-if(!isShowcaseStaticGrid(opts)&&(showcaseIsCarousel(opts)|| showcaseRowCount(opts)>1)){
-initPreviewShowcase(el);}
-}
-el.__grwDrawerReviews=drawerReviewsFrom(opts);wireReviewsDrawer(el,place,opts);const t=tokensFromOpts(opts);if(el.querySelector('.grw-masonry-columns')){
-watchMasonryColumns(el);}
-if(normalizedLayout==='list' || normalizedLayout==='grid' || normalizedLayout==='masonry'){
-wireInlineReviewsExpand(el,opts,normalizedLayout,t);} else if(normalizedLayout==='carousel'){
-wireInlineReviewsExpand(el,opts,'carousel',t);} else if(normalizedLayout==='showcase'){
-const gridShowcase=feedStyleOpt(opts)==='grid';wireInlineReviewsExpand(el,opts,gridShowcase ? 'grid-showcase' : 'showcase',t);}
-} else {
-wireKeptSsrControls(el);}
-} catch(error){
-console.error('[GRW preview] mount wiring failed:',error);}
-if(!el.__grwSkipSsrReflow){
-patchTypographyInPreview(el,opts);if(isGoogleTracerBorder(opts))patchGoogleTracerWidthInPreview(el,opts);injectCustomCssInPreview(el,opts.custom_css || '');}
-if(opts.builderPreview){
-if(!isWbFlyoutPanelActive()|| opts.flyout_enabled===false){
-closeAllBuilderOverlayLayers();}
-resetBuilderPageScrollLock();patchPlacementInPreview(el,opts);ensureBuilderPreviewFullyVisible();if(isWbFlyoutPanelActive()&& opts.flyout_enabled !==false){
-const previewRoot=el.closest('[data-wb-preview-root], [data-grwi-preview-root]')|| el;syncBuilderFlyoutDrawer(previewRoot,place,el.__grwDrawerReviews || drawerReviewsFrom(opts),opts);}
-}
-if(opts.layoutPickerPreview && typeof el.__wbAfterLayoutPickerMount==='function'){
-el.__wbAfterLayoutPickerMount();}
-}
-var homepagePickerQueue=[];var homepagePickerPumping=false;var homepagePickerWatched=[];function homepagePickerMock(el){
-return(el && el.closest && el.closest('[data-wb-layout-mock]'))|| el;}
-function homepagePickerBox(el){
-var mock=homepagePickerMock(el);if(!mock || !mock.closest)return mock || el;return mock.closest('.wb-layout-card__preview')|| mock;}
-function homepagePickerSelected(el){
-var mock=homepagePickerMock(el);var key=mock && mock.getAttribute ?(mock.getAttribute('data-layout')|| ''): '';if(!key)return false;var checked=document.querySelector('.layout-radio:checked');return !!(checked && checked.value===key);}
-function homepagePickerLaidOut(rect){
-return !!(rect && rect.width && rect.height);}
-function homepagePickerNearView(el){
-var node=homepagePickerBox(el);if(!node || !node.getBoundingClientRect)return true;var rect=node.getBoundingClientRect();if(!homepagePickerLaidOut(rect))return false;var vh=window.innerHeight || 800;var vw=window.innerWidth || 1200;if(rect.bottom>-vh && rect.top<(vh*2)&& rect.right>0 && rect.left<vw)return true;var panel=document.querySelector('.wb-section[data-wb-panel="layout"].is-active');if(panel && panel.getBoundingClientRect){
-var panelRect=panel.getBoundingClientRect();if(homepagePickerLaidOut(panelRect)&& rect.bottom>(panelRect.top-250)&& rect.top<(panelRect.bottom+250)&& rect.right>panelRect.left
-&& rect.left<panelRect.right){
-return true;}
-}
-return false;}
-function homepageYield(done){
-if(window.scheduler && typeof window.scheduler.yield==='function'){
-window.scheduler.yield().then(done);return;}
-if(typeof requestAnimationFrame==='function'){
-requestAnimationFrame(function(){ setTimeout(done,0);});return;}
-setTimeout(done,0);}
-var slowHomepagePickerQueue=[];var slowHomepagePickerTimer=null;function scheduleSlowHomepagePickerPaint(el){
-if(!el || el.__grwPickerSlow)return;el.__grwPickerSlow=true;slowHomepagePickerQueue.push(el);if(slowHomepagePickerTimer)return;slowHomepagePickerTimer=setTimeout(drainSlowHomepagePickerPaint,8000);}
-function drainSlowHomepagePickerPaint(){
-slowHomepagePickerTimer=null;var el=slowHomepagePickerQueue.shift();if(el && el.isConnected &&(!el.getAttribute || el.getAttribute('data-grw-mounted')!=='1')){
-el.__grwPickerPaintAnyway=true;enqueueHomepagePickerMount(el);}
-if(slowHomepagePickerQueue.length){
-slowHomepagePickerTimer=setTimeout(drainSlowHomepagePickerPaint,500);}
-}
-function pumpHomepagePickerMounts(){
-if(homepagePickerPumping)return;homepagePickerPumping=true;function step(){
-var start=performance.now();while(homepagePickerQueue.length &&(performance.now()-start)<40){
-var el=homepagePickerQueue.shift();if(!el)continue;el.__grwPickerEnqueued=false;var args=el.__grwPickerArgs;if(!args || !el.isConnected)continue;if(el.getAttribute && el.getAttribute('data-grw-mounted')==='1')continue;if(!el.__grwPickerPaintAnyway && !homepagePickerSelected(el)&& !homepagePickerNearView(el)){
-watchHomepagePickerMount(el);scheduleSlowHomepagePickerPaint(el);continue;}
+    if (typeof globalThis !== 'undefined' && globalThis.GrwPreview && typeof window !== 'undefined' && window.GrwPreview !== globalThis.GrwPreview) {
+        window.GrwPreview = globalThis.GrwPreview;
+    }
+} catch (e) {  }
 try {
-mountPreviewNow(el,args[0],args[1],args[2]);} catch(error){
-console.error('[GRW preview] layout thumb mount failed:',error);}
-}
-if(homepagePickerQueue.length){
-homepageYield(step);return;}
-homepagePickerPumping=false;setTimeout(function(){
-try { window.dispatchEvent(new Event('resize'));} catch(error){}
-},0);}
-homepageYield(step);}
-function enqueueHomepagePickerMount(el,priority){
-if(!el)return;if(el.__grwPickerEnqueued){
-if(priority){
-var idx=homepagePickerQueue.indexOf(el);if(idx>0){
-homepagePickerQueue.splice(idx,1);homepagePickerQueue.unshift(el);}
-}
-return;}
-el.__grwPickerEnqueued=true;if(priority || homepagePickerSelected(el))homepagePickerQueue.unshift(el);else homepagePickerQueue.push(el);pumpHomepagePickerMounts();}
-function flushHomepagePickerMounts(){
-homepagePickerWatched.slice().forEach(function(el){
-enqueueHomepagePickerMount(el);});document.querySelectorAll('[data-wb-layout-mock]').forEach(function(mock){
-var target=mock.querySelector('[data-wb-layout-target]');if(!target || !target.__grwPickerArgs)return;if(target.getAttribute('data-grw-mounted')==='1')return;enqueueHomepagePickerMount(target);});}
-function watchHomepagePickerMount(el){
-var mock=homepagePickerMock(el);var box=homepagePickerBox(el);if(!mock || !box)return;box.__grwMountEl=el;mock.__grwMountEl=el;if(homepagePickerWatched.indexOf(el)===-1)homepagePickerWatched.push(el);function forget(){
-el.__grwPickerWatching=false;var idx=homepagePickerWatched.indexOf(el);if(idx>=0)homepagePickerWatched.splice(idx,1);if(window.__grwHomePickerIO){
-try { window.__grwHomePickerIO.unobserve(box);} catch(error){}
-}
-if(window.__grwHomePickerRO){
-try { window.__grwHomePickerRO.unobserve(box);} catch(error){}
-}
-}
-function tryNow(){
-if(!el.isConnected ||(el.getAttribute && el.getAttribute('data-grw-mounted')==='1')){
-forget();return;}
-if(homepagePickerSelected(el)|| homepagePickerNearView(el)){
-forget();enqueueHomepagePickerMount(el);}
-}
-if(el.__grwPickerWatching){
-tryNow();return;}
-el.__grwPickerWatching=true;var panel=document.querySelector('.wb-section[data-wb-panel="layout"].is-active');var ioRoot=(panel && panel.clientHeight>0)? panel : null;if(typeof IntersectionObserver==='function'
-&&(!window.__grwHomePickerIO || window.__grwHomePickerIORoot !==ioRoot)){
-if(window.__grwHomePickerIO){
-try { window.__grwHomePickerIO.disconnect();} catch(error){}
-}
-window.__grwHomePickerIORoot=ioRoot;window.__grwHomePickerIO=new IntersectionObserver(function(entries){
-entries.forEach(function(entry){
-if(!entry.isIntersecting)return;var target=entry.target.__grwMountEl || entry.target;if(!homepagePickerSelected(target)&& !homepagePickerNearView(target))return;if(window.__grwHomePickerIO){
-try { window.__grwHomePickerIO.unobserve(entry.target);} catch(error){}
-}
-enqueueHomepagePickerMount(target,true);});},{ root: ioRoot,rootMargin: ioRoot ? '240px 0px' : '100% 0px' });homepagePickerWatched.forEach(function(pending){
-var pendingBox=homepagePickerBox(pending);if(pendingBox && window.__grwHomePickerIO)window.__grwHomePickerIO.observe(pendingBox);});}
-var boxRect=box.getBoundingClientRect ? box.getBoundingClientRect(): null;if(window.__grwHomePickerIO && homepagePickerLaidOut(boxRect)){
-window.__grwHomePickerIO.observe(box);} else if(!window.__grwHomePickerIO){
-enqueueHomepagePickerMount(el);}
-if(typeof ResizeObserver==='function'){
-if(!window.__grwHomePickerRO){
-window.__grwHomePickerRO=new ResizeObserver(function(entries){
-entries.forEach(function(entry){
-var target=entry.target.__grwMountEl || entry.target;if(homepagePickerSelected(target)|| homepagePickerNearView(target)){
-enqueueHomepagePickerMount(target,true);}
-});});}
-window.__grwHomePickerRO.observe(box);}
-tryNow();if(typeof requestAnimationFrame==='function'){
-requestAnimationFrame(function(){
-tryNow();requestAnimationFrame(tryNow);});}
-[50,200,500,1000].forEach(function(ms){
-setTimeout(tryNow,ms);});if(!window.__grwHomePickerPanelHook){
-window.__grwHomePickerPanelHook=true;document.addEventListener('wb-panel-activated',function(event){
-if(!event || !event.detail)return;if(event.detail.panel !=='layout' && event.detail.panel !=='style')return;flushHomepagePickerMounts();});document.addEventListener('scroll',function(event){
-var scrolling=event.target;if(!scrolling || !scrolling.getAttribute)return;if(scrolling.getAttribute('data-wb-panel')!=='layout')return;homepagePickerWatched.slice().forEach(function(el){
-if(homepagePickerSelected(el)|| homepagePickerNearView(el)){
-enqueueHomepagePickerMount(el,true);}
-});},true);}
-}
-function scheduleHomepageLayoutPickerMount(el,place,layout,opts){
-el.__grwPickerArgs=[place,layout,opts];enqueueHomepagePickerMount(el);}
-function mount(el,place,layout,opts){
-if(!el)return;opts=opts || {};var marketingGalleryMini=el.closest && el.closest('[data-grw-home-gallery-mini]');if(opts.layoutPickerPreview && document.body && document.body.classList.contains('v3-home')&& !marketingGalleryMini){
-scheduleHomepageLayoutPickerMount(el,place,layout,opts);return;}
-mountPreviewNow(el,place,layout,opts);}
-async function loadPlaceReviews(placeId,fetchOpts){
-fetchOpts=Object.assign({},fetchOpts || {});const previewPhotos=!!fetchOpts.previewPhotos;delete fetchOpts.previewPhotos;let detailsUrl='/api/v1/places/'+encodeURIComponent(placeId);if(previewPhotos)detailsUrl+='?preview_photos=1';const unavailable='Search is unavailable right now. Try again.';try {
-const res=(window.GrwRecaptcha && typeof GrwRecaptcha.fetchWithRecaptcha==='function')? await GrwRecaptcha.fetchWithRecaptcha(detailsUrl,fetchOpts,'places_details'): await fetch(detailsUrl,fetchOpts);const data=await res.json();if(!res.ok || data.error){
-return {
-place: null,reviews: [],demo: !!data.demo,error: data.error || 'Could not load Google reviews for preview.',};}
-return {
-place: data.place || null,reviews: data.reviews || [],demo: !!data.demo,error: null,};} catch(err){
-return {
-place: null,reviews: [],demo: false,error: unavailable,};}
-}
-var previewRuntimeApi={
-build: function(place,layout,opts){ return L.markup(build(place,layout,L.defaults(opts || {})),opts || {});},mount: mount,esc: esc,locationLabel: locationLabel,ratingLabel: function(rating,opts){ return L.resolve(ratingLabel(rating,opts),L.context(null,opts));},ratingLabelFromConfig: function(rating,opts){ return L.resolve(ratingLabelFromConfig(rating,opts),L.context(null,opts));},formatReviewCount: function(count,opts){ return L.resolve(formatReviewCount(count,opts),L.context(null,opts));},padMarketingReviews: padMarketingReviews,feedColumns: feedColumns,feedRows: feedRows,feedGridSlotCount: feedGridSlotCount,feedInitialReviewCount: feedInitialReviewCount,builderPreviewReviewPadTarget: builderPreviewReviewPadTarget,loadPlaceReviews: loadPlaceReviews,flushHomepagePickerMounts: flushHomepagePickerMounts,initShowcaseNav: initPreviewShowcase,openReviewsDrawer: openReviewsDrawer,closeReviewsDrawer: closeReviewsDrawer,closeScopedReviewsDrawer: closeScopedReviewsDrawer,closeAllBuilderOverlayLayers: closeAllBuilderOverlayLayers,resetBuilderPageScrollLock: resetBuilderPageScrollLock,patchGoogleLogoWrapStylesInPreview: patchGoogleLogoWrapStylesInPreview,patchGoogleColoredWordInPreview: patchGoogleColoredWordInPreview,patchGoogleLogoStyleInPreview: patchGoogleLogoStyleInPreview,patchGoogleLogoChromeInPreview: patchGoogleLogoChromeInPreview,patchBadgeChromeInPreview: patchBadgeChromeInPreview,patchPillStickerChromeInPreview: patchPillStickerChromeInPreview,patchIntrinsicAlignmentInPreview: patchIntrinsicAlignmentInPreview,patchContentAlignmentInPreview: patchContentAlignmentInPreview,patchFeedHeaderInPreview: patchFeedHeaderInPreview,patchFeedWidgetTitleInPreview: patchFeedWidgetTitleInPreview,patchFeedReviewsFooterInPreview: patchFeedReviewsFooterInPreview,patchOgRibbonFooterInPreview: patchOgRibbonFooterInPreview,patchCardStarsInPreview: patchCardStarsInPreview,patchShowcaseChromeInPreview: patchShowcaseChromeInPreview,patchFlyoutChromeInPreview: patchFlyoutChromeInPreview,patchSpacingInPreview: patchSpacingInPreview,patchTypographyInPreview: patchTypographyInPreview,patchGoogleTracerWidthInPreview: patchGoogleTracerWidthInPreview,patchPlacementInPreview: patchPlacementInPreview,applyBuilderPreviewHostWidth: applyBuilderPreviewHostWidth,patchWidgetShellBorderInPreview: patchWidgetShellBorderInPreview,patchIntrinsicShellShadowInPreview: patchIntrinsicShellShadowInPreview,patchBadgeLogoStackAlignInPreview: patchBadgeLogoStackAlignInPreview,patchFeedCardBackgroundInPreview: patchFeedCardBackgroundInPreview,patchAppearanceBackgroundInPreview: patchAppearanceBackgroundInPreview,patchRibbonHeaderAvatarSizeInPreview: patchRibbonHeaderAvatarSizeInPreview,patchBadgeAvatarSizeInPreview: patchBadgeAvatarSizeInPreview,placementShellStyle: widgetPlacementShellStyle,patchCustomCssInPreview: patchCustomCssInPreview,applyThemeChrome: applyThemeChrome,syncBuilderFlyoutDrawer: syncBuilderFlyoutDrawer,builderPreviewFilledClass: builderPreviewFilledClassDefault,ensureBuilderPreviewFullyVisible: ensureBuilderPreviewFullyVisible,resetBuilderCanvasScroll: resetBuilderCanvasScroll,isWbFlyoutPanelActive: isWbFlyoutPanelActive,showMoreReviews: showMoreReviews,openReviewPhotoLightbox: openReviewPhotoLightbox,closeReviewPhotoLightbox: closeReviewPhotoLightbox,applySelectiveDemoReviewText: applySelectiveDemoReviewText,passesPreviewReviewFilters: passesPreviewReviewFilters,reviewsForPreview: reviewsForPreview,};(function publishGrwPreviewRuntime(runtime){
-var root=(typeof globalThis !=='undefined')? globalThis
-:(typeof window !=='undefined')? window
-:(typeof self !=='undefined')? self
-: this;if(!root || !runtime || typeof runtime.locationLabel !=='function'){
-return;}
-try {
-Object.defineProperty(root,'GrwPreview',{
-configurable: true,enumerable: true,writable: true,value: runtime,});} catch(err){
-try { root.GrwPreview=runtime;} catch(err2){}
-}
-if(root.GrwPreview !==runtime){
-try { delete root.GrwPreview;} catch(err3){}
-try { root.GrwPreview=runtime;} catch(err4){}
-}
-try {
-if(typeof window !=='undefined'){
-window.GrwPreview=runtime;}
-} catch(err5){}
-var assigned=root.GrwPreview===runtime && typeof root.GrwPreview.locationLabel==='function';var doc=(root.document && root.document.documentElement)? root.document
-:((typeof document !=='undefined')? document : null);if(assigned && doc && doc.documentElement && typeof doc.documentElement.setAttribute==='function'){
-L.attribute(doc.documentElement,'data-grw-preview-ready','1',null);} else if(doc && doc.documentElement && typeof doc.documentElement.removeAttribute==='function'){
-doc.documentElement.removeAttribute('data-grw-preview-ready');}
-}).call((typeof globalThis !=='undefined')? globalThis : this,previewRuntimeApi);})();try {
-if(typeof globalThis !=='undefined' && globalThis.GrwPreview && typeof window !=='undefined' && window.GrwPreview !==globalThis.GrwPreview){
-window.GrwPreview=globalThis.GrwPreview;}
-} catch(e){  }
-try {
-if(typeof window.__grwFlushPreviewReady==='function'){
-window.__grwFlushPreviewReady();}
-} catch(e){  }
+    if (typeof window.__grwFlushPreviewReady === 'function') {
+        window.__grwFlushPreviewReady();
+    }
+} catch (e) {  }

@@ -23,7 +23,7 @@
         border: 'Widget Border',
         widget_padding: 'Widget Padding',
         spacing: 'Spacing',
-        filters: 'Sorting & Filters',
+        filters: 'Filters',
         display: 'Display Options',
         ai: 'AI Review Summary',
         ai_enable: 'AI Review Summary',
@@ -48,8 +48,10 @@
         header_stars: 'Rating Stars',
         card_stars: 'Card Stars',
         review_cards: 'Review Cards',
-        curation: 'Review Curation',
-        limits: 'Display Limit',
+        card_reviewer_name: 'Reviewer Name',
+        card_review_date: 'Review Date',
+        curation: 'Content',
+        limits: 'Display limits',
         placement: 'Placement',
         display_mode: 'Display Mode',
         float_position: 'Screen Position',
@@ -111,16 +113,33 @@
             .replace(/"/g, '&quot;');
     }
 
+    var placementKeys = ['widget_display_mode', 'widget_float_position', 'widget_float_offsets', 'widget_device_visibility'];
+
     // Older service responses may still group schema in Settings or omit Language.
     function ensureLanguageSeoTabs(editor) {
         var cfg = window.grwiCustomize || {};
         editor = editor || {};
         var builder = editor.builder = editor.builder || {};
-        var fields = builder.fields = Array.isArray(builder.fields) ? builder.fields : [];
-        fields.forEach(function(field){
-            if (['settings','options'].indexOf(field.section)>=0 && field.key!=='enable_json_ld') {
-                var style=['widget_align','widget_width_mode','widget_width_custom','badge_alignment','pill_alignment','widget_outer_spacing'].indexOf(field.key)>=0;
-                field.section=style?'style':'layout';if(style)field.group='layout_spacing';
+        // Older editor responses include the web-only CSS field on every layout.
+        var fields = builder.fields = (Array.isArray(builder.fields) ? builder.fields : []).filter(function (field) {
+            return field.key !== 'custom_css' && field.group !== 'custom_css';
+        });
+        var panelMode = fieldByKey(fields, 'flyout_max_reviews_mode');
+        if (panelMode && !fieldByKey(fields, 'flyout_max_reviews')) {
+            fields.push({ key: 'flyout_max_reviews', type: 'number', section: 'panel', group: 'panel_layout',
+                label: 'Number of reviews', min: 1, max: 500, layouts: panelMode.layouts,
+                locked: panelMode.locked, upgrade_feature: panelMode.upgrade_feature,
+                show_when: { flyout_max_reviews_mode: 'custom' } });
+        }
+        // Mirror GRWI_Customize::language_seo_tabs for refreshed and cached layouts.
+        var spacingKeys = ['widget_align', 'widget_width_mode', 'widget_width_custom', 'badge_alignment', 'pill_alignment', 'widget_outer_spacing'];
+        fields.forEach(function (field) {
+            var placement = placementKeys.indexOf(field.key) >= 0;
+            if (placement || spacingKeys.indexOf(field.key) >= 0) {
+                field.section = 'style';
+                field.group = placement ? 'placement' : 'layout_spacing';
+            } else if ((field.section === 'settings' || field.section === 'options') && field.key !== 'enable_json_ld') {
+                field.section = 'layout';
             }
         });
         var seoField = fields.find(function (field) { return field.key === 'enable_json_ld'; });
@@ -672,6 +691,11 @@
         return false;
     }
 
+    function supportsFloatingLayout(builder, layout) {
+        var layouts = builder && builder.floating_layouts;
+        return Array.isArray(layouts) ? layouts.indexOf(layout) >= 0 : !isFeedLayoutKey(layout);
+    }
+
     function fieldVisible(field, config, layout) {
         if (field.key === 'widget_align') {
             if (!widgetAlignmentShouldShow(layout, config || {})) {
@@ -684,7 +708,7 @@
             }
         }
         // Saved *_card_alignment still applies in preview/embed; hide the control.
-        if (/_card_alignment$/.test(String(field.key || ''))) {
+        if (field.key !== 'flyout_card_alignment' && /_card_alignment$/.test(String(field.key || ''))) {
             return false;
         }
         if (!fieldLayoutsAllow(field, layout)) {
@@ -724,13 +748,9 @@
             return true;
         }
         var keys = Object.keys(field.show_when);
-        var floatingLayouts = (readEditor().builder && readEditor().builder.floating_layouts) || [];
-        var layoutSupportsFloating = floatingLayouts.length
-            ? floatingLayouts.indexOf(layout) >= 0
-            : !isFeedLayoutKey(layout);
         for (var j = 0; j < keys.length; j++) {
             var key = keys[j];
-            if (key === 'widget_display_mode' && !layoutSupportsFloating) {
+            if (key === 'widget_display_mode' && !supportsFloatingLayout(editor.builder, layout)) {
                 continue;
             }
             if (String(config[key]) !== String(field.show_when[key])) {
@@ -1031,12 +1051,99 @@
         return chrome;
     }
 
-    function renderFeatureGroupHeader(title, options) {
+    // Same glyphs and tile proportions as the web builder's accordion navigation.
+    var ACCORDION_ICONS = {
+        language: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c2.5 2.5 3.75 5.5 3.75 9S14.5 18.5 12 21C9.5 18.5 8.25 15.5 8.25 12S9.5 5.5 12 3Z',
+        photo: 'M3 4h18v16H3ZM3 16l5-5 4 4 3-3 6 6M16 8h.01',
+        verified: 'm12 2 3 2 3.5.5.5 3.5 2 3-2 3-.5 3.5-3.5.5-3 2-3-2-3.5-.5L4 15l-2-3 2-3 .5-3.5L8 4ZM8 12l3 3 5-6',
+        shadow: 'M4 3h12v12H4ZM19 7h2v14H8v-3',
+        google: 'M20 11.5h-8v3.25h4.6C15.9 17 14.2 18 12 18a6 6 0 1 1 4.1-10.4l2.4-2.4A9.4 9.4 0 1 0 21.4 12c0-.2 0-.4-.1-.5Z',
+        people: 'M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 21v-2a7 7 0 0 1 14 0v2M4 5a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6',
+        business: 'M4 21V3h12v18M2 21h20M8 7h4M8 11h4M8 15h4M16 11h4v10',
+        calendar: 'M4 5h16v16H4ZM8 3v4M16 3v4M4 10h16M8 14h2M14 14h2M8 18h2',
+        corners: 'M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4',
+        button: 'M5 6h14a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM8 12h8m-3-3 3 3-3 3',
+        appearance: 'M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z',
+        layout: 'M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z',
+        spacing: 'M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15',
+        elements: 'M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.01M3.75 12h.01M3.75 17.25h.01',
+        animation: 'M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z',
+        sparkles: 'M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z',
+        header: 'M3 8.25V18a2.25 2.25 0 0 0 2.25 2.25h13.5A2.25 2.25 0 0 0 21 18V8.25m-18 0V6a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 6v2.25m-18 0h18',
+        footer: 'M3 15.75V6a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 6v9.75m-18 0V18a2.25 2.25 0 0 0 2.25 2.25h13.5A2.25 2.25 0 0 0 21 18v-2.25m-18 0h18',
+        cards: 'M6 6.878V6a2.25 2.25 0 0 1 2.25-2.25h7.5A2.25 2.25 0 0 1 18 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 0 0 4.5 9v.878m13.5-3A2.25 2.25 0 0 1 19.5 9v.878m0 0a2.246 2.246 0 0 0-.75-.128H5.25c-.263 0-.515.045-.75.128m15 0A2.25 2.25 0 0 1 21 12v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6c0-.98.626-1.813 1.5-2.122',
+        panel: 'M3.75 6A2.25 2.25 0 0 1 6 3.75h12A2.25 2.25 0 0 1 20.25 6v12A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V6ZM14.25 3.75v16.5',
+        star: 'M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.563.563 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z',
+        chat: 'M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z',
+        link: 'M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244',
+        arrows: 'M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5',
+        code: 'M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5',
+        tag: 'M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3ZM6 6h.008v.008H6V6Z',
+        search: 'm21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z',
+        funnel: 'M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z',
+        sort: 'M3 4.5h14.25M3 9h9.75M3 13.5h9.75m4.5-4.5v12m0 0-3.75-3.75M17.25 21 21 17.25',
+        document: 'M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z',
+        hash: 'M5.25 8.25h15m-16.5 7.5h15m-1.8-13.5-3.9 19.5m-2.1-19.5-3.9 19.5',
+        eye: 'M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+        pin: 'M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z',
+        font: 'M5 19.5 12 4.5l7 15M7.8 14h8.4',
+        pencil: 'm16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10',
+    };
+
+    var ACCORDION_ICON_NAMES = {
+        placement: 'pin', layout_spacing: 'spacing', typography: 'font', widget: 'appearance',
+        language: 'language', json_ld: 'code', limits: 'hash', filters: 'funnel', display: 'eye',
+        sorting: 'sort', curation: 'document', filter_rating: 'star', filter_keywords: 'tag', filter_reviewers: 'people',
+        reviewer_avatars: 'people', review_photos: 'photo', photo_filtering: 'funnel',
+        element_order: 'arrows', widget_border: 'corners', widget_shadow: 'shadow',
+        customize_header: 'header', header_container: 'spacing', header_widget_title: 'font',
+        header_business_name: 'business', header_mosaic_badge: 'verified', header_ribbon_excerpt: 'chat',
+        header_ribbon_toggle: 'button', feed_display: 'cards', card_layout: 'spacing',
+        navigation: 'arrows', nav_style: 'arrows', pagination: 'arrows', feed_footer_button: 'footer',
+        footer_behaviour: 'arrows', footer_arrangement: 'arrows', footer_typography: 'font',
+        footer: 'footer',
+        review_request: 'pencil', title: 'font', rating: 'tag', rating_score: 'hash',
+        review_count: 'hash', header_review_count: 'hash', header_rating_score: 'hash',
+        ai: 'sparkles', ai_style: 'layout', ai_elements: 'elements', ai_animation: 'animation',
+        ai_preview: 'sparkles', ai_language: 'language', panel_show: 'panel', panel_style: 'appearance',
+        panel_layout: 'panel', panel_header: 'star', panel_content: 'chat', panel_buttons: 'link',
+        panel_review_date: 'calendar', panel_view_on_google: 'link', panel_rating_summary: 'star',
+        panel_address: 'pin', 'WordPress Shortcode': 'tag', 'HTML Embed': 'code',
+    };
+
+    function accordionIconHtml(groupKey, title) {
+        var name = ACCORDION_ICON_NAMES[groupKey] || ACCORDION_ICON_NAMES[title];
+        if (!name) {
+            var rules = [
+                [/typography|font|title|heading/, 'font'], [/spacing|padding|width|size/, 'spacing'],
+                [/background|colour|appearance|color|theme|chrome/, 'appearance'], [/logo/, 'google'],
+                [/avatar|reviewer|author/, 'people'], [/photo/, 'photo'], [/verified/, 'verified'],
+                [/business/, 'business'], [/date/, 'calendar'], [/button/, 'button'], [/star/, 'star'],
+                [/count|score/, 'hash'], [/label|tag/, 'tag'], [/language/, 'language'],
+                [/order|alignment|behaviour|position/, 'arrows'], [/link|read_more/, 'link'],
+                [/ai|summary/, 'sparkles'], [/text|body|content/, 'document'], [/panel/, 'panel'],
+            ];
+            var match = rules.find(function (rule) { return rule[0].test(String(groupKey || title).toLowerCase()); });
+            name = match ? match[1] : 'layout';
+        }
+        return '<span class="grw-accordion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" ' +
+            'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="' + ACCORDION_ICONS[name] + '"/></svg></span>';
+    }
+
+    function renderElementRow(title, groupKey, options, nested) {
+        if (!options || !options.switchHtml) return '';
+        return '<div class="grw-element-row' + (nested ? ' grw-element-row--nested' : '') +
+            '" data-grwi-accordion-key="' + escHtml(groupKey) + '">' +
+            renderFeatureGroupHeader(title, options, groupKey) + '</div>';
+    }
+
+    function renderFeatureGroupHeader(title, options, groupKey) {
         options = options || {};
         var showLock = !!options.locked || !!options.premiumPreview;
         var html = '<span class="grw-collapse__label">';
-        if (options.iconHtml) html += options.iconHtml;
-        html += '<span class="grw-collapse__title">' + escHtml(String(title).replace(/(^|[\s/&—-])([a-z])/g, function (_, prefix, letter) { return prefix + letter.toUpperCase(); })) + '</span>';
+        html += options.iconHtml || accordionIconHtml(groupKey, title);
+        html += '<span class="grw-collapse__title">' + escHtml(/^(limits|filter_rating|filter_reviewers)$/.test(groupKey) ? title : String(title).replace(/(^|[\s/&—-])([a-z])/g, function (_, prefix, letter) { return prefix + letter.toUpperCase(); })) + '</span>';
         if (showLock || options.requirementTag) {
             html += options.pill
                 ? '<span class="grw-collapse__pill grw-plan-badge grw-plan-badge--compact' +
@@ -1062,6 +1169,10 @@
             });
         }
         html += '</span>';
+        if (options.switchHtml) {
+            // A summary accepts phrasing content. Keep the switch's label, IDs and sync inputs intact.
+            html += options.switchHtml.replace(/^<div /, '<span ').replace(/<\/div>$/, '</span>');
+        }
         return html;
     }
 
@@ -1227,6 +1338,7 @@
         if (!node || !node.closest) {
             return false;
         }
+        if (node.closest('.grw-switch')) return true;
         if (node.closest('summary.grw-collapse__summary')) {
             return false;
         }
@@ -1253,7 +1365,7 @@
 
     function renderFeatureGroup(title, bodyHtml, attrs, groupKey, options) {
         if (!bodyHtml) {
-            return '';
+            return renderElementRow(title, groupKey, options, false);
         }
         options = options || {};
         attrs = applyPreservedAccordionOpen(attrs, groupKey, title);
@@ -1276,7 +1388,7 @@
             (attrs || '') + '>' +
             '<summary class="grw-collapse__summary" aria-expanded="' + (isOpen ? 'true' : 'false') +
             '" aria-controls="' + bodyId + '">' +
-            renderFeatureGroupHeader(title, options) +
+            renderFeatureGroupHeader(title, options, groupKey) +
             '</summary>' +
             '<div class="grw-collapse__body" id="' + bodyId + '">' + bodyHtml + '</div></details>';
         if (groupKey) {
@@ -1304,7 +1416,7 @@
     function renderNestedGroups(items, wrapOptions) {
         var html = '';
         (items || []).forEach(function (item) {
-            if (!item || !item.html) {
+            if (!item || (!item.html && !(item.options && item.options.switchHtml))) {
                 return;
             }
             html += renderFeatureChildAccordion(
@@ -1359,7 +1471,7 @@
 
     function renderFeatureChildAccordion(title, bodyHtml, attrs, groupKey, options) {
         if (!bodyHtml) {
-            return '';
+            return renderElementRow(title, groupKey, options, true);
         }
         options = options || {};
         var nestedKey = groupKey || ('nested:' + String(title || '').trim());
@@ -1377,7 +1489,7 @@
             escHtml(nestedKey) + '"' + (attrs || '') + '>' +
             '<summary class="grw-collapse__summary" aria-expanded="' + (isOpen ? 'true' : 'false') +
             '" aria-controls="' + id + '-panel">' +
-            renderFeatureGroupHeader(title, options) +
+            renderFeatureGroupHeader(title, options, groupKey) +
             '</summary>' +
             '<div class="grw-collapse__body" id="' + id + '-panel">' + bodyHtml + '</div></details>';
     }
@@ -1409,6 +1521,43 @@
             return optionLabelForValue(preset.options, config ? config.font_family_preset : undefined) || '';
         }
         return '';
+    }
+
+    // PHP_INT_MAX denotes an unlimited plan, never a review count. Custom
+    // values use the same 1–500 range as the WordPress save schema.
+    function validReviewLimit(value) {
+        var count = Number(value);
+        return Number.isInteger(count) && count >= 1 && count <= 500 ? count : null;
+    }
+
+    function defaultReviewLimit(editor, layout) {
+        var size = /^(?:feed_)?(?:classic_)?(?:grid|masonry)$/.test(layout) ? 12 : 10;
+        var limits = editor.limits || {};
+        var cfg = window.grwiCustomize || {};
+        var catalog = editor.preview_first_catalog || cfg.previewFirstCatalog || {};
+        var caps = catalog.max_reviews || {};
+        var cap = validReviewLimit(limits.max_reviews_shown) || validReviewLimit(limits.max_reviews_display)
+            || validReviewLimit(caps.entitled) || 500;
+        if (catalog.account_linked === false || catalog.account_linked === 0 ||
+            cfg.isLinked === false || cfg.isLinked === 0 || cfg.isLinked === '0' || cfg.isLinked === '') {
+            cap = Math.min(cap, validReviewLimit(caps.unlinked) || 5);
+        }
+        return Math.min(size, cap);
+    }
+
+    function normalizeReviewLimit(editor, isNew) {
+        var config = editor.config;
+        if (!config) return;
+        var layout = (editor.builder || {}).layout || editor.layout || 'badge_card';
+        var count = validReviewLimit(config.max_reviews);
+        var fallback = defaultReviewLimit(editor, layout);
+        if (isNew || !count) {
+            config.max_reviews = fallback;
+            if (isNew || config.max_reviews_mode !== 'max') config.max_reviews_mode = 'custom';
+        } else if (config.max_reviews_mode !== 'max') {
+            config.max_reviews_mode = 'custom';
+        }
+        if (Number(config.flyout_max_reviews) > 500) config.flyout_max_reviews = fallback;
     }
 
     function displayLimitSummaryLabel(field, config) {
@@ -1566,7 +1715,7 @@
             var summary = event.target && event.target.closest
                 ? event.target.closest('summary.grw-collapse__summary')
                 : null;
-            if (summary) {
+            if (summary && !event.target.closest('.grw-switch')) {
                 event.preventDefault();
                 event.stopPropagation();
             }
@@ -2509,23 +2658,12 @@
     }
 
     function floatPositionIconSvg(anchor) {
-        anchor = String(anchor || 'bottom-left').toLowerCase();
-        if (anchor === 'top-left') {
-            return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V8h4M4 12l4.5-4.5"/></svg>';
-        }
-        if (anchor === 'top-center') {
-            return marginDirIconSvg('top');
-        }
-        if (anchor === 'top-right') {
-            return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12V8H8M12 12 7.5 7.5"/></svg>';
-        }
-        if (anchor === 'bottom-left') {
-            return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v4h4M4 4l4.5 4.5"/></svg>';
-        }
-        if (anchor === 'bottom-center') {
-            return marginDirIconSvg('bottom');
-        }
-        return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v4H8M12 4 7.5 8.5"/></svg>';
+        var angles = {
+            'top-left': -45, 'top-center': 0, 'top-right': 45,
+            'bottom-left': -135, 'bottom-center': 180, 'bottom-right': 135,
+        };
+        return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path transform="rotate(' + angles[anchor] + ' 8 8)" d="M8 13V3M4 7l4-4 4 4"/></svg>';
     }
 
     function dropShadowIconSvg() {
@@ -2559,6 +2697,7 @@
     }
 
     function fieldUsesSegmentedControl(field) {
+        if (field && field.key === 'min_rating' && (field.options || []).length === 5) return true;
         if (!field || !Array.isArray(field.options) || field.options.length < 2 || field.options.length > 4) {
             return false;
         }
@@ -2608,12 +2747,39 @@
             '</svg>';
     }
 
+    function widgetThemeIconSvg(value) {
+        if (value === 'light') {
+            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
+                '<circle cx="12" cy="12" r="3.25"></circle>' +
+                '<path d="M12 3.25v1.9M12 18.85v1.9M4.7 4.7l1.35 1.35M17.95 17.95l1.35 1.35M3.25 12h1.9M18.85 12h1.9M4.7 19.3l1.35-1.35M17.95 6.05l1.35-1.35"></path>' +
+                '</svg>';
+        }
+        if (value === 'dark') {
+            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M16.7 14.6A6.35 6.35 0 0 1 9.4 5.15 6.6 6.6 0 1 0 16.7 14.6z"></path>' +
+                '</svg>';
+        }
+        if (value === 'transparent') {
+            return '<svg viewBox="0 0 24 24" fill="none">' +
+                '<rect x="3.5" y="3.5" width="7.4" height="7.4" rx="1.3" fill="currentColor"></rect>' +
+                '<rect x="13.1" y="13.1" width="7.4" height="7.4" rx="1.3" fill="currentColor"></rect>' +
+                '<rect x="13.1" y="3.5" width="7.4" height="7.4" rx="1.3" stroke="currentColor" stroke-width="1.6"></rect>' +
+                '<rect x="3.5" y="13.1" width="7.4" height="7.4" rx="1.3" stroke="currentColor" stroke-width="1.6"></rect>' +
+                '</svg>';
+        }
+        return '';
+    }
+
     function segmentedOptionIconHtml(key, opt) {
         var value = String((opt && opt.value) || '').toLowerCase();
+        if (key === 'theme') {
+            var themeIcon = widgetThemeIconSvg(value);
+            return themeIcon ? '<span class="grw-segmented__icon" aria-hidden="true">' + themeIcon + '</span>' : '';
+        }
         if (opt && opt.icon) {
             return '<span class="grw-segmented__icon" aria-hidden="true">' + opt.icon + '</span>';
         }
-        if (key === 'theme' || key === 'flyout_theme') {
+        if (key === 'flyout_theme') {
             if (value === 'light') {
                 return '<span class="grw-segmented__icon" aria-hidden="true">' + segmentedSunIconSvg() + '</span>';
             }
@@ -2638,7 +2804,7 @@
             cols = 2;
         }
         if (cols > 4) {
-            cols = 4;
+            cols = key === 'min_rating' ? 5 : 4;
         }
         var premiumPreview = !!controlOptions.premiumPreview;
         var disabled = (!!controlOptions.disabled || !!controlOptions.locked) && !premiumPreview;
@@ -2704,7 +2870,21 @@
                 ? 'business'
                 : 'site';
         }
-        return renderSegmentedControl(key, field.label || key, field.options || [], value, {
+        var options = field.options || [];
+        var label = field.label || key;
+        if (key === 'min_rating') {
+            label = 'Minimum stars';
+            value = value || 1;
+            options = [1, 2, 3, 4, 5].map(function (n) { return {value: n, label: String(n)}; });
+        }
+        if (key === 'theme') {
+            label = 'Widget theme';
+            options = options.map(function (option) {
+                return option.value === 'transparent' ? Object.assign({}, option, { label: 'Blend' }) : option;
+            });
+            value = value || 'light';
+        }
+        return renderSegmentedControl(key, label, options, value, {
             id: id,
             omitLabel: !!renderOptions.omitLabel,
             locked: !!field.locked,
@@ -2713,7 +2893,7 @@
             minPlan: minPlan,
             upgradeFeature: field.upgrade_feature,
             hiddenAttrs: hiddenAttrs,
-            columns: field.options ? field.options.length : 2,
+            columns: options.length,
         });
     }
 
@@ -2897,7 +3077,7 @@
         var checked = Object.prototype.hasOwnProperty.call(options, 'checked')
             ? !!options.checked
             : (value === true || value === 1 || value === '1');
-        if (key === 'widget_shadow_enabled' && (value === undefined || value === null || value === '')) {
+        if ((key === 'widget_shadow_enabled' || key === 'slider_footer_show_logo') && (value === undefined || value === null || value === '')) {
             checked = true;
         }
         if (key === 'enable_json_ld' && (value === undefined || value === null || value === '')
@@ -2967,7 +3147,7 @@
     function syncFloatOffsetAxisIcons(position) {
         var axes = floatOffsetAxesForPosition(position || 'bottom-left');
         var sides = [axes.primary, axes.secondary];
-        var $card = $('.grw-card--float-offsets');
+        var $card = $('.grw-float-offsets');
         if (!$card.length) {
             return;
         }
@@ -3183,29 +3363,19 @@
         var key = field.key || 'max_reviews';
         var id = field.id || ('grwi-field-' + key.replace(/[^a-z0-9_-]/gi, '-'));
         var unlimited = !!field.unlimited;
-        var planMax = field.plan_max != null ? parseInt(field.plan_max, 10) : null;
-        var previewMax = field.preview_max != null ? parseInt(field.preview_max, 10) : null;
-        var customMax = unlimited ? null : ((previewMax && !isNaN(previewMax)) ? previewMax : planMax);
+        var planMax = validReviewLimit(field.plan_max);
+        var customMax = validReviewLimit(field.preview_max) || planMax || 500;
+        var fallback = defaultReviewLimit(readEditor() || {}, options.layout);
         var planLocked = !!field.locked && !fieldIsPremiumPreview(field);
         var min = field.min != null ? parseInt(field.min, 10) : 1;
         if (isNaN(min) || min < 1) {
             min = 1;
         }
-        var parsed = parseInt(value, 10);
-        var current = isNaN(parsed) ? (unlimited ? min : (planMax || min)) : parsed;
-        if (current < min) {
-            current = min;
-        }
-        if (!unlimited && customMax != null && current > customMax) {
-            current = customMax;
-        }
-        var overLimit = !unlimited && planMax != null && parsed > planMax && !(previewMax && parsed <= previewMax);
-        if (overLimit) {
-            current = parsed;
-        }
+        var current = validReviewLimit(value) || Math.min(fallback, customMax);
+        var overLimit = !unlimited && current > customMax;
         var html = '';
         if (overLimit) {
-            html += '<p class="grw-field__warn">The saved display limit (' + escHtml(parsed) +
+            html += '<p class="grw-field__warn">The saved display limit (' + escHtml(current) +
                 ') is above the reviews available to this widget' +
                 (planMax != null ? ' (' + escHtml(planMax) + ')' : '') +
                 '. Choose a number up to your plan limit.</p>';
@@ -3213,30 +3383,17 @@
         var modeKey = field.mode_key || 'max_reviews_mode';
         var editorConfig = (options && options.config) || ((readEditor() || {}).config) || {};
         var savedMode = String(editorConfig[modeKey] != null ? editorConfig[modeKey] : '');
-        var mode;
-        if (savedMode === 'custom' || savedMode === 'max') {
-            mode = savedMode;
-        } else if (!overLimit && (unlimited || (planMax != null && current >= planMax))) {
-            mode = 'max';
-        } else {
-            mode = 'custom';
-        }
-        if (overLimit) {
-            mode = 'custom';
-        }
-        var customVal = mode === 'custom' ? current : Math.max(min, (planMax != null && planMax > min ? planMax - 1 : min));
-        if (isNaN(customVal) || customVal < min) {
-            customVal = min;
-        }
+        var mode = savedMode === 'max' && !overLimit ? 'max' : 'custom';
+        var customVal = mode === 'custom' ? current : Math.min(fallback, customMax);
         html += '<div class="grw-review-limit" data-grwi-review-limit="' + escHtml(key) + '" data-grwi-review-limit-plan-max="' +
             (unlimited ? '' : escHtml(planMax || '')) + '" data-grwi-review-limit-preview-max="' +
-            (unlimited || customMax == null ? '' : escHtml(customMax)) + '" data-grwi-review-limit-unlimited="' + (unlimited ? '1' : '0') + '">';
-        html += renderSegmentedControl(modeKey, 'Display limit', [
+            escHtml(customMax) + '" data-grwi-review-limit-unlimited="' + (unlimited ? '1' : '0') + '">';
+        html += renderSegmentedControl(modeKey, options.layout === 'feed_review_ribbon' ? 'Open panel reviews' : 'Max. reviews shown', [
             { value: 'max', label: 'Max' },
             { value: 'custom', label: 'Custom' },
         ], mode, {
             id: id + '-mode',
-            omitLabel: true,
+            omitLabel: false,
             locked: planLocked,
             disabled: planLocked,
             premiumPreview: fieldIsPremiumPreview(field),
@@ -3244,10 +3401,10 @@
                 escHtml(key) + '"',
         });
         html += '<div class="grw-review-limit-custom"' + (mode === 'custom' ? '' : ' hidden') + '>';
-        html += '<label class="grw-field__label" for="' + escHtml(id) + '-custom">Reviews to display</label>';
+        html += '<label class="grw-field__label" for="' + escHtml(id) + '-custom">Number of reviews</label>';
         html += '<input type="number" class="grw-input" data-grwi-review-limit-custom="' + escHtml(key) + '" id="' +
             escHtml(id) + '-custom" min="' + escHtml(min) + '"' +
-            (unlimited || customMax == null ? '' : ' max="' + escHtml(customMax) + '"') +
+            ' max="' + escHtml(customMax) + '"' +
             ' value="' + escHtml(customVal) + '" step="1" inputmode="numeric"' +
             (planLocked ? ' disabled aria-disabled="true"' : '') + ' />';
         html += '</div>';
@@ -3327,6 +3484,7 @@
         }
         if (key === 'review_sort_dir') {
             var sortField = canonicalReviewSortField(config.review_sort, config.review_order, !!(field.options_by_sort && field.options_by_sort.photos));
+            field = Object.assign({}, field, {label: sortField === 'rating' ? 'Rating order' : sortField === 'photos' ? 'Photo order' : 'Date order'});
             var bySort = field.options_by_sort || {};
             if (bySort[sortField]) {
                 field = Object.assign({}, field, { options: bySort[sortField] });
@@ -3369,18 +3527,22 @@
             var min = field.min != null ? field.min : 0;
             var max = field.max != null ? field.max : 100;
             var num = parseInt(value, 10);
-            if (isNaN(num)) {
-                num = min;
+            // Native range inputs cannot represent the layout's automatic size.
+            // Preserve Auto until the user actually moves the slider.
+            var automatic = isNaN(num);
+            if (automatic) {
+                attrs += ' data-grwi-auto-range="1" aria-valuetext="Auto"';
+                num = key === 'google_logo_size' ? 22 : min;
             }
             num = Math.max(min, Math.min(max, num));
             html += '<input type="range" class="grw-range"' + attrs + ' min="' + escHtml(min) + '" max="' + escHtml(max) + '" value="' + escHtml(num) + '" />' +
-                '<output class="grw-range-value" for="' + escHtml(id) + '">' + escHtml(num) + 'px</output>';
+                '<output class="grw-range-value" for="' + escHtml(id) + '">' + (automatic ? 'Auto' : escHtml(num) + 'px') + '</output>';
         } else if (field.type === 'number') {
             html += '<input type="number" class="grw-input"' + attrs + ' value="' + escHtml(value == null ? '' : value) + '"' +
                 (field.min != null ? ' min="' + escHtml(field.min) + '"' : '') +
                 (field.max != null ? ' max="' + escHtml(field.max) + '"' : '') + ' />';
         } else if (field.type === 'review_limit') {
-            html += renderReviewLimitControl(field, value, $.extend({}, options, { config: config }));
+            html += renderReviewLimitControl(field, value, $.extend({}, options, { config: config, layout: layout }));
         } else if (field.type === 'review_limit_mode') {
             return '';
         } else if (field.type === 'color') {
@@ -3451,11 +3613,11 @@
             html += '<input type="hidden"' + attrs + ' value="' + escHtml(value || '') + '" />';
             html += '</div>';
         } else if (field.type === 'float_position') {
-            html += '<div class="grw-float-grid" role="radiogroup" aria-label="' + escHtml(field.label || 'Screen position') + '">';
+            html += '<div class="grw-float-grid" role="group" aria-label="' + escHtml(field.label || 'Screen position') + '">';
             FLOAT_POSITIONS.forEach(function (anchor) {
                 var selected = String(value || 'bottom-left') === anchor;
                 var label = floatPositionLabel(anchor);
-                html += '<button type="button" class="grw-float-chip' + (selected ? ' is-selected' : '') + '" data-float-key="' + escHtml(key) + '" data-float-value="' + escHtml(anchor) + '" aria-label="' + escHtml(label) + '" title="' + escHtml(label) + '"' +
+                html += '<button type="button" class="grw-float-chip' + (selected ? ' is-selected' : '') + '" data-float-key="' + escHtml(key) + '" data-float-value="' + escHtml(anchor) + '" aria-pressed="' + selected + '" aria-label="' + escHtml(label) + '" title="' + escHtml(label) + '"' +
                     (field.locked && !fieldIsPremiumPreview(field) ? ' disabled aria-disabled="true"' : '') + '>' +
                     '<span class="grw-float-chip__icon" aria-hidden="true">' + floatPositionIconSvg(anchor) + '</span>' +
                     '</button>';
@@ -3664,25 +3826,76 @@
         });
     }
 
-    function renderVisibilityToggles(toggles, config, layout) {
-        var html = '';
-        (toggles || []).forEach(function (toggle) {
-            if (toggle.layouts && toggle.layouts.indexOf(layout) < 0) {
-                return;
-            }
-            html += renderField({
-                key: toggle.key,
-                type: 'checkbox',
-                label: toggle.label,
-                hint: toggle.hint,
-                section: 'customize',
-                sync_keys: toggle.sync_keys,
-            }, config, layout, toggle.sync_keys && toggle.sync_keys.length ? {
-                checked: visibilityToggleChecked(toggle, config),
-            } : {});
+    // The service supplies the visibility keys for the current layout family.
+    // Use each switch once, even when an element has no editable styling.
+    function visibilityControls(visibility, config, layout, fields) {
+        var toggles = {};
+        var source = visibility.is_feed
+            ? (visibility.feed_header_elements || []).concat(visibility.feed_card_elements || [])
+            : visibility.toggles || [];
+        source.forEach(function (toggle) {
+            if (toggle.layouts && toggle.layouts.length && toggle.layouts.indexOf(layout) < 0) return;
+            if (['truncate', 'full'].indexOf(config.review_text_mode) >= 0 &&
+                /^(showcase|classic_carousel)_show_read_more$/.test(toggle.key)) return;
+            var element = toggle.element || toggle.key.replace(/^.*?_show_/, '');
+            toggles[element] = toggle;
         });
-        return html ? '<div class="grw-toggle-list">' + html + '</div>' : '';
+
+        function take(element) {
+            var toggle = toggles[element];
+            if (!toggle) return '';
+            delete toggles[element];
+            var original = fieldByKey(fields, toggle.key);
+            var aliases = (toggle.sync_keys || []).slice();
+            // Legacy designs can hide the logo with either flag. The same switch must restore it.
+            if (element === 'google_logo' && aliases.indexOf('google_logo_visible') < 0) {
+                aliases.push('google_logo_visible');
+            }
+            var field = Object.assign({}, original, toggle, {
+                type: 'checkbox', section: 'customize', sync_keys: aliases,
+            });
+            return renderSwitchFieldForField(field, config, layout, {
+                checked: visibilityToggleChecked(field, config), omitHint: true,
+            });
+        }
+
+        function remaining() {
+            return Object.keys(toggles).map(function (element) {
+                var toggle = toggles[element];
+                return renderElementRow(toggle.label, toggle.key, { switchHtml: take(element) }, false);
+            }).join('');
+        }
+        return { take: take, remaining: remaining };
     }
+
+    function renderRequestSection(groups, typography, controls, config, layout, logoBody, lockedChrome) {
+        var fields = groups.review_request || [];
+        function requestFields(keys) {
+            return renderFieldsList(fieldsByKeys(fields, keys), config, layout);
+        }
+        function requestText(title, element) {
+            var key = 'review_request_' + element;
+            var body = requestFields([key]) + renderTypographyRoleBare(typography, key, config, layout);
+            return renderFeatureChildAccordion(title, body, '', key, { switchHtml: controls.take(element) });
+        }
+        var rows = renderFeatureChildAccordion('Element Order', requestFields([
+            'review_request_element_order', 'review_request_element_separators',
+        ]), '', 'request_order');
+        rows += renderFeatureChildAccordion('Google Logo', logoBody, '', 'google_logo', { switchHtml: controls.take('google_logo') });
+        rows += renderFeatureChildAccordion('Avatar Photos', requestFields(['review_request_avatar_count', 'review_request_avatar_size']),
+            '', 'avatars', { switchHtml: controls.take('avatars') });
+        rows += requestText('Source Label', 'kicker');
+        rows += requestText('Heading', 'headline');
+        rows += requestText('Body Text', 'body');
+        var button = requestFields(['review_request_cta', 'review_request_button_size', 'review_request_button_padding_x',
+            'review_request_button_padding_y', 'review_request_button_font_size', 'review_request_button_border_radius']);
+        button += renderFieldsList(groups.feed_review_button, config, layout);
+        rows += renderFeatureChildAccordion('Write A Review Button', button, '', 'request_button', {
+            switchHtml: controls.take('write_review'),
+        });
+        return renderSectionAccordion('Review Request', wrapFeatureChildren(rows), '', 'review_request', lockedChrome);
+    }
+
 
     function spacingSideIdPrefix(elementKey) {
         var map = {
@@ -3929,7 +4142,7 @@
         return html;
     }
 
-    function renderGoogleLogoControls(groups, colors, config, layout, includeVisibleToggle, spacingHtml) {
+    function renderGoogleLogoControls(groups, colors, config, layout, groupOptions, spacingHtml) {
         var logoFields = groups.google_logo || [];
         var typeHtml = renderGoogleLogoKeys(logoFields, colors, config, layout, ['google_logo_style', 'badge_logo_position']);
         var colourHtml = renderGoogleLogoKeys(logoFields, colors, config, layout, ['google_logo_color']);
@@ -3959,7 +4172,7 @@
         };
         var leftoverHtml = '';
         logoFields.forEach(function (field) {
-            if (!field || used[field.key] || (!includeVisibleToggle && field.key === 'google_logo_visible')) {
+            if (!field || used[field.key]) {
                 return;
             }
             leftoverHtml += renderField(field, config, layout);
@@ -3967,31 +4180,15 @@
         if (leftoverHtml) {
             typeHtml += leftoverHtml;
         }
-        if (!includeVisibleToggle) {
+        if (!groupOptions) {
             return typeHtml + colourHtml + sizeHtml + chromeHtml;
         }
-        var parent = renderGoogleLogoKey(logoFields, colors, config, layout, 'google_logo_visible');
-        parent += renderNestedGroups([
+        return renderNestedGroups([
             { title: 'Type', html: typeHtml, key: 'google_logo_type' },
             { title: 'Colours', html: colourHtml, key: 'google_logo_colours' },
             { title: 'Size & Spacing', html: sizeHtml, key: 'google_logo_size_spacing' },
             { title: 'Background & Border', html: chromeHtml, key: 'google_logo_chrome' },
         ]);
-        return parent;
-    }
-
-    function renderShowHeaderCard(visibility, config, layout) {
-        if (!visibility || !visibility.feed_header_master) {
-            return '';
-        }
-        return '<div data-grwi-feed-show-header>' +
-            renderField({
-                key: visibility.feed_header_master,
-                type: 'checkbox',
-                label: 'Show header',
-                section: 'customize',
-            }, config, layout) +
-            '</div>';
     }
 
     function renderTextTypoSpacingGroups(prefix, textHtml, typoHtml, spacingHtml, extraItems) {
@@ -4030,8 +4227,8 @@
         }
         return renderNestedGroups([
             { title: 'Background', html: bgHtml, key: 'widget_background' },
-            { title: 'Border', html: borderHtml, key: 'widget_border' },
-            { title: 'Shadow', html: shadowHtml, key: 'widget_shadow' },
+            { title: 'Border & Corners', html: borderHtml, key: 'widget_border' },
+            { title: 'Shadow', html: '', key: 'widget_shadow', options: { switchHtml: shadowHtml } },
         ]);
     }
 
@@ -4087,15 +4284,72 @@
         bundle=bundle[layout] || bundle;
         var defaults=Object.assign({},(contract.defaults || {})[layout] || {},bundle.light || bundle);
         var next=Object.assign({},current || editor.config || {});
-        (contract.keys || []).forEach(function(key){if(Object.prototype.hasOwnProperty.call(defaults,key))next[key]=defaults[key];});
+        (contract.keys || []).forEach(function (key) {
+            if (key !== 'custom_css' && Object.prototype.hasOwnProperty.call(defaults, key)) next[key] = defaults[key];
+        });
         next.hide_branding=true;next.show_branding=false;
         return next;
     }
 
+    function hydrateReviewDetailConfig(config, layout, editor) {
+        var defaults = (window.GrwiBuilderReset || {}).reviewDetails || {
+            review_date_display_style: 'relative', review_date_calendar_format: 'long',
+            review_date_show_google: null, review_date_google_multicolour: true,
+            review_author_name_format: 'full'
+        };
+        var next = $.extend({}, defaults, config || {});
+        if (next.review_date_show_google === null || next.review_date_show_google === undefined) {
+            var family = layoutFamilyFromLayout(layout, editor || readEditor());
+            var supported = ['list', 'grid', 'masonry', 'carousel', 'showcase', 'classic_carousel'].indexOf(family) >= 0;
+            var legacy = next[family + '_show_google_posted'];
+            if (legacy === null || legacy === undefined) legacy = true;
+            next.review_date_show_google = supported && (legacy === true || legacy === 1 || /^(1|true|on|yes)$/i.test(String(legacy)));
+        }
+        return next;
+    }
+
+    function renderFeedFooter(groups, config, layout, loadMoreFields, lockedChrome) {
+        var fields = (groups.feed_footer_button || []).concat(groups.pagination || []).filter(function (field) {
+            return fieldLayoutsAllow(field, layout);
+        });
+        // Keep the visibility switch outside its dependent controls. Slider footers
+        // have a separate master switch that also governs pagination.
+        function takeSwitch(pattern) {
+            var field = fields.find(function (item) { return pattern.test(item.key); });
+            if (!field) return '';
+            fields = fieldsExceptKeys(fields, [field.key]);
+            var options = { omitHint: true };
+            if (/^slider_/.test(field.key)) options.checked = configFlagTruthy(config, field.key);
+            return renderField(field, config, layout, options);
+        }
+        function row(title, key, pattern, switchHtml, extra) {
+            var selected = fields.filter(function (field) { return pattern.test(field.key); });
+            fields = fields.filter(function (field) { return !pattern.test(field.key); });
+            var content = renderFieldsList(selected.concat(extra || []), config, layout);
+            return renderNestedAccordion(title, content, '', key, { switchHtml: switchHtml });
+        }
+        var master = takeSwitch(/^slider_footer_show$/) || takeSwitch(/_show_view_all$/);
+        var rows = row('Show More Button', 'show_more_button', /^show_more_button_/, takeSwitch(/^show_more_button_enabled$/));
+        rows += row('View All Reviews Button', 'view_all_button', /^(view_all_button_|slider_footer_)/,
+            takeSwitch(/^view_all_button_enabled$/));
+        rows += row('Arrangement & Spacing', 'footer_arrangement', /^footer_buttons_/);
+        rows += row('Pagination', 'pagination', /^slider_pagination_/, takeSwitch(/^slider_pagination_show$/));
+        rows += row('Footer Text', 'ribbon_footer_text', /^(ribbon_footer_text|typo_ribbon_footer_text_)/);
+        rows += row('Close Reviews Link', 'ribbon_footer_link', /^typo_ribbon_footer_link_/);
+        // Older widgets still use shared button behaviour, colour and typography.
+        rows += row('Button Behaviour', 'footer_behaviour', /(_show_view_all$|^feed_review_button_mode$|^feed_footer_button_fixed_hint$)/,
+            '', loadMoreFields);
+        rows += row('Button Appearance', 'footer_appearance', /^feed_footer_button_/);
+        rows += row('Button Typography', 'footer_typography', /^typo_link_/);
+        var body = wrapFeatureChildren(rows) + renderFieldsList(fields, config, layout);
+        return renderSectionAccordion('Footer', body, '', 'feed_footer_button',
+            Object.assign({}, lockedChrome, { switchHtml: master }));
+    }
+
     function renderCustomizeSection(editor) {
         var builder = editor.builder || {};
-        var config = editor.config || {};
         var layout = builder.layout || editor.layout || 'badge_card';
+        var config = hydrateReviewDetailConfig(editor.config, layout, editor);
         var upgradeUrl = editor.upgrade_url || '';
         var canCustomize = !!editor.can_use_builder_customize;
         var section = (builder.sections || []).find(function (s) { return s.id === 'customize'; }) || {};
@@ -4103,7 +4357,10 @@
         var lockedChrome = customizeLockedChrome(customizeLocked);
         var visibility = builder.visibility || {};
         var isFeed = !!visibility.is_feed || isFeedLayoutKey(layout);
-        var groups = groupFields(builder.fields || [], 'customize');
+        var limitKey = extraDisplayLimitKey(layout);
+        var customizeFields = (builder.fields || []).filter(function (field) { return field.key !== limitKey; });
+        var groups = groupFields(customizeFields, 'customize');
+        var reviewGroups = groupFields(builder.fields || [], 'reviews');
         var renderedUpgradeFeatures = {};
         var spacingByParent = spacingElementsByParent(builder.spacing_elements || [], layout);
         var colors = builder.colors || [];
@@ -4111,27 +4368,36 @@
         var accordionHtml = '';
         var upgrade = builder.upgrade || {};
 
-        accordionHtml += renderSectionAccordion('Widget', renderWidgetCustomizeBody(groups, colors, config, layout), '', 'widget', lockedChrome);
+        var controls = visibilityControls(visibility, config, layout, builder.fields || []);
+        var mediaControls = renderReviewPhotosAccordion(editor, reviewGroups, config, layout, upgradeUrl, renderedUpgradeFeatures);
+        var displayControls = renderFieldsHtml(reviewGroups.display || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade, {showLockedControls:true});
+        function child(title, body, key, element) {
+            return renderFeatureChildAccordion(title, body, '', key, { switchHtml: controls.take(element) });
+        }
+        function elementChrome(element) {
+            return Object.assign({}, lockedChrome, { switchHtml: controls.take(element) });
+        }
+
+        accordionHtml += renderSectionAccordion('Widget Appearance', renderWidgetCustomizeBody(groups, colors, config, layout), '', 'widget', lockedChrome);
 
         if (isFeed) {
-            var headerBody = renderShowHeaderCard(visibility, config, layout);
+            var regularHeader = /^feed_(classic_)?(list|grid|carousel|slider|masonry)$/.test(layout);
+            var headerSwitch = regularHeader && visibility.feed_header_master ? renderSwitchFieldForField({
+                key: visibility.feed_header_master, label: layout === 'feed_classic_carousel' ? 'Show badge' : 'Show header',
+            }, config, layout, { checked: configFlagTruthy(config, visibility.feed_header_master) }) : '';
+            var headerTitle = regularHeader ? 'Header' : 'Rating';
+            if (layout === 'feed_review_ribbon') headerTitle = 'Closed Ribbon';
+            if (layout === 'feed_classic_carousel' || layout === 'feed_review_mosaic') headerTitle = 'Badge';
             var headerContainerHtml = renderColorFieldsForCustomizeGroup(colors, 'header', config, layout);
-                (groups.header || []).forEach(function (field) {
-                    if (field.type === 'outer_spacing') {
+            fieldsExceptKeys(groups.header, ['review_ribbon_header_avatar_size', 'review_mosaic_show_score']).forEach(function (field) {
+                if (field.type === 'outer_spacing') {
                     headerContainerHtml += renderOuterSpacingLabeled(field, config, layout, { omitLabel: true });
-                        return;
-                    }
+                    return;
+                }
                 headerContainerHtml += renderField(field, config, layout);
             });
-            var headerChildren = '';
-            headerChildren += renderNestedAccordion('Header Container', headerContainerHtml, '', 'header_container');
-            headerChildren += renderNestedAccordion(
-                'Show / Hide',
-                '<p class="grw-field__hint grw-collapse__lead">Choose which header elements appear, then customise each one below.</p>' +
-                    renderVisibilityToggles(visibility.feed_header_elements, config, layout),
-                '',
-                'header_show_hide'
-            );
+            var headerChildren = child('Show Badge', '', 'header_mosaic_badge', 'score');
+            headerChildren += renderNestedAccordion('Layout & Spacing', headerContainerHtml, '', 'header_container');
 
             var logoHtml = renderGoogleLogoControls(
                 groups,
@@ -4142,61 +4408,68 @@
                 renderSpacingEntry(takeSpacingLabel(spacingByParent, 'google_logo', 'Google Logo'), config, layout) +
                     renderSpacingEntry(takeSpacingLabel(spacingByParent, 'header', 'Google Logo'), config, layout)
             );
-            headerChildren += renderNestedAccordion('Google Logo', logoHtml, '', 'header_google_logo');
+            headerChildren += child('Google Logo', logoHtml, 'header_google_logo', 'google_logo');
+            var ribbonAvatars = renderFieldsList(fieldsByKeys(groups.header, ['review_ribbon_header_avatar_size']), config, layout);
+            headerChildren += child('Avatar Photos', ribbonAvatars, 'header_ribbon_avatars', 'avatars');
 
-                var businessHtml = renderTypographyRoleBare(typography, 'business_name', config, layout);
+            var businessHtml = renderTypographyRoleBare(typography, 'business_name', config, layout);
             businessHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'header', 'Business Name'), config, layout);
-            headerChildren += renderNestedAccordion('Business Name', businessHtml, '', 'header_business_name');
+            headerChildren += child('Business Name', businessHtml, 'header_business_name', 'business_name');
 
-                var titleHtml = renderFieldsHtml(groups.header_title || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
-                titleHtml += renderTypographyRoleBare(typography, 'showcase_title', config, layout);
+            var titleHtml = renderFieldsHtml(groups.header_title || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
+            titleHtml += renderTypographyRoleBare(typography, 'showcase_title', config, layout);
             titleHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'header', 'Widget Title'), config, layout);
-            headerChildren += renderNestedAccordion('Widget Title', titleHtml, '', 'header_widget_title');
+            headerChildren += child('Widget Title', titleHtml, 'header_widget_title', 'title');
 
-                var ratingLabelHtml = renderFieldsHtml(groups.rating || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
-                ratingLabelHtml += renderTypographyRoleBare(typography, 'rating_label', config, layout);
+            var ratingLabelHtml = renderFieldsHtml(groups.rating || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
+            ratingLabelHtml += renderTypographyRoleBare(typography, 'rating_label', config, layout);
             ratingLabelHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'header', 'Rating Label'), config, layout);
             ratingLabelHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'rating', 'Rating Label'), config, layout);
-            headerChildren += renderNestedAccordion('Rating Label', ratingLabelHtml, '', 'header_rating_label');
+            headerChildren += child('Rating Label', ratingLabelHtml, 'header_rating_label', 'rating_label');
 
-                var ratingScoreHtml = renderTypographyRoleBare(typography, 'rating_value', config, layout);
+            var ratingScoreHtml = renderTypographyRoleBare(typography, 'rating_value', config, layout);
             ratingScoreHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'rating_score', 'Rating Score'), config, layout);
-            headerChildren += renderNestedAccordion('Rating Score', ratingScoreHtml, '', 'header_rating_score');
+            headerChildren += child('Rating Score', ratingScoreHtml, 'header_rating_score', 'rating_value');
 
-                var headerStarsHtml = renderSingleColorField(colors, 'header_star_color', config, layout);
-                headerStarsHtml += renderFieldsHtml(groups.header_stars || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
+            var headerStarsHtml = renderSingleColorField(colors, 'header_star_color', config, layout);
+            headerStarsHtml += renderFieldsHtml(groups.header_stars || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
             headerStarsHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'header', 'Rating Stars'), config, layout);
             headerStarsHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'star_rating', 'Star Rating'), config, layout);
-            headerChildren += renderNestedAccordion('Rating Stars', headerStarsHtml, '', 'header_rating_stars');
+            var headerStarSwitch = controls.take('header_stars') || (layout !== 'feed_mini_slider' ? controls.take('stars') : '');
+            headerChildren += renderNestedAccordion('Rating Stars', headerStarsHtml, '', 'header_rating_stars', { switchHtml: headerStarSwitch });
 
-                var reviewCountHtml = renderFieldsHtml(groups.review_count || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
-                reviewCountHtml += renderTypographyRoleBare(typography, 'review_count', config, layout);
-                reviewCountHtml += renderSingleColorField(colors, 'verified_badge_color', config, layout);
+            var reviewCountHtml = renderFieldsHtml(groups.review_count || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
+            reviewCountHtml += renderTypographyRoleBare(typography, 'review_count', config, layout);
+            reviewCountHtml += renderSingleColorField(colors, 'verified_badge_color', config, layout);
             reviewCountHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'header', 'Review Count'), config, layout);
             reviewCountHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'review_count', 'Review Count'), config, layout);
-            headerChildren += renderNestedAccordion('Review Count', reviewCountHtml, '', 'header_review_count');
+            headerChildren += child('Review Count', reviewCountHtml, 'header_review_count', 'review_count');
 
-                var reviewBtnHtml = renderFieldsHtml(
-                    groups.feed_review_button || [],
-                    config,
-                    layout,
-                    upgradeUrl,
-                    renderedUpgradeFeatures,
-                    upgrade
-                );
-                reviewBtnHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'header', 'Review Button'), config, layout);
-            headerChildren += renderNestedAccordion('Review Button', reviewBtnHtml, '', 'header_review_button');
+            var ribbonExcerpt = renderTypographyRoleBare(typography, 'ribbon_closed_text', config, layout) +
+                renderTypographyRoleBare(typography, 'ribbon_closed_meta', config, layout);
+            headerChildren += child('Short Review', ribbonExcerpt, 'header_ribbon_excerpt', 'excerpt');
+            headerChildren += child('Read Reviews Button', '', 'header_ribbon_toggle', 'toggle');
 
-                var leftoverHeader = renderSpacingGroupBodies('header', spacingByParent, config, layout);
-            headerChildren += leftoverHeader.nestedHtml;
-            headerBody += wrapFeatureChildren(headerChildren, {
-                offTooltip: 'Turn on Show header to customise these options.',
+            var reviewButtonFields = (groups.feed_review_button || []).filter(function (field) {
+                return fieldLayoutsAllow(field, layout);
             });
-            headerBody += leftoverHeader.inlineHtml;
-            accordionHtml += renderSectionAccordion('Header', headerBody, '', 'customize_header', lockedChrome);
+            var writeField = reviewButtonFields.find(function (field) { return /_show_write_review$/.test(field.key); });
+            var writeSwitch = writeField ? renderField(writeField, config, layout, { omitHint: true }) : '';
+            var reviewBtnHtml = renderFieldsHtml(
+                reviewButtonFields.filter(function (field) { return field !== writeField; }),
+                config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade
+            );
+            reviewBtnHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'header', 'Review Button'), config, layout);
+            headerChildren += renderNestedAccordion('Review Button', reviewBtnHtml, '', 'header_review_button', { switchHtml: writeSwitch });
+
+            var leftoverHeader = renderSpacingGroupBodies('header', spacingByParent, config, layout);
+            headerChildren += leftoverHeader.nestedHtml;
+            var headerBody = wrapFeatureChildren(headerChildren) + leftoverHeader.inlineHtml;
+            accordionHtml += renderSectionAccordion(headerTitle, headerBody, '', 'customize_header',
+                Object.assign({}, lockedChrome, { switchHtml: headerSwitch }));
 
             var cardLayoutHtml = renderSingleColorField(colors, 'feed_card_bg_color', config, layout);
-            (groups.review_cards || []).forEach(function (field) {
+            fieldsExceptKeys(groups.review_cards, ['mini_slider_read_more_label']).forEach(function (field) {
                 if (field.type === 'outer_spacing') {
                     cardLayoutHtml += renderOuterSpacingLabeled(field, config, layout, { omitLabel: true });
                     return;
@@ -4216,35 +4489,37 @@
                 return true;
             });
             var cardChildren = '';
-            cardChildren += renderNestedAccordion('Card Layout', cardLayoutHtml, '', 'card_layout');
-            cardChildren += renderNestedAccordion(
-                'Show / Hide Elements',
-                renderVisibilityToggles(visibility.feed_card_elements, config, layout),
-                '',
-                'card_show_hide'
-            );
+            cardChildren += renderNestedAccordion('Layout & Spacing', cardLayoutHtml, '', 'card_layout');
 
             var cardStarsHtml = renderSingleColorField(colors, 'card_star_color', config, layout);
             cardStarsHtml += renderFieldsHtml(groups.card_stars || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
             cardStarsHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'review_cards', 'Card Stars'), config, layout);
-            cardChildren += renderNestedAccordion('Card Stars', cardStarsHtml, '', 'card_stars');
+            var cardStarSwitch = controls.take('card_stars') || controls.take('slide_stars') || controls.take('stars');
+            cardChildren += renderNestedAccordion('Card Stars', cardStarsHtml, '', 'card_stars', { switchHtml: cardStarSwitch });
 
-            var reviewTextHtml = renderTypographyRoleBare(typography, 'review_text', config, layout);
+            var reviewTextHtml = renderFieldsHtml(groups.review_card_text_length || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
+            reviewTextHtml += renderTypographyRoleBare(typography, 'review_text', config, layout);
             reviewTextHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'review_cards', 'Review Text'), config, layout);
-            cardChildren += renderNestedAccordion('Review Text', reviewTextHtml, '', 'card_review_text');
+            cardChildren += child('Review Text', reviewTextHtml, 'card_review_text', 'review_text');
 
             var reviewerHtml = renderTypographyRoleBare(typography, 'review_author', config, layout);
             reviewerHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'review_cards', 'Reviewer Name'), config, layout);
-            cardChildren += renderNestedAccordion('Reviewer Name', reviewerHtml, '', 'card_reviewer_name');
+            cardChildren += child('Reviewer Name', reviewerHtml, 'card_reviewer_name', 'author');
 
             var reviewDateHtml = renderTypographyRoleBare(typography, 'review_date', config, layout);
             reviewDateHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'review_cards', 'Review Date'), config, layout);
-            cardChildren += renderNestedAccordion('Review Date', reviewDateHtml, '', 'card_review_date');
+            cardChildren += child('Review Date', reviewDateHtml, 'card_review_date', 'date');
+
+            cardChildren += child('Verified Badge', '', 'card_verified_badge', 'verified_badge');
+            var readMoreLabel = renderFieldsList(fieldsByKeys(groups.review_cards, ['mini_slider_read_more_label']), config, layout);
+            cardChildren += child('Read More Link', readMoreLabel, 'card_read_more', 'read_more');
 
             var leftoverCards = renderSpacingGroupBodies('review_cards', spacingByParent, config, layout);
             cardChildren += leftoverCards.nestedHtml;
+            cardChildren += mediaControls;
+            if (displayControls) cardChildren += renderNestedAccordion('Display options', displayControls, '', 'display');
             var cardsBody = leftoverCards.inlineHtml + wrapFeatureChildren(cardChildren);
-            accordionHtml += renderSectionAccordion('Review Cards', cardsBody, '', 'feed_display', lockedChrome);
+            accordionHtml += renderSectionAccordion(layout === 'feed_review_ribbon' ? 'Open Panel' : 'Review Cards', cardsBody, '', 'feed_display', lockedChrome);
 
             if (layoutHasCarouselNav(layout, builder)) {
                 var navHtml = renderColorFieldsForCustomizeGroup(colors, 'navigation', config, layout);
@@ -4252,87 +4527,64 @@
                 accordionHtml += renderSectionAccordion('Navigation', renderNestedGroups([{ title: 'Navigation Style', html: navHtml, key: 'nav_style' }]), '', 'navigation', lockedChrome);
             }
 
-            var footerFields = groups.feed_footer_button || [];
-            var footerShow = footerFields.filter(function (field) {
-                return field.key === 'slider_footer_show' || /_show_view_all$/.test(String(field.key || ''));
-            });
-            var footerBehaviour = footerFields.filter(function (field) {
-                return field.key === 'feed_review_button_mode' || field.key === 'feed_footer_button_fixed_hint' || field.key === 'slider_footer_label' || field.key === 'slider_footer_action';
-            }).concat(loadMoreFields || []);
-            var footerAppearance = footerFields.filter(function (field) {
-                return field.key === 'feed_footer_button_bg_color' || field.key === 'feed_footer_button_border_color' || field.key === 'slider_footer_show_logo';
-            });
-            var footerTypo = footerFields.filter(function (field) {
-                return String(field.key || '').indexOf('typo_link_') === 0;
-            });
-            var footerUsed = {};
-            footerShow.concat(footerBehaviour, footerAppearance, footerTypo).forEach(function (field) {
-                if (field && field.key) {
-                    footerUsed[field.key] = true;
-                }
-            });
-            var footerLeftover = fieldsExceptKeys(footerFields, Object.keys(footerUsed));
-            var footerBody = renderFieldsHtml(footerShow, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
-            var footerChildren = '';
-            footerChildren += renderNestedAccordion(
-                'Button Behaviour',
-                renderFieldsHtml(footerBehaviour, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade),
-                '',
-                'footer_behaviour'
-            );
-            footerChildren += renderNestedAccordion(
-                'Button Appearance',
-                renderFieldsHtml(footerAppearance, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade),
-                '',
-                'footer_appearance'
-            );
-            footerChildren += renderNestedAccordion(
-                'Button Typography & Spacing',
-                renderFieldsHtml(footerTypo.concat(footerLeftover), config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade),
-                '',
-                'footer_typography'
-            );
-            footerBody += wrapFeatureChildren(footerChildren, {
-                offTooltip: 'Turn on Show footer button to customise these options.',
-            });
-            accordionHtml += renderSectionAccordion('Footer', footerBody, '', 'feed_footer_button', lockedChrome);
+            accordionHtml += renderFeedFooter(groups, config, layout, loadMoreFields, lockedChrome);
         } else {
-            var showHideBody = renderVisibilityToggles(visibility.toggles, config, layout);
-            accordionHtml += renderSectionAccordion('Show / Hide', showHideBody, '', 'customize_visibility', lockedChrome);
+            var request = layout === 'badge_review_request';
+            var orderBody = renderFieldsList(groups.element_order, config, layout);
+            accordionHtml += renderSectionAccordion('Element Order', orderBody, '', 'element_order', lockedChrome);
+            if (!request) {
+                var widgetTitle = renderFieldsList(groups.title, config, layout) +
+                    renderTypographyRoleBare(typography, 'reviews_button_title', config, layout);
+                accordionHtml += renderSectionAccordion('Widget Title', widgetTitle, '', 'title', elementChrome('title'));
+                var avatarBody = renderFieldsList(fieldsExceptKeys(groups.avatars, ['badge_show_avatars']), config, layout);
+                accordionHtml += renderSectionAccordion('Avatar Photos', avatarBody, '', 'avatars', elementChrome('avatars'));
+            }
 
             var logoSpacing = renderSpacingEntry(takeSpacingLabel(spacingByParent, 'google_logo', 'Google Logo'), config, layout);
             var leftoverLogo = renderSpacingGroupBodies('google_logo', spacingByParent, config, layout);
             logoSpacing += leftoverLogo.inlineHtml;
-            var logoBody = renderGoogleLogoControls(groups, colors, config, layout, true, logoSpacing);
+            var logoBody = renderGoogleLogoControls(groups, colors, config, layout, !request, logoSpacing);
             logoBody += leftoverLogo.nestedHtml;
-            accordionHtml += renderSectionAccordion('Google Logo', logoBody, '', 'google_logo', lockedChrome);
+            if (request) {
+                accordionHtml += renderRequestSection(groups, typography, controls, config, layout, logoBody, lockedChrome);
+            } else {
+                accordionHtml += renderSectionAccordion('Google Logo', logoBody, '', 'google_logo', elementChrome('google_logo'));
+            }
+
+            var ratingRows = '';
+            function ratingElement(title, body, key, element) {
+                var options = elementChrome(element);
+                if (request && element === 'rating_label' && !options.switchHtml) {
+                    options.switchHtml = renderFieldsList(fieldsByKeys(groups.footer, ['badge_show_rating_label']), config, layout);
+                }
+                if (request) return renderFeatureChildAccordion(title, body, '', key, { switchHtml: options.switchHtml });
+                return renderSectionAccordion(title, body, '', key, options);
+            }
 
             var ratingText = renderFieldsHtml(groups.rating || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
             var ratingTypo = renderTypographyRoleBare(typography, 'rating_label', config, layout);
             var ratingSpacing = renderSpacingEntry(takeSpacingLabel(spacingByParent, 'rating', 'Rating Label'), config, layout);
             var leftoverRating = renderSpacingGroupBodies('rating', spacingByParent, config, layout);
             ratingSpacing += leftoverRating.inlineHtml;
-            accordionHtml += renderSectionAccordion(
+            ratingRows += ratingElement(
                 'Rating Label',
                 leftoverRating.nestedHtml + renderTextTypoSpacingGroups('rating_label', ratingText, ratingTypo, ratingSpacing),
-                '',
                 'rating',
-                lockedChrome
+                'rating_label'
             );
 
             var scoreTypo = renderTypographyRoleBare(typography, 'rating_value', config, layout);
             var scoreSpacing = renderSpacingEntry(takeSpacingLabel(spacingByParent, 'rating_score', 'Rating Score'), config, layout);
             var leftoverScore = renderSpacingGroupBodies('rating_score', spacingByParent, config, layout);
             scoreSpacing += leftoverScore.inlineHtml;
-            accordionHtml += renderSectionAccordion(
+            ratingRows += ratingElement(
                 'Rating Score',
                 leftoverScore.nestedHtml + renderNestedGroups([
                     { title: 'Typography', html: scoreTypo, key: 'rating_score_typography' },
                     { title: 'Spacing', html: scoreSpacing, key: 'rating_score_spacing' },
                 ]),
-                '',
                 'rating_score',
-                lockedChrome
+                'rating_value'
             );
 
             var starsAppearance = renderSingleColorField(colors, 'star_color', config, layout);
@@ -4340,15 +4592,14 @@
             var starsSpacing = renderSpacingEntry(takeSpacingLabel(spacingByParent, 'star_rating', 'Star Rating'), config, layout);
             var leftoverStars = renderSpacingGroupBodies('star_rating', spacingByParent, config, layout);
             starsSpacing += leftoverStars.inlineHtml;
-            accordionHtml += renderSectionAccordion(
+            ratingRows += ratingElement(
                 'Star Rating',
                 leftoverStars.nestedHtml + renderNestedGroups([
                     { title: 'Appearance', html: starsAppearance, key: 'star_appearance' },
                     { title: 'Spacing', html: starsSpacing, key: 'star_spacing' },
                 ]),
-                '',
                 'star_rating',
-                lockedChrome
+                'stars'
             );
 
             var countText = renderFieldsHtml(groups.review_count || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
@@ -4358,20 +4609,39 @@
             verifiedHtml += renderSpacingEntry(takeSpacingLabel(spacingByParent, 'review_count', 'Verified Badge'), config, layout);
             var leftoverCount = renderSpacingGroupBodies('review_count', spacingByParent, config, layout);
             verifiedHtml += leftoverCount.inlineHtml;
-            accordionHtml += renderSectionAccordion(
+            ratingRows += ratingElement(
                 'Review Count',
                 renderTextTypoSpacingGroups('review_count', countText, countTypo, countSpacing, [
                     { title: 'Verified Badge', html: verifiedHtml, key: 'verified_badge' },
                 ]),
-                '',
                 'review_count',
-                lockedChrome
+                'review_count'
             );
+            accordionHtml += request
+                ? renderSectionAccordion('Footer', wrapFeatureChildren(ratingRows), '', 'footer', lockedChrome)
+                : ratingRows;
+            if (layout === 'badge_pocket_proof') {
+                var textBody = renderFieldsList(groups.review_card_text_length, config, layout) +
+                    renderTypographyRoleBare(typography, 'review_text', config, layout);
+                var authorBody = renderFieldsList(groups.card_reviewer_name, config, layout) +
+                    renderTypographyRoleBare(typography, 'review_author', config, layout);
+                var dateBody = renderFieldsList(groups.card_review_date, config, layout) +
+                    renderTypographyRoleBare(typography, 'review_date', config, layout);
+                var reviewRows = child('Review Text', textBody, 'card_review_text', 'review_text') +
+                    child('Reviewer Name', authorBody, 'card_reviewer_name', 'author') +
+                    child('Review Date', dateBody, 'card_review_date', 'date') +
+                    child('Read More Link', '', 'card_read_more', 'read_more');
+                accordionHtml += renderSectionAccordion('Review Cards', wrapFeatureChildren(reviewRows), '', 'review_cards', lockedChrome);
+            }
         }
 
-        accordionHtml = renderUnrepresentedCustomizeControls(accordionHtml, editor, config, layout, lockedChrome);
-
-        accordionHtml += renderSectionAccordion('Custom CSS', renderFieldsHtml(groups.custom_css || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade), '', 'custom_css', lockedChrome);
+        if (!isFeed) {
+            accordionHtml += mediaControls;
+            if (displayControls) accordionHtml += renderSectionAccordion('Display options', displayControls, '', 'display', lockedChrome);
+        }
+        accordionHtml += controls.remaining();
+        var customizeEditor = Object.assign({}, editor, {builder: Object.assign({}, builder, {fields: customizeFields})});
+        accordionHtml = renderUnrepresentedCustomizeControls(accordionHtml, customizeEditor, config, layout, lockedChrome);
 
         var html = '<div class="grw-style-accordions" data-grwi-section-accordions data-grwi-exclusive-parents="customize">' +
             accordionHtml +
@@ -4529,7 +4799,7 @@
         if (!reviews.length) {
             body += '<div class="grw-callout grw-callout--info"><p>Sync reviews from Google to curate which reviews appear in this widget.</p></div>';
         } else {
-            body += '<p class="grw-field__hint">Toggle reviews on or off. Drag to reorder when sort is set to manual.</p>';
+            body += '<p class="grw-field__label">Synced reviews</p><p class="grw-field__hint">Toggle reviews on or off. Drag to reorder when sort is set to manual.</p>';
             body += '<ul class="grw-review-list" id="grwi-review-list">';
             reviews.forEach(function (review) {
                 var id = review.id || '';
@@ -4544,11 +4814,11 @@
         }
         if (options.asAccordion) {
             return '<div id="grwi-reviews-curator" data-grwi-group="review_curation">' +
-                renderSectionAccordion('Review Curation', body) +
+                renderSectionAccordion(GROUP_LABELS.curation, body, '', 'curation') +
                 '</div>';
         }
         return '<div class="grw-card" id="grwi-reviews-curator" data-grwi-group="review_curation"><div class="grw-card__body">' +
-            renderCardHeading('Review Curation') + body + '</div></div>';
+            renderCardHeading(GROUP_LABELS.curation) + body + '</div></div>';
     }
 
     function withAppendedBody(bodyHtml, options) {
@@ -4735,19 +5005,32 @@
         var groups = groupFields(builder.fields || [], 'style');
         var html = '<div class="grw-style-accordions" data-grwi-style-accordions data-grwi-exclusive-parents="style">';
 
-        var themeBody = '';
-        themeBody += '<p class="grw-field__hint">Basic styling: choose a light, dark, or transparent theme.</p>';
-        themeBody += renderFieldsHtml(groups.theme || [], config, layout, upgradeUrl, renderedUpgradeFeatures, builder.upgrade || {}, {
-            fieldOptions: { omitLabel: true },
+        var themeBody = renderFieldsHtml(groups.theme || [], config, layout, upgradeUrl, renderedUpgradeFeatures, builder.upgrade || {}, {
+            fieldOptions: { omitLabel: true, omitHint: true },
         });
-        var themeField = (groups.theme || []).filter(function (field) { return field.key === 'theme'; })[0]
-            || (groups.theme || [])[0];
-        var themeValue = accordionValueFromField(themeField, config);
-        html += renderSectionAccordion('Basic Appearance', themeBody, ' open', 'theme', themeValue ? {
-            value: themeValue.label,
-            valueKey: themeValue.key,
-        } : {});
+        if (themeBody) {
+            html += '<section class="grw-widget-theme" aria-labelledby="grwi-widget-theme-title">' +
+                '<h3 class="grw-widget-theme__title" id="grwi-widget-theme-title">Widget theme</h3>' +
+                themeBody + '</section>';
+        }
 
+        html += renderGroupCard('layout_spacing', groups.layout_spacing || [], config, layout, upgradeUrl,
+            renderedUpgradeFeatures, builder.upgrade || {}, { asAccordion: true, title: 'Layout & Spacing' });
+        var placementFields = placementKeys.map(function (key) {
+            return fieldByKey(groups.placement, key);
+        }).filter(Boolean);
+        var mode = fieldByKey(placementFields, 'widget_display_mode');
+        if (mode && fieldVisible(mode, config, layout) && supportsFloatingLayout(builder, layout)) {
+            if (config.widget_display_mode !== 'floating' && !mode.hint) {
+                placementFields[0] = Object.assign({}, mode, { hint: 'Choose Floating to set the screen position and device visibility.' });
+            }
+            var placementBody = renderFieldsHtml(placementFields, config, layout, upgradeUrl, renderedUpgradeFeatures,
+                builder.upgrade || {}, { showLockedControls: true, compositeAsInner: true });
+            var display = accordionValueFromField(mode, config);
+            html += renderSectionAccordion('Placement & visibility', placementBody, '', 'placement', display ? {
+                value: display.label, valueKey: display.key,
+            } : {});
+        }
         var typographyBasic = renderFieldsHtml(groups.typography || [], config, layout, upgradeUrl, renderedUpgradeFeatures, builder.upgrade || {});
         var fontFamilyLabel = fontFamilySummaryLabel(config, groups.typography || []);
         html += renderSectionAccordion('Font Family', typographyBasic, '', 'typography', accordionChromeFromOptions({
@@ -5097,28 +5380,6 @@
         }).join('');
     }
 
-    function renderAiSummaryTypographyRow(builder, config, labelFields) {
-        var typoFields = (labelFields || []).filter(function (field) {
-            return String(field.key || '').indexOf('typo_ai_summary_label_') === 0;
-        });
-        if (!typoFields.length) {
-            return '';
-        }
-        var typography = builder.typography || {};
-        var locked = typoFields.some(function (field) { return !!field.locked; });
-        var roleMeta = {
-            role: 'ai_summary_label',
-            label: 'Label Typography',
-            size_key: 'typo_ai_summary_label_size',
-            color_key: 'typo_ai_summary_label_color',
-            weight_key: 'typo_ai_summary_label_weight',
-            locked: locked,
-            upgrade_feature: 'ai_summary',
-        };
-        return renderCardHeading('Label typography') +
-            renderTypographyRoleRow(roleMeta, typography, config, readEditor(), { bare: true });
-    }
-
     function renderAiSummaryFieldsHtml(fields, config, layout, upgradeUrl, renderedUpgradeFeatures, builder) {
         return renderFieldsHtml(fields, config, layout, upgradeUrl, renderedUpgradeFeatures, builder.upgrade || {}, {
             showLockedControls: true,
@@ -5126,237 +5387,279 @@
     }
 
     function renderAiSummarySection(editor, groups, config, layout, upgradeUrl, renderedUpgradeFeatures, builder, aiLocked) {
-        var allAi = [];
-        ['ai_enable', 'ai_style', 'ai_label', 'ai_stars', 'ai_content', 'ai_panel', 'ai'].forEach(function (groupKey) {
-            allAi = allAi.concat(groups[groupKey] || []);
+        var fields = {};
+        (groups.__order || Object.keys(groups)).forEach(function (group) {
+            (groups[group] || []).forEach(function (field) {
+                if (!field || !field.key || fields[field.key]) return;
+                fields[field.key] = aiLocked && !field.locked
+                    ? $.extend({}, field, { locked: true, upgrade_feature: field.upgrade_feature || 'ai_summary' })
+                    : field;
+            });
         });
-        var enableField = allAi.filter(function (field) { return field.key === 'ai_summary_enabled'; })[0];
-        var styleFields = allAi.filter(function (field) {
-            return field.key === 'ai_summary_style' || field.key === 'ai_summary_typing_animation' || field.key === 'ai_summary_picture_animation';
-        });
-        var labelFields = allAi.filter(function (field) {
-            return field.key === 'ai_summary_label' || String(field.key || '').indexOf('typo_ai_summary_label_') === 0;
-        });
-        var starFields = allAi.filter(function (field) {
-            return String(field.key || '').indexOf('ai_summary_star_') === 0;
-        });
+
         var premiumPreview = fieldIsPremiumPreview({ locked: aiLocked, upgrade_feature: 'ai_summary' });
-        var accordionChrome = accordionChromeFromOptions({
-            locked: !!aiLocked && !premiumPreview,
-            premiumPreview: !!premiumPreview,
-            plan: 'business',
-        });
+        var locked = !!aiLocked && !premiumPreview;
+        var masterChrome = accordionChromeFromOptions({ locked: locked, premiumPreview: !!premiumPreview, plan: 'business' });
 
-        var enableHtml = '';
-        if (enableField) {
-            if (aiLocked) {
-                enableField = $.extend({}, enableField, { locked: true, upgrade_feature: 'ai_summary' });
-            }
-            enableHtml = '<div data-grwi-ai-enable-toggle="1">' + renderField(enableField, config, layout) + '</div>';
+        function takeField(key) {
+            var field = fields[key];
+            delete fields[key];
+            return field;
         }
 
-        var styleHtml = '';
-        styleFields.forEach(function (field) {
-            var extra = {};
-            if (field.key === 'ai_summary_typing_animation' || field.key === 'ai_summary_picture_animation') {
-                extra.checked = aiCheckboxDefaultOn(field, config);
-            }
-            styleHtml += renderField(field, config, layout, extra);
-        });
-
-        var labelTextFields = labelFields.filter(function (field) {
-            return String(field.key || '').indexOf('typo_ai_summary_label_') !== 0;
-        });
-        var labelHtml = renderAiSummaryFieldsHtml(labelTextFields, config, layout, upgradeUrl, renderedUpgradeFeatures, builder) +
-            renderAiSummaryTypographyRow(builder, config, labelFields);
-
-        var starHtml = renderAiSummaryFieldsHtml(starFields, config, layout, upgradeUrl, renderedUpgradeFeatures, builder);
-
-        var childHtml = '';
-        childHtml += renderFeatureChildAccordion('Summary Style', styleHtml, '', 'ai_style');
-        childHtml += renderFeatureChildAccordion('Summary Label', labelHtml, '', 'ai_label');
-        childHtml += renderFeatureChildAccordion('Summary Stars', starHtml, '', 'ai_stars');
-
-        var generateHtml = '<p><button type="button" class="button button-secondary" data-grwi-generate-ai-summary' + (aiLocked ? ' disabled' : '') + '>Generate summary</button></p>';
-        var parentBody = enableHtml + generateHtml +
-            wrapFeatureChildren(childHtml, {
-                attrs: ' data-grwi-ai-summary-controls',
-                offTooltip: 'Turn on Show AI summary card to customise these options.',
-            }) +
-            renderAiSummaryHiddenFields(config);
-
-        var accordionHtml = renderFeatureGroup('AI Review Summary', parentBody, '', 'ai', accordionChrome);
-        var controls = '<div class="grw-style-accordions" data-grwi-section-accordions data-grwi-exclusive-parents="ai-summary">' + accordionHtml + '</div>';
-        if (aiLocked && !premiumPreview) {
-            controls = '<div class="grw-customize-panel grw-customize-panel--locked" data-grwi-ai-summary-locked="1" aria-disabled="true">' +
-                controls +
-            '</div>';
+        function renderKeys(keys) {
+            return renderAiSummaryFieldsHtml(keys.map(takeField).filter(Boolean), config, layout, upgradeUrl, renderedUpgradeFeatures, builder);
         }
+
+        function renderToggle(key, label, defaultOn, hint) {
+            var field = takeField(key);
+            if (!field) return '';
+            var value = config[key];
+            var checked = value === undefined || value === null || value === ''
+                ? !!defaultOn
+                : aiCheckboxDefaultOn(field, config);
+            return renderField($.extend({}, field, { label: label, hint: hint || field.hint }), config, layout, { checked: checked });
+        }
+
+        function renderElementTypography(role) {
+            var prefix = 'typo_' + role + '_';
+            var keys = [prefix + 'size', prefix + 'color', prefix + 'weight'];
+            var roleFields = keys.map(function (key) { return fields[key]; });
+            if (!roleFields.every(function (field) { return field && fieldVisible(field, config, layout); })) {
+                return renderKeys(keys);
+            }
+            keys.forEach(takeField);
+            var lockedField = roleFields.find(function (field) { return field.locked; });
+            var roleMeta = {
+                role: role,
+                size_key: keys[0],
+                color_key: keys[1],
+                weight_key: keys[2],
+                locked: !!lockedField,
+                upgrade_feature: lockedField && lockedField.upgrade_feature || 'ai_summary',
+            };
+            return renderTypographyRoleRow(roleMeta, builder.typography || {}, config, editor, { bare: true });
+        }
+
+        function renderElementMargin(role) {
+            var spacing = (builder.spacing_elements || []).find(function (entry) { return entry.element === role; });
+            if (!spacing) return '';
+            return renderElementMarginGrid($.extend({}, spacing, {
+                locked: !premiumPreview && (locked || !!spacing.locked),
+            }), config, layout, { omitLabel: true });
+        }
+
+        function renderElement(title, key, suffix, body) {
+            var switchHtml = renderToggle('ai_summary_show_' + suffix, title, suffix !== 'source' && suffix !== 'update');
+            return renderFeatureChildAccordion(title, body || '', '', key, { switchHtml: switchHtml });
+        }
+
+        var masterSwitch = renderToggle('ai_summary_enabled', 'Show AI summary', false, 'Appears before your customer reviews');
+        var master = renderFeatureGroup('Show AI summary', '', '', 'ai', $.extend({}, masterChrome, { switchHtml: masterSwitch }));
+
+        var elements = renderElement('Card label', 'ai_label', 'label',
+            renderKeys(['ai_summary_label']) + renderElementTypography('ai_summary_label') + renderElementMargin('ai_summary_label'));
+        elements += renderElement('AI icon', 'ai_icon', 'icon',
+            renderKeys(['ai_summary_icon_size', 'ai_summary_icon_color']) + renderElementMargin('ai_summary_icon'));
+        elements += renderElement('AI badge', 'ai_pill', 'pill',
+            renderKeys(['ai_summary_pill_label']) + renderElementTypography('ai_summary_pill') +
+            renderKeys(['ai_summary_pill_bg_color', 'ai_summary_pill_icon_color']) + renderElementMargin('ai_summary_pill'));
+        elements += renderElement('Rating stars', 'ai_stars', 'stars',
+            renderKeys(['ai_summary_star_color', 'ai_summary_star_size_mode', 'ai_summary_star_size_custom', 'ai_summary_star_spacing']) + renderElementMargin('ai_summary_stars'));
+        elements += renderElement('Generated headline', 'ai_headline', 'headline',
+            renderElementTypography('ai_summary_headline') + renderElementMargin('ai_summary_headline'));
+        elements += renderElement('Summary body', 'ai_body', 'body',
+            renderElementTypography('ai_summary_body') + renderElementMargin('ai_summary_body'));
+        elements += renderElement('Key themes', 'ai_themes', 'themes',
+            renderKeys(['ai_summary_themes_label']) + renderElementTypography('ai_summary_themes_label') +
+            renderToggle('ai_summary_show_themes_label', 'Show section heading', false) +
+            renderKeys(['ai_summary_theme_limit', 'ai_summary_theme_bg_color', 'ai_summary_theme_icon_color', 'ai_summary_theme_text_color']) +
+            renderElementMargin('ai_summary_themes'));
+        elements += renderElement('Review source', 'ai_source', 'source');
+        elements += renderElement('Automatic update note', 'ai_update', 'update');
+        elements += renderElement('Read summary button', 'ai_read_more', 'read_more', renderKeys([
+            'ai_summary_read_button_size', 'ai_summary_read_button_padding_x', 'ai_summary_read_button_padding_y',
+            'ai_summary_read_button_font_size', 'ai_summary_read_button_border_radius',
+        ]));
+
+        var animation = renderToggle('ai_summary_typing_animation', 'Text typing animation', true) +
+            renderToggle('ai_summary_picture_animation', 'AI picture animation', true);
+        var language = renderKeys(['ai_summary_language_override']);
+        var appearance = renderKeys([
+            'ai_summary_style', 'ai_summary_length', 'ai_summary_alignment', 'ai_summary_bg_color',
+            'ai_summary_border_color', 'ai_summary_border_width', 'ai_summary_border_radius',
+        ]) + renderKeys(Object.keys(fields));
+
+        var summary = config.ai_summary_style === 'list' ? config.ai_summary_list || config.ai_summary_text : config.ai_summary_text || config.ai_summary_list;
+        var generatedPreview = (aiLocked
+            ? '<p class="grw-field__hint">Preview only. Upgrade to generate and publish AI summaries.</p>'
+            : summary ? '<p class="grw-field__hint">Using the saved summary.</p>' : '') +
+            (summary && !locked ? '<p class="grw-field__hint">' + escHtml(summary) + '</p>' : '') +
+            '<p><button type="button" class="button button-secondary" data-grwi-generate-ai-summary' +
+                (aiLocked ? ' disabled' : '') + '>Generate summary</button></p>';
+
+        var controls = renderFeatureGroup('Card layout & appearance', appearance, '', 'ai_style');
+        controls += renderFeatureGroup('Card elements', wrapFeatureChildren(elements), '', 'ai_elements');
+        controls += renderFeatureGroup('Animation', animation, '', 'ai_animation');
+        controls += renderFeatureGroup('Generated summary preview', generatedPreview, '', 'ai_generated_preview');
+        controls += renderFeatureGroup('Language', language, '', 'ai_language');
 
         return '<div class="grw-ai-summary-stack">' +
-            controls +
-            '</div>' +
-            (aiLocked && !premiumPreview ? renderUpgradeCard(builder.upgrade && builder.upgrade.ai_summary, upgradeUrl, 'ai_summary') : '');
+            '<div data-grwi-ai-enable-toggle="1">' + master + '</div>' +
+            '<div class="grw-style-accordions' + (locked ? ' grw-customize-panel grw-customize-panel--locked' : '') +
+                '" data-grwi-section-accordions data-grwi-exclusive-parents="ai-summary" data-grwi-ai-summary-controls' +
+                (locked ? ' data-grwi-ai-summary-locked="1" aria-disabled="true"' : '') + '>' + controls + '</div>' +
+            renderAiSummaryHiddenFields(config) + '</div>' +
+            (locked ? renderUpgradeCard(builder.upgrade && builder.upgrade.ai_summary, upgradeUrl, 'ai_summary') : '');
+    }
+
+    // Match the web form when a widget predates per-element panel settings.
+    // Resolve on a copy so opening the editor never overwrites an explicit choice.
+    function reviewPanelConfig(config) {
+        var result = Object.assign({}, config);
+        function inherit(key, fallback) {
+            if (result[key] == null || result[key] === '') result[key] = fallback;
+        }
+        inherit('review_panel_mode', 'popup');
+        inherit('flyout_theme', 'light');
+        ['flyout_enabled', 'flyout_show_drawer_title', 'flyout_show_business_name', 'flyout_show_address',
+            'flyout_show_rating_summary', 'flyout_show_author', 'flyout_show_date', 'flyout_show_review_text',
+            'flyout_show_write_review_button', 'show_view_on_google_in_flyout'].forEach(function (key) { inherit(key, true); });
+        ['flyout_show_rating_label', 'flyout_show_header_stars', 'flyout_show_review_count'].forEach(function (key) {
+            inherit(key, liveBoolValue(result.flyout_show_rating_summary));
+        });
+        inherit('flyout_header_alignment', result.review_panel_mode === 'flyout' ? 'left' : 'center');
+        inherit('flyout_card_alignment', 'left');
+        inherit('flyout_ai_summary_alignment', config.ai_summary_alignment || 'left');
+        inherit('flyout_rating_display_mode', config.rating_display_mode || 'auto');
+        inherit('flyout_rating_custom_label', config.rating_custom_label || '');
+        inherit('flyout_review_count_format', config.review_count_format || 'long');
+        inherit('flyout_review_count_label_preset', config.review_count_label_preset || 'reviews_on_google');
+        inherit('flyout_review_count_label_before', config.review_count_label_before || '');
+        inherit('flyout_review_count_label_after', config.review_count_label_after == null ? ' Reviews on Google' : config.review_count_label_after);
+        inherit('flyout_star_size_mode', 'middle');
+        inherit('flyout_max_reviews_mode', config.max_reviews_mode || 'custom');
+        if (!validReviewLimit(result.flyout_max_reviews)) result.flyout_max_reviews = validReviewLimit(config.max_reviews) || 10;
+        return result;
     }
 
     function renderPanelSection(editor, groups, config, layout, upgradeUrl, renderedUpgradeFeatures) {
         var builder = editor.builder || {};
         var upgrade = builder.upgrade || {};
-        var showFields = groups.panel_show || [];
-        var styleFields = groups.panel_style || [];
-        var colorFields = groups.panel_colors || [];
-        var contentFields = groups.panel_content || [];
-        var buttonKeys = {
-            flyout_show_write_review_button: true,
-            show_view_on_google_in_flyout: true,
-        };
-        var appearanceFields = [];
-        var restContent = [];
-        var buttonFields = [];
-        var aiFields = [];
-        var photoFields = [];
-        contentFields.forEach(function (field) {
-            var key = String(field.key || '');
-            if (key === 'flyout_show_ai_summary') {
-                aiFields.push(field);
-                return;
-            }
-            if (key === 'flyout_show_review_photos' || key === 'flyout_review_image_filter') {
-                photoFields.push(field);
-                return;
-            }
-            if (buttonKeys[key]) {
-                buttonFields.push(field);
-                return;
-            }
-            restContent.push(field);
-        });
-
-        var enableField = showFields.filter(function (field) { return field.key === 'flyout_enabled'; })[0];
-        var otherShowFields = showFields.filter(function (field) { return field.key !== 'flyout_enabled'; });
-        var parentOn = !(config.flyout_enabled === false || config.flyout_enabled === 0 || config.flyout_enabled === '0' || config.flyout_enabled === '');
-        var behaviourFields = styleFields.filter(function (field) {
-            return field.key === 'flyout_use_domain_default' || field.key === 'review_panel_mode';
-        });
-        appearanceFields = styleFields.filter(function (field) {
-            return field.key === 'flyout_theme';
-        });
-        var leftoverStyle = styleFields.filter(function (field) {
-            return field.key !== 'flyout_use_domain_default'
-                && field.key !== 'review_panel_mode'
-                && field.key !== 'flyout_theme';
-        });
-
-        var parentBody = '';
-        if (enableField) {
-            parentBody += '<div data-grwi-panel-enable-toggle="1">' + renderField(enableField, config, layout) + '</div>';
-        }
-        parentBody += renderFieldsHtml(otherShowFields, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade, {
-            showLockedControls: true,
-        });
-
-        var children = '';
-        var behaviourHtml = renderFieldsHtml(behaviourFields.concat(leftoverStyle), config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade, {
-            showLockedControls: true,
-        });
-        children += renderFeatureChildAccordion('Panel Behaviour', behaviourHtml, '', 'panel_behaviour');
-        var appearanceHtml = renderFieldsHtml(appearanceFields, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade, {
-            showLockedControls: true,
-        });
-        children += renderFeatureChildAccordion('Basic Appearance', appearanceHtml, '', 'panel_appearance');
-        var colorsHtml = renderFieldsHtml(colorFields, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade, {
-            showLockedControls: true,
-        });
-        var siteGated = !editor.can_use_builder_customize;
-        var typoLocked = !!(builder.typography && builder.typography.roles_locked);
-        var colorsLocked = siteGated || colorFields.some(function (field) { return !!field.locked; });
-        var colorsPreview = colorFields.some(function (field) { return fieldIsPremiumPreview(field); });
-        var contentLocked = siteGated || typoLocked || restContent.some(function (field) { return !!field.locked; });
-        var contentPreview = restContent.some(function (field) { return fieldIsPremiumPreview(field); });
-        var buttonsLocked = siteGated || typoLocked || buttonFields.some(function (field) { return !!field.locked; });
-        var buttonsPreview = buttonFields.some(function (field) { return fieldIsPremiumPreview(field); });
-        if (colorsHtml) {
-            children += renderFeatureChildAccordion('Panel Colours', colorsHtml, '', 'panel_colors', accordionChromeFromOptions({
-                locked: colorsLocked && !colorsPreview,
-                premiumPreview: colorsPreview && colorsLocked,
-                plan: 'site',
-            }));
-        }
-
-        var contentHtml = renderFieldsHtml(restContent, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade, {
-            showLockedControls: true,
-        });
         var typography = builder.typography || {};
-        contentHtml += renderTypographyRoleBare(typography, 'flyout_label', config, layout, { ignoreVisibility: true });
-        contentHtml += renderTypographyRoleBare(typography, 'flyout_heading', config, layout, { ignoreVisibility: true });
-        contentHtml += renderTypographyRoleBare(typography, 'review_text', config, layout, { ignoreVisibility: true });
-        contentHtml += renderTypographyRoleBare(typography, 'review_author', config, layout, { ignoreVisibility: true });
-        contentHtml += renderTypographyRoleBare(typography, 'review_date', config, layout, { ignoreVisibility: true });
-        if (contentHtml) {
-            children += renderFeatureChildAccordion('Panel Content', contentHtml, '', 'panel_content', accordionChromeFromOptions({
-                locked: contentLocked && !contentPreview,
-                premiumPreview: contentPreview && contentLocked,
-                plan: 'site',
-            }));
-        }
+        var fields = (builder.fields || []).filter(function (field) { return field.section === 'panel'; });
+        var siteGated = !editor.can_use_builder_customize;
+        var typographyGated = !!typography.roles_locked;
 
-        var buttonsHtml = renderFieldsHtml(buttonFields, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade, {
-            showLockedControls: true,
-        });
-        buttonsHtml += renderTypographyRoleBare(typography, 'button', config, layout, { ignoreVisibility: true });
-        buttonsHtml += renderTypographyRoleBare(typography, 'link', config, layout, { ignoreVisibility: true });
-        if (buttonsHtml) {
-            children += renderFeatureChildAccordion('Panel Buttons', buttonsHtml, '', 'panel_buttons', accordionChromeFromOptions({
-                locked: buttonsLocked && !buttonsPreview,
-                premiumPreview: buttonsPreview && buttonsLocked,
-                plan: 'site',
-            }));
-        }
-
-        if (aiFields.length) {
-            var aiLocked = aiFields.some(function (field) { return !!field.locked; });
-            var aiPreview = aiFields.some(function (field) { return fieldIsPremiumPreview(field); });
-            var aiHtml = renderFieldsHtml(aiFields, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade, {
+        function fieldsHtml(keys) {
+            return renderFieldsHtml(fieldsByKeys(fields, keys), config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade, {
                 showLockedControls: true,
             });
-            children += renderFeatureChildAccordion('AI Summary', aiHtml, '', 'panel_ai', accordionChromeFromOptions({
-                locked: aiLocked && !aiPreview,
-                premiumPreview: aiPreview && aiLocked,
-                plan: 'business',
+        }
+
+        function typographyHtml(roles) {
+            return (roles || []).map(function (role) {
+                return renderTypographyRoleBare(typography, role, config, layout, { ignoreVisibility: true });
+            }).join('');
+        }
+
+        function planChrome(selectedFields, plan, groupLocked) {
+            var locked = groupLocked || selectedFields.some(function (field) { return !!field.locked; });
+            var preview = locked && selectedFields.some(fieldIsPremiumPreview);
+            return accordionChromeFromOptions({ locked: locked && !preview, premiumPreview: preview, plan: plan });
+        }
+
+        function switchHtml(key, chrome) {
+            var field = fieldByKey(fields, key);
+            if (!field) {
+                return '';
+            }
+            if (chrome && chrome.locked && !field.locked) {
+                field = Object.assign({}, field, { locked: true, min_plan: chrome.plan });
+            }
+            return renderField(field, config, layout, { omitHint: true });
+        }
+
+        function row(title, key, body, switchKey, chrome) {
+            return renderFeatureChildAccordion(title, body, '', key, Object.assign({}, chrome, {
+                switchHtml: switchHtml(switchKey, (chrome && chrome.switchChrome) || chrome),
             }));
         }
 
-        if (photoFields.length) {
-            var photosLocked = photoFields.some(function (field) { return !!field.locked; });
-            var photosPreview = photoFields.some(function (field) { return fieldIsPremiumPreview(field); });
-            var photosHtml = '';
-            photoFields.forEach(function (field) {
-                photosHtml += renderField(
-                    photosLocked && field.show_when ? copyFieldForLockedDisplay(field) : field,
-                    config,
-                    layout
-                );
-            });
-            children += renderFeatureChildAccordion('Review Photos', photosHtml, '', 'panel_photos', accordionChromeFromOptions({
-                locked: photosLocked && !photosPreview,
-                premiumPreview: photosPreview && photosLocked,
-                plan: 'business',
-            }));
+        var showSwitch = switchHtml('flyout_enabled');
+        var html = '';
+        if (showSwitch) {
+            html += '<div data-grwi-group="panel_show" data-grwi-panel-enable-toggle>' +
+                renderFeatureGroup('Show review panel', '', '', 'panel_show', { switchHtml: showSwitch }) + '</div>';
         }
 
-        parentBody += wrapFeatureChildren(children, {
-            attrs: ' data-grwi-panel-controls',
-            offTooltip: parentOn ? '' : 'Turn on Show review panel to customise these options.',
-        });
+        var panels = renderFeatureGroup('Review panel style', fieldsHtml(['flyout_use_domain_default']), '', 'panel_style');
 
-        var parentValue = accordionValueFromField(styleFields.filter(function (field) {
-            return field.key === 'review_panel_mode';
-        })[0], config);
-        var accordionHtml = renderFeatureGroup('Review Panel', parentBody, '', 'panel_show', parentValue ? {
-            value: parentValue.label,
-            valueKey: parentValue.key,
-        } : {});
-        return wrapSectionAccordions(accordionHtml, 'panel');
+        var layoutColors = ['flyout_bg', 'flyout_text', 'flyout_heading', 'flyout_border', 'flyout_muted'];
+        var layoutRows = row('Opening style', 'panel_opening_style', fieldsHtml(['review_panel_mode']));
+        layoutRows += row('Reviews shown', 'panel_reviews_shown', fieldsHtml(['flyout_max_reviews_mode', 'flyout_max_reviews']));
+        layoutRows += row('Alignment', 'panel_alignment', fieldsHtml(['flyout_header_alignment', 'flyout_card_alignment', 'flyout_ai_summary_alignment']));
+        layoutRows += row('Theme', 'panel_theme', fieldsHtml(['flyout_theme']));
+        layoutRows += row('Panel colours', 'panel_colors', fieldsHtml(layoutColors), null,
+            planChrome(fieldsByKeys(fields, layoutColors), 'site', siteGated));
+        panels += renderFeatureGroup('Layout & appearance', wrapFeatureChildren(layoutRows), '', 'panel_layout');
+
+        var headerFields = fieldsByKeys(fields, ['flyout_title', 'flyout_show_drawer_title', 'flyout_show_business_name', 'flyout_show_address',
+            'flyout_show_rating_label', 'flyout_show_header_stars', 'flyout_show_review_count', 'flyout_show_rating_summary']);
+        var headerChrome = planChrome(headerFields, 'site', siteGated || typographyGated);
+        var headerRowOptions = { switchChrome: headerChrome };
+        var headerRows = row('Panel label', 'panel_label', fieldsHtml(['flyout_title']) + typographyHtml(['flyout_label']), 'flyout_show_drawer_title', headerRowOptions);
+        headerRows += row('Business name', 'panel_business_name', typographyHtml(['flyout_heading']), 'flyout_show_business_name', headerRowOptions);
+        headerRows += row('Address / location', 'panel_address', '', 'flyout_show_address', headerRowOptions);
+        headerRows += row('Rating label', 'panel_rating_label', fieldsHtml(['flyout_rating_display_mode', 'flyout_rating_custom_label']) +
+            typographyHtml(['flyout_rating_label']), 'flyout_show_rating_label', headerRowOptions);
+        headerRows += row('Rating stars', 'panel_rating_stars', fieldsHtml(['flyout_star_color', 'flyout_star_size_mode', 'flyout_star_size_custom', 'flyout_star_spacing']),
+            'flyout_show_header_stars', headerRowOptions);
+        headerRows += row('Review count', 'panel_review_count', fieldsHtml(['flyout_review_count_format', 'flyout_review_count_label_preset',
+            'flyout_review_count_label_before', 'flyout_review_count_label_after']) + typographyHtml(['flyout_review_count']), 'flyout_show_review_count', headerRowOptions);
+        // Modern panels use three independent switches. Keep the legacy aggregate for older services.
+        if (fieldByKey(fields, 'flyout_show_rating_label')) {
+            headerRows += '<input type="hidden" data-config-key="flyout_show_rating_summary" value="' + (liveBoolValue(config.flyout_show_rating_summary) ? '1' : '0') + '" />';
+        } else {
+            headerRows += row('Rating summary', 'panel_rating_summary', '', 'flyout_show_rating_summary', headerRowOptions);
+        }
+        panels += renderFeatureGroup('Header & rating', wrapFeatureChildren(headerRows), '', 'panel_header', headerChrome);
+
+        var authorKeys = ['flyout_show_author'];
+        var dateKeys = ['flyout_review_date_display_style', 'flyout_review_date_calendar_format',
+            'flyout_review_date_show_google', 'flyout_review_date_google_multicolour'];
+        var reviewContentGate = siteGated || typographyGated;
+        // Generic review typography belongs to Customize. Duplicating those fields
+        // here makes their labels target the controls on the other tab.
+        var contentRows = row('Reviewer name', 'panel_reviewer_name', '', 'flyout_show_author',
+            planChrome(fieldsByKeys(fields, authorKeys), 'site', reviewContentGate));
+        contentRows += row('Review date', 'panel_review_date', fieldsHtml(dateKeys), 'flyout_show_date',
+            planChrome(fieldsByKeys(fields, dateKeys.concat('flyout_show_date')), 'site', reviewContentGate));
+        contentRows += row('Review text', 'panel_review_text', '', 'flyout_show_review_text',
+            planChrome(fieldsByKeys(fields, ['flyout_show_review_text']), 'site', reviewContentGate));
+        contentRows += row('AI Summary', 'panel_ai', fieldsHtml(['ai_summary_enabled']), 'flyout_show_ai_summary',
+            planChrome(fieldsByKeys(fields, ['flyout_show_ai_summary', 'ai_summary_enabled']), 'business', false));
+
+        var photoFields = fieldsByKeys(fields, ['flyout_show_review_photos', 'flyout_review_image_filter']);
+        var photosLocked = photoFields.some(function (field) { return !!field.locked; });
+        var photoFilter = fieldByKey(photoFields, 'flyout_review_image_filter');
+        var photoBody = photoFilter ? renderField(photosLocked && photoFilter.show_when ? copyFieldForLockedDisplay(photoFilter) : photoFilter, config, layout) : '';
+        contentRows += row('Review photos', 'panel_photos', photoBody, 'flyout_show_review_photos', planChrome(photoFields, 'business', false));
+        panels += renderFeatureGroup('Review content', wrapFeatureChildren(contentRows), '', 'panel_content');
+
+        var writeReviewKeys = ['flyout_button_bg', 'flyout_button_text', 'panel_button_size', 'panel_button_padding_x', 'panel_button_padding_y',
+            'panel_button_font_size', 'panel_button_border_radius', 'typo_flyout_button_size', 'typo_flyout_button_weight', 'typo_flyout_button_color'];
+        var linksGate = siteGated || typographyGated;
+        var buttonRows = row('Write review button', 'panel_write_review', fieldsHtml(writeReviewKeys), 'flyout_show_write_review_button',
+            planChrome(fieldsByKeys(fields, writeReviewKeys.concat('flyout_show_write_review_button')), 'site', linksGate));
+        buttonRows += row('View on Google', 'panel_view_on_google', fieldsHtml(['flyout_link']) + typographyHtml(['flyout_google_link']), 'show_view_on_google_in_flyout',
+            planChrome(fieldsByKeys(fields, ['flyout_link', 'show_view_on_google_in_flyout']), 'site', linksGate));
+        panels += renderFeatureGroup('Buttons & links', wrapFeatureChildren(buttonRows), '', 'panel_buttons');
+
+        if (panels) {
+            html += '<div class="grw-style-accordions grw-panel-controls" data-grwi-panel-controls>' + panels + '</div>';
+        }
+        return wrapSectionAccordions(html, 'panel');
     }
 
     function isReviewerAvatarField(field) {
@@ -5389,7 +5692,8 @@
             renderedUpgradeFeatures[featureKey] = true;
             body += renderUpsellCard(editor, featureKey);
         }
-        return renderSectionAccordion(title, body, '', groupKey, accordionChromeFromOptions({
+        var accordion = isFeedLayoutKey(layout) ? renderFeatureChildAccordion : renderSectionAccordion;
+        return accordion(title, body, '', groupKey, accordionChromeFromOptions({
             locked: locked,
             plan: plan,
         }));
@@ -5422,7 +5726,8 @@
             renderedUpgradeFeatures[featureKey] = true;
             body += renderUpsellCard(editor, featureKey);
         }
-        return renderSectionAccordion(title, body, '', groupKey, accordionChromeFromOptions({
+        var accordion = isFeedLayoutKey(layout) ? renderFeatureChildAccordion : renderSectionAccordion;
+        return accordion(title, body, '', groupKey, accordionChromeFromOptions({
             locked: locked,
             plan: plan,
         }));
@@ -5564,6 +5869,54 @@
         return wrapSectionAccordions(html, 'settings');
     }
 
+    function extraDisplayLimitKey(layout) {
+        if (layout === 'feed_review_ribbon') return 'feed_initial_review_count';
+        if (layout === 'badge_review_request') return 'review_request_avatar_count';
+        if (['badge_avatar', 'badge_inline_reviews', 'badge_micro_strip', 'badge_stacked'].indexOf(layout) >= 0) return 'badge_avatar_count';
+        return '';
+    }
+
+    function renderReviewsSection(editor, groups, config, layout) {
+        var builder = editor.builder || {};
+        var rendered = {};
+        var labels = {review_sort: 'Sort by', filter_keywords: 'Must include', filter_exclude_keywords: 'Must not include'};
+        var fields = (groups.filters || []).map(function (field) {
+            return labels[field.key] ? Object.assign({}, field, {label: labels[field.key]}) : field;
+        });
+        var locked = fields.some(function (field) { return field.locked && field.upgrade_feature === 'filters'; });
+        var chrome = accordionChromeFromOptions({locked: locked, plan: 'site'});
+        function controls(items) {
+            return renderFieldsHtml(items, config, layout, editor.upgrade_url || '', rendered, builder.upgrade || {}, {showLockedControls:true});
+        }
+        var sort = controls(fieldsByKeys(fields, ['review_sort', 'review_sort_dir']));
+        var filters = renderNestedGroups([
+            { title: 'Minimum rating', html: controls(fieldsByKeys(fields, ['min_rating'])), key: 'filter_rating' },
+            { title: 'Keywords', html: controls(fieldsExceptKeys(fields, ['review_sort', 'review_sort_dir', 'min_rating', 'filter_reviewers'])), key: 'filter_keywords' },
+            { title: 'Reviewer names', html: controls(fieldsByKeys(fields, ['filter_reviewers'])), key: 'filter_reviewers' },
+        ]);
+        if (locked && !editorIsPreviewFirst()) {
+            sort += renderUpsellCard(editor, 'filters');
+            filters += renderUpsellCard(editor, 'filters');
+        }
+
+        var extraKey = extraDisplayLimitKey(layout);
+        var extra = extraKey && fieldByKey(builder.fields || [], extraKey);
+        var limits = '';
+        if (extra) {
+            var ribbon = layout === 'feed_review_ribbon';
+            limits += controls([Object.assign({}, extra, {
+                label: ribbon ? 'Closed ribbon reviews' : 'Avatar photos',
+                hint: ribbon ? 'Reviewer avatars and the short snippet on the closed strip.' : 'How many reviewer photos appear on the ' + (layout === 'badge_review_request' ? 'card.' : 'badge.'),
+            })]);
+        }
+        if (layout !== 'badge_review_request') limits += controls(groups.limits || []);
+        return wrapSectionAccordions(
+            renderSectionAccordion('Sorting', sort, '', 'sorting', chrome) +
+            renderReviewCurator(editor, {asAccordion: true}) +
+            renderSectionAccordion(GROUP_LABELS.filters, filters, '', 'filters', chrome) +
+            renderSectionAccordion(GROUP_LABELS.limits, limits, '', 'limits'), 'reviews');
+    }
+
     function renderSectionBody(sectionId, editor) {
         editor = editor || {};
         activeEditorRef = editor;
@@ -5594,6 +5947,8 @@
             );
         }
 
+        if (sectionId === 'reviews' || sectionId === 'panel') normalizeReviewLimit(editor, false);
+
         if (sectionId === 'install') {
             return renderInstall(editor.widget || {}, editor);
         }
@@ -5603,7 +5958,7 @@
         }
 
         if (sectionId === 'style') {
-            return '<div class="grw-panel-accordion-stack">' + renderStyleSection(editor) + renderGroupCard('layout_spacing', (builder.fields || []).filter(function(field){return field.section==='style' && field.group==='layout_spacing';}), config, layout, upgradeUrl, {}, builder.upgrade || {}, {asAccordion:true,title:'Layout & spacing'}) + '<p class="grw-style-customize-hint">Looking for colours, spacing and typography? <button type="button" class="grw-style-customize-hint__link" data-grwi-open-section="customize">Open Customize</button>.</p></div>';
+            return '<div class="grw-panel-accordion-stack">' + renderStyleSection(editor) + '<p class="grw-style-customize-hint">For advanced customisations, <button type="button" class="grw-style-customize-hint__link" data-grwi-open-section="customize">open Customize</button>.</p></div>';
         }
 
         var html = '';
@@ -5629,11 +5984,19 @@
         }
 
         if (sectionId === 'panel') {
+            config = reviewPanelConfig(config);
             return '<div class="grw-panel-accordion-stack">' + renderUnrepresentedCustomizeControls(renderPanelSection(editor, groups, config, layout, upgradeUrl, renderedUpgradeFeatures), editor, config, layout, {}, 'panel') + '</div>';
         }
 
         if (sectionId === 'settings') {
             return renderSettingsSection(editor, groups, config, layout, upgradeUrl, renderedUpgradeFeatures);
+        }
+
+        if (sectionId === 'language') {
+            var language = fieldByKey(builder.fields || [], 'language');
+            if (!language) return '';
+            return renderSectionAccordion('Widget Language', renderField(language, config, layout, { omitLabel: true, omitHint: true }),
+                ' open', 'language');
         }
 
         if (sectionId === 'seo') {
@@ -5644,81 +6007,11 @@
             return renderCustomizeSection(editor);
         }
 
+        if (sectionId === 'reviews') return renderReviewsSection(editor, groups, config, layout);
+
         groupOrder.forEach(function (groupKey) {
-            if (groupKey === 'branding') {
-                return;
-            }
-            if (sectionId === 'reviews' && (groupKey === 'review_photos' || groupKey === 'reviewer_avatars')) {
-                return;
-            }
+            if (groupKey === 'branding') return;
             var cardOptions = groupOptions;
-            if (sectionId === 'reviews' && groupKey === 'filters') {
-                var filterFields = groups[groupKey] || [];
-                var filtersLocked = filterFields.some(function (field) {
-                    return !!field.locked && field.upgrade_feature === 'filters';
-                });
-                var extra = {};
-                if (filtersLocked) {
-                    extra.locked = true;
-                    extra.plan = 'site';
-                } else {
-                    var sortField = filterFields.filter(function (field) {
-                        return field.key === 'review_sort';
-                    })[0];
-                    var sortValue = accordionValueFromField(sortField, config);
-                    if (sortValue) {
-                        extra.value = sortValue.label;
-                        extra.valueKey = sortValue.key;
-                    }
-                }
-                var sortHtml = renderFieldsHtml(fieldsByKeys(filterFields, ['review_sort', 'review_sort_dir']), config, layout, upgradeUrl, renderedUpgradeFeatures, builder.upgrade || {}, {
-                    showLockedControls: true,
-                });
-                var ratingHtml = renderFieldsHtml(fieldsByKeys(filterFields, ['min_rating']), config, layout, upgradeUrl, renderedUpgradeFeatures, builder.upgrade || {}, {
-                    showLockedControls: true,
-                });
-                var keywordHtml = renderFieldsHtml(fieldsByKeys(filterFields, ['filter_keywords', 'filter_exclude_keywords']), config, layout, upgradeUrl, renderedUpgradeFeatures, builder.upgrade || {}, {
-                    showLockedControls: true,
-                });
-                var leftoverFilters = fieldsExceptKeys(filterFields, ['review_sort', 'review_sort_dir', 'min_rating', 'filter_keywords', 'filter_exclude_keywords', 'filter_reviewers']);
-                keywordHtml += renderFieldsHtml(leftoverFilters, config, layout, upgradeUrl, renderedUpgradeFeatures, builder.upgrade || {}, {
-                    showLockedControls: true,
-                });
-                var reviewerHtml = renderFieldsHtml(fieldsByKeys(filterFields, ['filter_reviewers']), config, layout, upgradeUrl, renderedUpgradeFeatures, builder.upgrade || {}, {
-                    showLockedControls: true,
-                });
-                var filterBody = renderNestedGroups([
-                    { title: 'Sort Order', html: sortHtml, key: 'filter_sort' },
-                    { title: 'Rating Filter', html: ratingHtml, key: 'filter_rating' },
-                    { title: 'Keyword Filters', html: keywordHtml, key: 'filter_keywords' },
-                    { title: 'Reviewer Filters', html: reviewerHtml, key: 'filter_reviewers' },
-                ]);
-                if (filtersLocked && !editorIsPreviewFirst()) {
-                    renderedUpgradeFeatures.filters = true;
-                    filterBody += renderUpsellCard(editor, 'filters');
-                }
-                accordionHtml += renderSectionAccordion(
-                    GROUP_LABELS.filters,
-                    filterBody,
-                    '',
-                    'filters',
-                    accordionChromeFromOptions(groupOptions, extra)
-                );
-                return;
-            }
-            if (sectionId === 'reviews' && groupKey === 'limits') {
-                var limitFields = groups[groupKey] || [];
-                var limitField = fieldByKey(limitFields, 'max_reviews') || limitFields[0];
-                var limitBody = renderFieldsHtml(limitFields, config, layout, upgradeUrl, renderedUpgradeFeatures, builder.upgrade || {}, {
-                    showLockedControls: true,
-                });
-                var limitLabel = displayLimitSummaryLabel(limitField, config);
-                accordionHtml += renderSectionAccordion(GROUP_LABELS.limits, limitBody, '', 'limits', accordionChromeFromOptions(groupOptions, {
-                    value: limitLabel,
-                    valueKey: 'max_reviews_summary',
-                }));
-                return;
-            }
             accordionHtml += renderGroupCard(
                 groupKey,
                 groups[groupKey] || [],
@@ -5730,15 +6023,6 @@
                 cardOptions
             );
         });
-
-        if (sectionId === 'reviews') {
-            accordionHtml += renderReviewPhotosAccordion(editor, groups, config, layout, upgradeUrl, renderedUpgradeFeatures);
-            html = wrapSectionAccordions(
-                renderReviewCurator(editor, { asAccordion: true }) + accordionHtml,
-                sectionId
-            );
-            return html;
-        }
 
         if (useAccordions) {
             html += wrapSectionAccordions(accordionHtml, sectionId);
@@ -5989,12 +6273,13 @@
 
         var next = $.extend({}, editor.config || {});
         keys.forEach(function (key) {
-            if (Object.prototype.hasOwnProperty.call(defaults, key)) {
+            if (key !== 'custom_css' && Object.prototype.hasOwnProperty.call(defaults, key)) {
                 next[key] = defaults[key];
             }
         });
         next.layout = layoutKey;
         applyReviewPhotoEntitlementOnLayoutChange(editor, next, layoutKey, defaults);
+        next = hydrateReviewDetailConfig(next, layoutKey, editor);
         editor.config = next;
         return next;
     }
@@ -6118,6 +6403,10 @@
     }
 
     function applyPanelTabLabel() {
+        var $styleDescription = $('#grwi-customize-panels [data-grwi-panel="style"] .grw-panel__subtitle');
+        if ($styleDescription.length && /light or dark theme/i.test($styleDescription.text())) {
+            $styleDescription.text('Choose Light, Dark or Blend, then set the spacing and font.');
+        }
         var title = sectionDisplayTitle({ id: 'panel', title: 'Panel' });
         var $btnLabel = $('#grwi-customize-rail [data-grwi-section="panel"] .grw-customize__rail-label');
         if ($btnLabel.length && ($btnLabel.text().trim() === 'Panel' || $btnLabel.text().trim() === '')) {
@@ -6452,6 +6741,7 @@
 
     window.GrwiBuilder = {
         readEditor: readEditor,
+        supportsFloatingLayout: supportsFloatingLayout,
         ensureLanguageSeoTabs: ensureLanguageSeoTabs,
         renderAllPanels: renderAllPanels,
         renderSectionBody: renderSectionBody,
@@ -6460,6 +6750,9 @@
         layoutPickerDemoConfig: layoutPickerDemoConfig,
         layoutFullDefaultsForEditor: layoutFullDefaultsForEditor,
         resetAppearanceConfig: resetAppearanceConfig,
+        normalizeReviewLimit: normalizeReviewLimit,
+        defaultReviewLimit: defaultReviewLimit,
+        reviewPanelConfig: reviewPanelConfig,
         applyLayoutChange: applyLayoutChange,
         layoutFamilyFromLayout: layoutFamilyFromLayout,
         syncAiSummarySectionModel: syncAiSummarySectionModel,

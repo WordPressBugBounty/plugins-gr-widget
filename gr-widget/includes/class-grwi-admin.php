@@ -8,6 +8,36 @@ defined('ABSPATH') || exit;
 class GRWI_Admin
 {
     /**
+     * Apply the release's gallery defaults only to an exact, older service
+     * preset. A new master, a partial response or a different layout wins.
+     * Work on a copy so this never changes the capability cache or a widget.
+     */
+    public static function layout_preview_demo(?array $demo): ?array
+    {
+        if (empty($demo['configs']) || ! is_array($demo['configs'])) {
+            return $demo;
+        }
+
+        $path = __DIR__ . '/layout-preview-defaults.json';
+        if (! is_readable($path)) {
+            return $demo;
+        }
+        $updates = json_decode((string) file_get_contents($path), true);
+        foreach ((array) $updates as $layout => $update) {
+            $config = $demo['configs'][$layout] ?? null;
+            if (! is_array($config) || ! is_array($update['changes'] ?? null)) {
+                continue;
+            }
+            ksort($config);
+            if (hash('sha256', (string) json_encode($config)) === ($update['from'] ?? null)) {
+                $demo['configs'][$layout] = array_replace($demo['configs'][$layout], $update['changes']);
+            }
+        }
+
+        return $demo;
+    }
+
+    /**
      * @param array<int, mixed> $urls
      * @return array<int, mixed>
      */
@@ -146,7 +176,7 @@ class GRWI_Admin
         $preview_script = GRWI_PLUGIN_URL . 'assets/grw-preview.js';
         wp_enqueue_script('grwi-preview', $preview_script, [], self::asset_version('assets/grw-preview.js'), true);
         $admin_deps[] = 'grwi-preview';
-        wp_enqueue_script('grwi-preview-opts', GRWI_PLUGIN_URL . 'assets/admin-preview-opts.js', ['jquery'], GRWI_VERSION, true);
+        wp_enqueue_script('grwi-preview-opts', GRWI_PLUGIN_URL . 'assets/admin-preview-opts.js', ['jquery'], self::asset_version('assets/admin-preview-opts.js'), true);
         $admin_deps[] = 'grwi-preview-opts';
         wp_enqueue_script('grwi-admin', GRWI_PLUGIN_URL . 'assets/admin.js', $admin_deps, self::asset_version('assets/admin.js'), true);
         wp_enqueue_script('grwi-install-check', GRWI_PLUGIN_URL . 'assets/install-check.js', ['grwi-admin'], self::asset_version('assets/install-check.js'), true);
@@ -156,11 +186,12 @@ class GRWI_Admin
             wp_enqueue_script('grwi-embed', esc_url($embed_script), [], GRWI_VERSION, true);
         }
         wp_localize_script('grwi-admin', 'grwiAdmin', [
+            'pluginUrl' => GRWI_PLUGIN_URL,
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('grwi_admin'),
             'layoutCatalog' => $caps['layout_catalog'] ?? [],
             'layoutSections' => $caps['layout_sections'] ?? [],
-            'layoutPreviewDemo' => $caps['layout_preview_demo'] ?? null,
+            'layoutPreviewDemo' => self::layout_preview_demo($caps['layout_preview_demo'] ?? null),
             'layoutPreviewTheme' => $caps['layout_preview_theme'] ?? 'light',
             'layoutPickerPreviewUrl' => $caps['layout_picker_preview_url'] ?? 'https://grwidget.com/embed/layout-picker',
             'previewScriptUrl' => $preview_script,
@@ -1173,6 +1204,48 @@ class GRWI_Admin
             'customize_url' => $customize_url,
             'reviews_syncing' => ! empty($api_result['reviews_syncing']),
         ];
+    }
+
+    /**
+     * Public directory counts, shared by both prompts. Never infer zero from
+     * an incomplete response or send site identity, account or widget data.
+     *
+     * @return array{installs:int,reviews:int}|null
+     */
+    public static function review_stats(): ?array
+    {
+        $cache_key = 'grwi_directory_review_stats';
+        $cached = get_transient($cache_key);
+        if ($cached !== false) {
+            return is_array($cached) && isset($cached['installs'], $cached['reviews']) ? $cached : null;
+        }
+
+        $query = http_build_query([
+            'action' => 'plugin_information',
+            'request' => [
+                'slug' => 'gr-widget',
+                'fields' => [
+                    'active_installs' => 1, 'rating' => 1,
+                    'sections' => 0, 'reviews' => 0, 'description' => 0,
+                ],
+            ],
+        ], '', '&');
+        $response = wp_safe_remote_get('https://api.wordpress.org/plugins/info/1.2/?' . $query, [
+            'user-agent' => 'GR Widget/' . GRWI_VERSION,
+            'timeout' => 2,
+            'redirection' => 0,
+        ]);
+        $data = wp_remote_retrieve_response_code($response) === 200
+            ? json_decode(wp_remote_retrieve_body($response), true) : null;
+        $stats = [];
+        if (is_array($data) && ($data['slug'] ?? '') === 'gr-widget'
+            && is_int($data['active_installs'] ?? null) && $data['active_installs'] > 0
+            && is_int($data['num_ratings'] ?? null) && $data['num_ratings'] >= 0) {
+            $stats = ['installs' => $data['active_installs'], 'reviews' => $data['num_ratings']];
+        }
+        set_transient($cache_key, $stats, 5 * MINUTE_IN_SECONDS);
+
+        return $stats ?: null;
     }
 
     /**

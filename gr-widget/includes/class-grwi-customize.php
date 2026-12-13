@@ -51,7 +51,9 @@ class GRWI_Customize
     public static function resolve_active_section(string $requested_tab, array $section_ids): string
     {
         $requested_tab = sanitize_key($requested_tab);
-        if (in_array($requested_tab, ['settings','options'], true) && ! in_array('settings', $section_ids, true) && in_array('layout', $section_ids, true)) $requested_tab = 'layout';
+        if (in_array($requested_tab, ['settings', 'options'], true) && ! in_array('settings', $section_ids, true)) {
+            $requested_tab = in_array('style', $section_ids, true) ? 'style' : 'layout';
+        }
         if ($requested_tab === 'options'
             && ! in_array('options', $section_ids, true)
             && in_array('settings', $section_ids, true)
@@ -128,7 +130,7 @@ class GRWI_Customize
             wp_enqueue_style('grwi-widget-mock', $mock_css, [], GRWI_VERSION);
         }
         $deps = ['jquery', 'grwi-preview', 'grwi-customize-builder'];
-        wp_enqueue_script('grwi-preview-opts', GRWI_PLUGIN_URL . 'assets/admin-preview-opts.js', ['jquery'], GRWI_VERSION, true);
+        wp_enqueue_script('grwi-preview-opts', GRWI_PLUGIN_URL . 'assets/admin-preview-opts.js', ['jquery'], self::asset_version('assets/admin-preview-opts.js'), true);
         $builder_ver = self::asset_version('assets/admin-customize-builder.js');
         $customize_ver = self::asset_version('assets/admin-customize.js');
         wp_enqueue_script('grwi-customize-builder', GRWI_PLUGIN_URL . 'assets/admin-customize-builder.js', ['jquery', 'grwi-preview-opts', 'grwi-seo-content', 'grwi-reset-contract'], $builder_ver, true);
@@ -201,7 +203,7 @@ class GRWI_Customize
             'layoutCatalog' => $caps['layout_catalog'] ?? [],
             'layoutSections' => $caps['layout_sections'] ?? [],
             'layoutPreviewTheme' => $caps['layout_preview_theme'] ?? 'light',
-            'layoutPreviewDemo' => $caps['layout_preview_demo'] ?? null,
+            'layoutPreviewDemo' => GRWI_Admin::layout_preview_demo($caps['layout_preview_demo'] ?? null),
             'adminEmail' => (string) wp_get_current_user()->user_email,
             'i18n' => [
                 'saved' => __('Widget styling saved.', 'gr-widget'),
@@ -462,12 +464,16 @@ class GRWI_Customize
         $language = null;
         $seo_locked = true;
         $has_seo_field = false;
+        $placement_keys = ['widget_display_mode', 'widget_float_position', 'widget_float_offsets', 'widget_device_visibility'];
+        $spacing_keys = ['widget_align', 'widget_width_mode', 'widget_width_custom', 'badge_alignment', 'pill_alignment', 'widget_outer_spacing'];
         foreach ($fields as &$field) {
-            if (in_array($field['section'] ?? '', ['settings','options'], true) && ($field['key'] ?? '') !== 'enable_json_ld') {
-                $style_keys = ['widget_align','widget_width_mode','widget_width_custom','badge_alignment','pill_alignment','widget_outer_spacing'];
-                $in_style = in_array($field['key'] ?? '', $style_keys, true);
-                $field['section'] = $in_style ? 'style' : 'layout';
-                if ($in_style) $field['group'] = 'layout_spacing';
+            $key = $field['key'] ?? '';
+            // Cached editor responses may already have moved these controls to Layout.
+            if (in_array($key, $placement_keys, true) || in_array($key, $spacing_keys, true)) {
+                $field['section'] = 'style';
+                $field['group'] = in_array($key, $placement_keys, true) ? 'placement' : 'layout_spacing';
+            } elseif (in_array($field['section'] ?? '', ['settings', 'options'], true) && $key !== 'enable_json_ld') {
+                $field['section'] = 'layout';
             }
             if (($field['key'] ?? '') === 'enable_json_ld') {
                 $field['section'] = 'seo';
@@ -755,6 +761,9 @@ class GRWI_Customize
             wp_send_json_error(['message' => $config->get_error_message()], 422);
         }
 
+        // Ignore CSS from old editor tabs as well as direct WordPress submissions.
+        $preserve_web_css = isset($config['custom_css']) || wp_unslash($_POST['preserve_web_css'] ?? '') === '1';
+        unset($config['custom_css']);
         $payload = ['config' => $config];
         $layout = sanitize_text_field(wp_unslash($_POST['layout'] ?? ''));
         if ($layout !== '') {
@@ -777,6 +786,20 @@ class GRWI_Customize
 
         $client = new GRWI_API_Client();
         $client->ensure_registered(false);
+        // Publication merges with the live widget. Only the service can supply
+        // a different saved draft value, including an intentional removal.
+        if ($preserve_web_css) {
+            $stored = $client->get_widget_editor($embed_key);
+            if (is_wp_error($stored)) {
+                wp_send_json_error(['message' => $client->user_facing_message($stored->get_error_message())], 502);
+            }
+            if (! is_array($stored['config'] ?? null)) {
+                wp_send_json_error(['message' => __('Unexpected API response.', 'gr-widget')], 502);
+            }
+            if (isset($stored['config']['custom_css'])) {
+                $payload['config']['custom_css'] = $stored['config']['custom_css'];
+            }
+        }
         $result = $client->update_widget($embed_key, $payload);
 
         if (is_wp_error($result)) {

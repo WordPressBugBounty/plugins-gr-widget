@@ -37,7 +37,7 @@
         sticker_pill: 'premium_layout_pill'
     };
     var previewDemo = (window.grwiAdmin && grwiAdmin.layoutPreviewDemo) ? grwiAdmin.layoutPreviewDemo : null;
-    var previewTheme = (window.grwiAdmin && grwiAdmin.layoutPreviewTheme) ? grwiAdmin.layoutPreviewTheme : ((previewDemo && previewDemo.preview_theme) ? previewDemo.preview_theme : 'dark');
+    var previewTheme = (window.grwiAdmin && grwiAdmin.layoutPreviewTheme) ? grwiAdmin.layoutPreviewTheme : ((previewDemo && previewDemo.preview_theme) ? previewDemo.preview_theme : 'light');
     var $search = $('#grwi-place-search');
     var $searchWrap = $('#grwi-search-wrap');
     var $results = $('#grwi-place-results');
@@ -170,6 +170,7 @@
                 layout: layout,
                 show_branding: false,
                 layoutPickerPreview: true,
+                builderPreview: true,
                 flyout_enabled: false,
                 review_click_action: 'none'
             });
@@ -182,7 +183,8 @@
     }
 
     function layoutPickerStyleReviews() {
-        return (previewDemo && previewDemo.reviews) ? previewDemo.reviews.slice(0, 6) : [];
+        var rows = (previewDemo && previewDemo.reviews) || [];
+        return window.GrwiPreviewOpts ? GrwiPreviewOpts.sampleReviews(rows) : rows;
     }
 
     function livePreviewReviews() {
@@ -348,6 +350,7 @@
         var hasCachedReviews = Array.isArray(data.reviews) && data.reviews.length > 0;
         var reviews = hasCachedReviews ? data.reviews : [];
         var place = placeFromWidgetPayload(data);
+        GrwiPreviewOpts.watchAvatars(mountEl, reviews);
         prepareSavedWidgetPreviewMount(mountEl, mountEl.getAttribute('data-preview-wrapper-class') || '');
         try {
             GrwPreview.mount(
@@ -360,42 +363,6 @@
                     previewMeta: data.preview_meta || savedWidgetPreviewMeta(),
                     reviews: reviews,
                 })
-            );
-            return true;
-        } catch (err) {
-            return false;
-        }
-    }
-
-    function mountLayoutPickerStylePreview(mountEl, placeInput, layout, extraConfig) {
-        if (!mountEl || !window.GrwPreview || typeof GrwPreview.mount !== 'function') {
-            return false;
-        }
-        if (!window.GrwiPreviewOpts) {
-            return false;
-        }
-        var layoutKey = layout || 'badge_card';
-        var reviews = layoutPickerStyleReviews();
-        var extra = extraConfig || {};
-        var mountReviews = Array.isArray(extra.reviews) && extra.reviews.length
-            ? extra.reviews
-            : reviews;
-        var config = GrwiPreviewOpts.buildLayoutPickerPreviewOpts({
-            layout: layoutKey,
-            theme: extra.theme,
-            previewDemo: previewDemo,
-            extra: extra,
-            reviews: mountReviews,
-            maxReviews: extra.maxReviews != null ? extra.maxReviews : Math.min(mountReviews.length, 6),
-            filledClass: extra.filledClass,
-            presentation: extra.presentation
-        });
-        try {
-            GrwPreview.mount(
-                mountEl,
-                buildPreviewPlace(placeInput || {}, { layoutPickerPreview: true }),
-                layoutKey,
-                config
             );
             return true;
         } catch (err) {
@@ -762,12 +729,18 @@
             try {
                 var previewOpts = $.extend({}, previewConfigForLayout(layout), {
                     reviews: reviews,
-                    maxReviews: Math.min(reviews.length || 1, 6)
+                    maxReviews: useRealReviews ? Math.min(reviews.length || 1, 6) : undefined
                 });
                 if (useRealReviews) {
                     previewOpts.useSyncedReviews = true;
                     delete previewOpts.demoPhotos;
                     delete previewOpts.demo_photos;
+                }
+                if (window.GrwiPreviewOpts) {
+                    if (!useRealReviews) {
+                        previewOpts = GrwiPreviewOpts.buildThumbnail(layout, previewTheme, previewDemo || {}).opts;
+                    }
+                    GrwiPreviewOpts.watchAvatars($target[0], previewOpts.reviews);
                 }
                 GrwPreview.mount(
                     $target[0],
@@ -2828,211 +2801,8 @@
         }
     });
 
-    function layoutCardPresentationFor(layout) {
-        var key = String(layout || '');
-        if (key === 'feed_masonry') {
-            return {
-                preview_variant: 'examples-masonry',
-                masonry_show_all: true
-            };
-        }
-        if (key === 'feed_slider') {
-            return {
-                showcase_rows: 1
-            };
-        }
-        if (key === 'feed_grid') {
-            return {
-                preview_variant: 'examples',
-                showcase_rows: 2,
-                demo_photos: 'selective',
-                max_reviews: 8
-            };
-        }
-        if (key === 'feed_list') {
-            return {
-                max_reviews: 3
-            };
-        }
-        return null;
-    }
-
-    function layoutCardThumbnailReviews(layout, feedReviewCount) {
-        var key = String(layout || '');
-        switch (key) {
-            case 'feed_list': return Math.min(feedReviewCount, 2);
-            case 'feed_grid': return 8;
-            case 'feed_slider': return 8;
-            case 'feed_carousel': return Math.min(feedReviewCount, 4);
-            default: return feedReviewCount;
-        }
-    }
-
-    function layoutCardFeedFitScale(layout) {
-        switch (String(layout || '')) {
-            case 'feed_grid': return 0.88;
-            case 'feed_list': return 0.76;
-            case 'feed_slider': return 0.74;
-            case 'feed_carousel': return 0.88;
-            case 'feed_masonry': return 0.88;
-            default: return 0.88;
-        }
-    }
-
-    function layoutCardRecipeFor(layout) {
-        var key = String(layout || '');
-        var configs = (previewDemo && previewDemo.configs) ? previewDemo.configs : {};
-        var reviews = layoutPickerStyleReviews();
-        var feedReviewCount = reviews.length > 0 ? reviews.length : 6;
-        var cfg = configs[key] || {};
-        var cfgCount = parseInt(cfg.feed_initial_review_count, 10);
-        if (isFinite(cfgCount) && cfgCount > 0) {
-            feedReviewCount = cfgCount;
-        }
-
-        if (key.indexOf('feed_') === 0) {
-            feedReviewCount = layoutCardThumbnailReviews(key, feedReviewCount);
-            // Stage widths are the border box. The query container's content box is
-            // about 44px narrower (shell padding), and masonry packs from the inner
-            // columns element (~80px narrower). Stay above the 880px 2-column breakpoint.
-            // Carousel feed (feed_slider) cards are about 272px wide, so the stage
-            // has to leave room for four of them plus the arrow inset.
-            switch (key) {
-                case 'feed_list': return { mode: 'feed', width: 540, reviews: feedReviewCount };
-                case 'feed_grid': return { mode: 'feed', width: 960, reviews: feedReviewCount };
-                case 'feed_masonry': return { mode: 'feed', width: 1000, reviews: feedReviewCount };
-                case 'feed_carousel': return { mode: 'feed', width: 560, reviews: feedReviewCount };
-                case 'feed_slider': return { mode: 'feed', width: 1400, reviews: feedReviewCount };
-                case 'feed_review_ribbon': return { mode: 'feed', width: 880, reviews: feedReviewCount };
-                case 'feed_mini_slider': return { mode: 'feed', width: 740, reviews: feedReviewCount };
-                case 'feed_reputation_snapshot': return { mode: 'feed', width: 590, reviews: 4 };
-                case 'feed_review_mosaic': return { mode: 'feed', width: 960, reviews: 6 };
-                case 'feed_photo_spotlight': return { mode: 'feed', width: 940, reviews: 3 };
-                case 'feed_classic_carousel': return { mode: 'feed', width: 960, reviews: feedReviewCount };
-                case 'feed_classic_slider': return { mode: 'feed', width: 740, reviews: 6 };
-                case 'feed_classic_list': return { mode: 'feed', width: 740, reviews: 3 };
-                case 'feed_classic_grid': return { mode: 'feed', width: 1090, reviews: 6 };
-                case 'feed_classic_masonry': return { mode: 'feed', width: 1090, reviews: 6 };
-                default: return { mode: 'feed', width: 540, reviews: feedReviewCount };
-            }
-        }
-
-        switch (key) {
-            case 'sticker_light': return { mode: 'container', width: 200 };
-            case 'sticker_bold': return { mode: 'container', width: 200 };
-            case 'sticker_tag': return { mode: 'container', width: 220 };
-            case 'sticker_pill': return { mode: 'container', width: 280 };
-            case 'sticker_ribbon': return { mode: 'container', width: 380 };
-            case 'badge_card': return { mode: 'intrinsic', width: 300 };
-            case 'badge_compact': return { mode: 'intrinsic', width: 340 };
-            case 'badge_inline': return { mode: 'intrinsic', width: 460 };
-            case 'badge_avatar': return { mode: 'intrinsic', width: 380, reviews: 8 };
-            case 'badge_inline_reviews': return { mode: 'intrinsic', width: 420 };
-            case 'badge_essential': return { mode: 'intrinsic', width: 320 };
-            case 'badge_text_rating': return { mode: 'intrinsic', width: 360 };
-            case 'badge_stacked': return { mode: 'intrinsic', width: 280 };
-            case 'badge_micro_strip': return { mode: 'intrinsic', width: 520 };
-            case 'badge_review_request': return { mode: 'container', width: 480, reviews: 4 };
-            default: return { mode: 'intrinsic' };
-        }
-    }
-
-    function layoutCardVisualRoot(target) {
-        return target.querySelector('.grw-sticker-shape')
-            || target.querySelector('.grw-pill-chip')
-            || target.querySelector('.lf-request')
-            || target.querySelector('.og-ribbon')
-            || target.querySelector('.grw-mini-slider')
-            || target.querySelector('.grw-rs-widget')
-            || target.querySelector('.grw-mosaic')
-            || target.querySelector('.og-story')
-            || target.querySelector('.grw-preview-classic-carousel')
-            || target.querySelector('.lf-feed')
-            || target.querySelector('.grw-avatar-proof')
-            || target.querySelector('.grw-badge')
-            || target.querySelector('.grw-mock')
-            || target.firstElementChild
-            || target;
-    }
-
-    function layoutCardMeasureBox(mock) {
-        var boxW = mock.clientWidth;
-        var boxH = mock.clientHeight;
-        if (boxW && boxH) {
-            return { boxW: boxW, boxH: boxH };
-        }
-        var preview = mock.closest('.grw-layout-card__preview');
-        if (preview) {
-            boxW = boxW || preview.clientWidth;
-            boxH = boxH || preview.clientHeight;
-        }
-        return { boxW: boxW, boxH: boxH };
-    }
-
     function layoutCardFit(mock) {
-        var stage = mock.querySelector('[data-grw-layout-stage]');
-        var target = mock.querySelector('[data-grw-layout-target]');
-        if (!stage || !target) {
-            return;
-        }
-        var recipe = mock.__grwLayoutRecipe || { mode: 'intrinsic' };
-
-        stage.style.transform = 'none';
-        var measured = layoutCardMeasureBox(mock);
-        var boxW = measured.boxW;
-        var boxH = measured.boxH;
-        if (!boxW || !boxH) {
-            return;
-        }
-
-        if (recipe.mode === 'feed') {
-            var natW = stage.offsetWidth;
-            var natH = stage.scrollHeight || stage.offsetHeight;
-            if (!natW || !natH) {
-                return;
-            }
-            var layoutKey = mock.getAttribute('data-layout') || '';
-            var fitPad = layoutCardFeedFitScale(layoutKey);
-            var widthScale = (boxW * fitPad) / natW;
-            var heightScale = (boxH * 0.94) / natH;
-            var scale = Math.min(widthScale, heightScale);
-            if (!isFinite(scale) || scale <= 0) {
-                scale = 0.1;
-            }
-            scale = Math.min(scale, 1);
-            // Pixel centering — mock can report 0 width (WP admin / span defaults), so left:50% misses the card.
-            var scaledW = natW * scale;
-            var scaledH = natH * scale;
-            var tx = (boxW - scaledW) / 2;
-            var ty = natH * scale <= boxH ? (boxH - scaledH) / 2 : 0;
-            stage.style.left = '0px';
-            stage.style.top = '0px';
-            stage.style.transformOrigin = '0 0';
-            stage.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + scale + ')';
-            return;
-        }
-
-        var widget = layoutCardVisualRoot(target);
-        var stageRect = stage.getBoundingClientRect();
-        var wRect = widget.getBoundingClientRect();
-        var natW2 = wRect.width;
-        var natH2 = wRect.height;
-        if (!natW2 || !natH2) {
-            return;
-        }
-        var s = Math.min((boxW * 0.94) / natW2, (boxH * 0.9) / natH2);
-        if (!isFinite(s) || s <= 0) {
-            s = 0.1;
-        }
-        s = Math.min(s, 1);
-        var wx = wRect.left - stageRect.left;
-        var wy = wRect.top - stageRect.top;
-        stage.style.left = '0px';
-        stage.style.top = '0px';
-        stage.style.transformOrigin = '0 0';
-        var tx = (boxW / 2) - s * (wx + natW2 / 2);
-        var ty = (boxH / 2) - s * (wy + natH2 / 2);
-        stage.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + s + ')';
+        if (window.GrwiPreviewOpts) GrwiPreviewOpts.fitThumbnail(mock);
     }
 
     function mountSavedDashboardThumbnail(mockEl) {
@@ -3048,7 +2818,7 @@
             if (mockEl.__savedPreviewRequest !== request || !mockEl.isConnected) return;
             var layout=data.layout || mockEl.getAttribute('data-layout');
             mockEl.setAttribute('data-layout',layout);
-            mockEl.__grwLayoutRecipe=layoutCardRecipeFor(layout);
+            mockEl.__grwLayoutRecipe=GrwiPreviewOpts.thumbnailRecipe(layout, previewDemo || {});
             var recipe=mockEl.__grwLayoutRecipe;
             stage.style.width=recipe.width ? recipe.width+'px' : 'max-content';
             target.setAttribute('data-preview-wrapper-class','grw-layout-card__target');
@@ -3070,79 +2840,9 @@
             return false;
         }
 
+        if (!window.GrwiPreviewOpts) return false;
         if (mockEl.closest('.grw-widget-row[data-embed-key]')) return mountSavedDashboardThumbnail(mockEl);
-
-        var layout = mockEl.getAttribute('data-layout') || 'badge_card';
-        var theme = mockEl.getAttribute('data-preview-theme') || previewTheme;
-        var stage = mockEl.querySelector('[data-grw-layout-stage]');
-        var target = mockEl.querySelector('[data-grw-layout-target]');
-        if (!stage || !target) {
-            return false;
-        }
-
-        var recipe = layoutCardRecipeFor(layout);
-        mockEl.__grwLayoutRecipe = recipe;
-
-        // GrwPreview.mount replaces className — keep the target class so admin.css display:block survives.
-        target.setAttribute('data-preview-wrapper-class', 'grw-layout-card__target');
-
-        if (recipe.mode === 'feed' || recipe.mode === 'container') {
-            stage.style.width = recipe.width + 'px';
-        } else {
-            stage.style.width = recipe.width ? (recipe.width + 'px') : 'max-content';
-            stage.style.minWidth = recipe.width ? (recipe.width + 'px') : '';
-        }
-
-        var reviewCount = recipe.reviews || 0;
-        var reviews = (previewDemo && Array.isArray(previewDemo.reviews) && previewDemo.reviews.length)
-            ? previewDemo.reviews
-            : layoutPickerStyleReviews();
-        var mountReviews = reviewCount > 0 ? reviews.slice(0, reviewCount) : reviews.slice(0, 1);
-        var extraConfig = { theme: theme, reviews: mountReviews };
-        /* Dashboard thumbs: Compact Badge keeps the Google tracer (marketing gallery),
-           not the solid #1a73e8 ring that reads as FREE WITH ACCOUNT lock chrome. */
-        if (layout === 'badge_compact') {
-            extraConfig.widget_border_style = 'google_tracer';
-            extraConfig.widget_border_width = '3px';
-        }
-        var presentation = layoutCardPresentationFor(layout);
-        if (presentation) {
-            extraConfig.presentation = presentation;
-        }
-        if (reviewCount > 0) {
-            extraConfig.maxReviews = reviewCount;
-        }
-        if (layout === 'feed_grid' || layout === 'feed_masonry' || layout === 'feed_slider') {
-            extraConfig.feed_columns = 4;
-        }
-        if (recipe.mode === 'feed') {
-            extraConfig.filledClass = 'w-full min-w-0 text-left';
-        } else if (layout === 'badge_review_request') {
-            extraConfig.filledClass = 'w-full min-w-0';
-        } else if (recipe.mode === 'container') {
-            extraConfig.filledClass = 'w-full min-w-0 flex items-center justify-center';
-        } else {
-            extraConfig.filledClass = 'w-max max-w-full inline-block';
-        }
-
-        var ok = mountLayoutPickerStylePreview(target, {}, layout, extraConfig);
-        if (!ok) {
-            return false;
-        }
-
-        mockEl.setAttribute('data-grw-preview-mounted', '1');
-        layoutCardFit(mockEl);
-        requestAnimationFrame(function () {
-            layoutCardFit(mockEl);
-        });
-        target.querySelectorAll('img').forEach(function (img) {
-            if (img.complete) {
-                return;
-            }
-            img.addEventListener('load', function () { layoutCardFit(mockEl); }, { once: true });
-            img.addEventListener('error', function () { layoutCardFit(mockEl); }, { once: true });
-        });
-        return true;
+        return GrwiPreviewOpts.mountThumbnail(mockEl, previewDemo);
     }
 
     function initLayoutCardMockPreviews() {

@@ -236,12 +236,12 @@ final class GRWI_Config
         return $clean;
     }
 
-    /** Remove executable-code controls; custom CSS remains a validated Site+ widget setting. */
+    /** Keep existing web styling for previews, but never offer a CSS editor in WordPress. */
     public static function without_code_controls(array $data): array
     {
         $clean = [];
         foreach ($data as $key => $value) {
-            if (in_array($key, ['custom_js','custom_javascript','custom_php','custom_html'], true) || is_array($value) && in_array($value['key'] ?? '', ['custom_js','custom_javascript','custom_php','custom_html'], true)) {
+            if (in_array($key, ['custom_js','custom_javascript','custom_php','custom_html'], true) || is_array($value) && in_array($value['key'] ?? '', ['custom_css','custom_js','custom_javascript','custom_php','custom_html'], true)) {
                 continue;
             }
             $clean[$key] = is_array($value) ? self::without_code_controls($value) : $value;

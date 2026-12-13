@@ -47,6 +47,7 @@ foreach ($grwi_legacy_options as $grwi_option) {
     delete_option($grwi_option);
 }
 
+delete_transient('grwi_directory_review_stats');
 wp_clear_scheduled_hook('grwi_refresh_capabilities');
 wp_clear_scheduled_hook('grw_refresh_capabilities');
 
