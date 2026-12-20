@@ -1461,40 +1461,77 @@
         previewTimer = window.setTimeout(runScheduledPreview, PREVIEW_THROTTLE_MS - elapsed);
     }
 
-    function loadPreviewData() {
-        if (!embedKey) {
-            return;
-        }
+    var $reviewStatus = $('#grwi-customize-preview-sub');
+    var $reviewAction = $('#grwi-builder-sync-action');
+    var syncPlace = null;
+    var pendingCreation = new URLSearchParams(window.location.search).get('grwi_reviews_pending') === '1';
+    var previewRequests = 0;
 
-        $.post(cfg.ajaxUrl, {
-            action: 'grwi_get_widget_preview',
-            nonce: cfg.nonce,
-            embed_key: embedKey,
-        }).done(function (response) {
-            if (!response || !response.success) {
-                return;
-            }
-            // Review responses may describe the published widget. The editor owns the
-            // current saved draft and any changes made while this request was in flight.
-            previewPayload = $.extend({}, response.data || {}, {
-                layout: currentLayoutKey() || (response.data || {}).layout || 'badge_card',
-                config: $.extend({}, editorConfig),
+    function reviewAction(message, mode) {
+        $reviewStatus.text(message);
+        $reviewAction.prop('hidden', !mode).text(mode === 'retry' ? i18n.retrySync : i18n.checkReviews)
+            .off('click').on('click', function () {
+                $reviewAction.prop('hidden', true);
+                $reviewStatus.text(i18n.syncPending);
+                if (mode === 'preview') loadPreviewData();
+                else reviewObserver.watch(syncPlace, mode);
             });
-            var $sub = $('#grwi-customize-preview-sub');
-            if ($sub.length) {
-                if (previewPayload.has_cached_reviews) {
-                    $sub.text(i18n.previewReady || 'Showing your synced Google reviews.');
-                } else if (previewPayload.placeholder) {
-                    $sub.text(previewPayload.placeholder);
-                }
+    }
+
+    var reviewObserver = window.GrwiReviewSync(cfg, {
+        complete: function () { loadPreviewData(true); },
+        failed: function (data) { reviewAction(data.message || i18n.syncFailed, 'retry'); },
+        paused: function () { reviewAction(i18n.syncPaused, 'observe'); },
+        missing: function () { reviewAction(i18n.syncMissing, 'retry'); },
+        blocked: function (data) { reviewAction(data.message || i18n.syncBlocked, 'observe'); }
+    });
+
+    function updateReviewList(data) {
+        // The widget endpoint applies the site's review allowance. A place status
+        // response may include additional reviews and must not populate the editor.
+        if (!data.has_cached_reviews || !Array.isArray(data.reviews) || !data.reviews.length) return;
+        if (editor.cached_reviews && editor.cached_reviews.length) return;
+        editor.cached_reviews = data.reviews;
+        var target = $('#grwi-reviews-curator');
+        if (!target.length) return;
+        var fresh = $('<div>').html(GrwiBuilder.renderSectionBody('reviews', editor)).find('#grwi-reviews-curator');
+        if (fresh.length) {
+            var expanded = target.find('details').prop('open');
+            target.replaceWith(fresh);
+            if (expanded) fresh.find('details').prop('open', true);
+        }
+    }
+
+    function loadPreviewData(finished) {
+        if (!embedKey) return;
+        var request = ++previewRequests;
+        function unavailable() {
+            if (request === previewRequests) reviewAction(i18n.syncPaused, 'preview');
+        }
+        $.post(cfg.ajaxUrl, {
+            action: 'grwi_get_widget_preview', nonce: cfg.nonce, embed_key: embedKey
+        }).done(function (response) {
+            if (request !== previewRequests) return;
+            if (!response || !response.success || !response.data) return unavailable();
+            var data = response.data;
+            syncPlace = data.place || {};
+            previewPayload = $.extend({}, data, {
+                layout: currentLayoutKey() || data.layout || 'badge_card',
+                config: $.extend({}, editorConfig)
+            });
+            updateReviewList(data);
+            if (!grwiWhenPreviewReady(mountPreview)) mountPreview();
+            if (!dirty && request === 1) baselineSavedConfig();
+            if (!finished && syncPlace.place_id && (!data.has_cached_reviews || pendingCreation)) {
+                pendingCreation = false;
+                reviewAction(data.has_cached_reviews ? i18n.previewReady : i18n.syncPending);
+                reviewObserver.watch(syncPlace, 'observe');
+            } else if (!data.has_cached_reviews && !finished) {
+                reviewAction(i18n.syncPaused, 'preview');
+            } else {
+                reviewAction(data.has_cached_reviews ? i18n.previewReady : i18n.syncEmpty);
             }
-            if (!grwiWhenPreviewReady(mountPreview)) {
-                mountPreview();
-            }
-            if (!dirty) {
-                baselineSavedConfig();
-            }
-        });
+        }).fail(unavailable);
     }
 
     function syncSectionUrl(section, mode) {

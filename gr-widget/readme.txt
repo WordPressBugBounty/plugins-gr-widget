@@ -4,7 +4,7 @@ Tags: google reviews, google reviews widget, google reviews embed, business revi
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.9
+Stable tag: 1.2.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Google reviews widget for WordPress — 21 languages, 34 layouts, shortcode or b
 
 **GR Widget** is a Google reviews embed plugin for WordPress: search for your business in wp-admin, pick a layout, and publish with a shortcode or Gutenberg block. Reviews stay fresh because they sync on the GR Widget platform.
 
-No account is required to get started. Link a free [GRWidget.com](https://grwidget.com) account from **GR Widget → Account** (one click — no API key copy/paste) to unlock **3 widgets**, **22 layouts**, **10 reviews available**, plus the hosted web builder. Paid plans add unlimited widgets. Sync is bi-weekly on Site and daily on Business and Agency.
+No account is required to get started. Link a free [GRWidget.com](https://grwidget.com) account from **GR Widget → Free upgrade** (one click — no API key copy/paste) to unlock **3 widgets**, **22 layouts**, **10 reviews available**, plus the hosted web builder. Paid plans add unlimited widgets. Sync is bi-weekly on Site and daily on Business and Agency.
 
 🚀 **Unlimited views on every plan** — including free. Your widgets are not metered by page views.
 
@@ -46,7 +46,7 @@ No account is required to get started. Link a free [GRWidget.com](https://grwidg
 
 = Link a free GRWidget.com account (still $0) =
 
-From **GR Widget → Account**, click to create or link a free account. No card required. That unlocks:
+From **GR Widget → Free upgrade**, click to create or link a free account. No card required. That unlocks:
 
 * ✅ **3 widgets** (instead of 1)
 * ✅ **22 layouts** (instead of 5) — Mini review slider, Classic Slider, Classic List, Classic Grid, compact badges, Quote thread, Signature showcase, Pocket proof, and more
@@ -78,7 +78,7 @@ When you need more than the linked free allowance, paid plans are domain-based (
 2. Open **GR Widget** in wp-admin and choose **Connect this website to GRWidget.com** after reading the service/data disclosure; no account is required
 3. Pick a layout and create your Google review widget
 4. Paste the shortcode or insert the **GR Widget** block — done
-5. (Optional) Link a free GRWidget.com account from **GR Widget → Account** to unlock 3 widgets, 22 layouts, 10 reviews, and the hosted builder
+5. (Optional) Link a free GRWidget.com account from **GR Widget → Free upgrade** to unlock 3 widgets, 22 layouts, 10 reviews, and the hosted builder
 
 Widget HTML/CSS/JS is served by the hosted `grwidget.js` embed and the GRWidget.com API. This plugin connects WordPress to that hosted service.
 
@@ -93,7 +93,7 @@ For a full walkthrough, follow our guide to [embed Google reviews in WordPress](
 3. Go to **GR Widget** in the WordPress admin menu, read the disclosure, and click **Connect this website to GRWidget.com** to authorise registration.
 4. Search for your business, choose a layout, and click **Create widget**.
 5. Copy `[grwi_widget id="your-embed-key"]` into a page or post, or insert the **GR Widget** block.
-6. Optional: open **GR Widget → Account** and link a free GRWidget.com account (one click — no API token paste). That unlocks 3 widgets, 22 layouts, 10 reviews available, and the hosted builder.
+6. Optional: open **GR Widget → Free upgrade** and link a free GRWidget.com account (one click — no API token paste). That unlocks 3 widgets, 22 layouts, 10 reviews available, and the hosted builder.
 
 The plugin loads the embed script automatically on pages that contain a widget — no manual `<script>` tag needed.
 
@@ -121,11 +121,11 @@ No. Unlinked installs include 1 widget, 5 layouts, 5 reviews available, and mont
 
 = How do I link a free GR Widget account? =
 
-Open **GR Widget → Account** and click to create or sign in. Linking is one click — you do not generate or paste an API token. That unlocks 3 widgets, 22 layouts, 10 reviews available, cloud backup, and the hosted builder, still at $0.
+Open **GR Widget → Free upgrade** and click to create or sign in. Linking is one click — you do not generate or paste an API token. That unlocks 3 widgets, 22 layouts, 10 reviews available, cloud backup, and the hosted builder, still at $0.
 
 = Can I customise plugin widgets in the GRWidget.com builder? =
 
-Yes. Link your WordPress site from **GR Widget → Account** (one click), then open any widget in the hosted builder on GRWidget.com. The native **Customise** screen in wp-admin works without an account.
+Yes. Link your WordPress site from **GR Widget → Free upgrade** (one click), then open any widget in the hosted builder on GRWidget.com. The native **Customise** screen in wp-admin works without an account.
 
 = Do I need a Google API key or Google sign-in? =
 
@@ -153,7 +153,7 @@ Unlinked installs include 5 layouts. Linking a free account unlocks 22. Site inc
 
 = How do I upgrade? =
 
-Open **GR Widget → Account**. Link a free account first if you have not already (one click — no API token paste). For paid plans, use **View plans** in the plugin to compare Site, Business, and Agency on GRWidget.com. After checkout, your linked site picks up the new plan automatically.
+Open **GR Widget → Free upgrade**. Link a free account first if you have not already (one click — no API token paste). For paid plans, use **View plans** in the plugin to compare Site, Business, and Agency on GRWidget.com. After checkout, your linked site picks up the new plan automatically.
 
 = What if GRWidget.com is temporarily unavailable? =
 
@@ -273,6 +273,17 @@ This plugin uses GRWidget.com as an external SaaS service. Installing or activat
 This plugin does not load third-party advertising or analytics trackers on your public site. Scripts and styles for wp-admin UI (except the GRWidget.com connections above) are bundled in the plugin. Upgrade and account links open GRWidget.com in your browser only when you click them.
 
 == Changelog ==
+
+= 1.2.11 =
+* Match translated preview text and summary star styling to the website editor.
+
+= 1.2.10 =
+* Added a four-step setup guide. Connect your site and start typing your business name straight away, then choose a layout and create your widget.
+* Keep designing while your Google reviews sync in the background. You can check progress and retry a failed sync without losing your edits.
+* Return to your selected business and layout when you refresh the setup page in the same tab.
+* Simplified the dashboard. Click a widget preview to enlarge it, copy its shortcode or edit the widget. Both upgrade panels start closed.
+* Updated the bundled preview so reviews with the same date stay in order and Mosaic captions display special characters correctly.
+* Existing widgets, shortcodes and connections stay in place when you update.
 
 = 1.2.9 =
 * Updated the WordPress builder to match the web builder, with clearer icons, headings and spacing across the tabs.
@@ -403,6 +414,12 @@ This plugin does not load third-party advertising or analytics trackers on your 
 * Tested compatibility up to WordPress 7.0, improved template and uninstall compatibility checks, refreshed preview styles correctly and documented handling of WordPress widget areas.
 
 == Upgrade Notice ==
+
+= 1.2.11 =
+Updates translated preview text and summary stars in the editor. Your saved widgets and connections stay in place.
+
+= 1.2.10 =
+Create your first widget with step-by-step setup and keep designing while reviews sync. Existing widgets and connections stay in place.
 
 = 1.2.9 =
 Updated the builder, fixed layout previews and restored the GR Widget block in the editor. Existing widgets and connections stay in place.

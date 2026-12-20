@@ -129,7 +129,8 @@ class GRWI_Customize
         if ($mock_css !== '') {
             wp_enqueue_style('grwi-widget-mock', $mock_css, [], GRWI_VERSION);
         }
-        $deps = ['jquery', 'grwi-preview', 'grwi-customize-builder'];
+        wp_enqueue_script('grwi-review-sync', GRWI_PLUGIN_URL . 'assets/review-sync.js', ['jquery'], self::asset_version('assets/review-sync.js'), true);
+        $deps = ['jquery', 'grwi-review-sync', 'grwi-preview', 'grwi-customize-builder'];
         wp_enqueue_script('grwi-preview-opts', GRWI_PLUGIN_URL . 'assets/admin-preview-opts.js', ['jquery'], self::asset_version('assets/admin-preview-opts.js'), true);
         $builder_ver = self::asset_version('assets/admin-customize-builder.js');
         $customize_ver = self::asset_version('assets/admin-customize.js');
@@ -206,6 +207,12 @@ class GRWI_Customize
             'layoutPreviewDemo' => GRWI_Admin::layout_preview_demo($caps['layout_preview_demo'] ?? null),
             'adminEmail' => (string) wp_get_current_user()->user_email,
             'i18n' => [
+                'checkReviews' => __('Check again', 'gr-widget'),
+                'syncPaused' => __('We couldn’t confirm the latest review status. You can keep designing and check again.', 'gr-widget'),
+                'syncMissing' => __('No review sync was found. Start syncing to load your reviews.', 'gr-widget'),
+                'syncBlocked' => __('Refresh this page to check your connection.', 'gr-widget'),
+                'syncEmpty' => __('No reviews are available yet. The preview uses examples.', 'gr-widget'),
+                'retrySync' => __('Retry sync', 'gr-widget'),
                 'saved' => __('Widget styling saved.', 'gr-widget'),
                 'saveFailed' => __('Could not save widget styling.', 'gr-widget'),
                 'saving' => __('Saving…', 'gr-widget'),
@@ -237,6 +244,8 @@ class GRWI_Customize
                 'emailRequired' => __('Email (required)', 'gr-widget'),
                 'dismiss' => __('Dismiss', 'gr-widget'),
                 'installWidget' => __('Install widget', 'gr-widget'),
+                'syncPending' => __('Reviews are syncing in the background. Keep editing while we update the preview.', 'gr-widget'),
+                'syncFailed' => __('We couldn’t sync your reviews. Your design is still here.', 'gr-widget'),
                 'previewReady' => __('Showing your synced Google reviews.', 'gr-widget'),
                 'layoutUpgradeHint' => __('Unlock 31 layouts with Site', 'gr-widget'),
                 'layoutUpgradeHintUnlinked' => __('Link Free for 17 more layouts · Site unlocks 31', 'gr-widget'),

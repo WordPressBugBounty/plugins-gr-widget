@@ -278,6 +278,8 @@
         pick.addEventListener('click', function () {
             var key = pick.getAttribute('data-embed-key') || '';
             if (widgetSelect && key) widgetSelect.value = key;
+            var fold = root.closest('details.grwi-install-check-fold');
+            if (fold) fold.open = true;
             root.scrollIntoView({ behavior: 'smooth', block: 'start' });
             if (urlInput) urlInput.focus();
         });

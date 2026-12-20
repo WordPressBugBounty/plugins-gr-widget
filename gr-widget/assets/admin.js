@@ -53,18 +53,32 @@
     var activeSearchQuery = '';
     var livePreviewMounted = false;
     var selectedPlace = null;
-    var selectedLayout = $('#grwi-layout').val() || 'badge_card';
+    var selectedLayout = $('#grwi-layout').val() || '';
     var previewingLockedLayout = false;
     var previewingLockedEntitlement = '';
     var previewingLockedPlan = 'Site';
     var previewingLockedLabel = '';
     var lockedPreviewScrollY = null;
-    var syncPollTimer = null;
     var syncToastTimer = null;
     var syncActivePlaceId = null;
     var syncComplete = false;
-    var syncPollAttempts = 0;
-    var SYNC_POLL_MAX = 20;
+    var syncSubmitted = Object.create(null);
+    var $reviewGap = $('[data-grwi-review-gap]');
+    var reviewGapStorageKey = 'grwi:dashboard-review-gap:dismissed';
+    if ($reviewGap.length) {
+        try { if (window.localStorage.getItem(reviewGapStorageKey) === '1') $reviewGap.prop('hidden', true); } catch (err) {}
+        $reviewGap.on('click', '[data-grwi-dismiss-review-gap]', function () {
+            try { window.localStorage.setItem(reviewGapStorageKey, '1'); } catch (err) {}
+            if (window.grwiAdmin) {
+                $.post(grwiAdmin.ajaxUrl, {
+                    action: 'grwi_dismiss_dashboard_review_gap',
+                    nonce: grwiAdmin.nonce
+                });
+            }
+            $reviewGap.prop('hidden', true);
+            $('#grwi-widgets-heading').attr('tabindex', '-1').trigger('focus');
+        });
+    }
     var cachedRecentPlaces = [];
     var syncedPreviewReviews = [];
     var hasSyncedPreviewReviews = false;
@@ -189,7 +203,7 @@
 
     function livePreviewReviews() {
         if (hasSyncedPreviewReviews && syncedPreviewReviews.length) {
-            return syncedPreviewReviews.slice(0, 6);
+            return syncedPreviewReviews.slice(0, Math.min(6, Number(grwiAdmin.reviewLimit) || 6));
         }
         return layoutPickerStyleReviews();
     }
@@ -370,11 +384,6 @@
         }
     }
 
-    function stopSyncPoll() {
-        clearTimeout(syncPollTimer);
-        syncPollTimer = null;
-    }
-
     function hideSyncNotice() {
         if ($syncNotice.length) {
             $syncNotice.attr('hidden', true).removeClass('grw-sync-notice--error');
@@ -390,9 +399,6 @@
         }
         var title = i18n.syncBackgroundTitle || 'Syncing reviews in the background';
         var hint = i18n.syncBackgroundHint || 'You can continue building your widget — live review data will appear in the preview shortly.';
-        if (businessName) {
-            hint = 'Fetching reviews for ' + businessName + '. ' + hint;
-        }
         $('#grwi-sync-notice-title').text(title);
         $('#grwi-sync-notice-hint').text(hint);
         $syncNotice.removeClass('grw-sync-notice--error').removeAttr('hidden');
@@ -426,7 +432,6 @@
     }
 
     function onSyncFailed(message, upgradeUrl) {
-        stopSyncPoll();
         if (isGoogleBusinessLimit(message)) {
             showAdminNotice(message, 'error', upgradeUrl);
         }
@@ -438,14 +443,14 @@
             $('#grwi-sync-notice-hint').text(i18n.googleBusinessLimitHint || 'That listing would be another Google business. Upgrade to add it, or choose a listing you already use.');
         } else {
             $('#grwi-sync-notice-title').text(i18n.syncFailedTitle || 'Could not sync reviews');
-            $('#grwi-sync-notice-hint').text(message || i18n.syncFailedHint || 'Review sync did not finish. You can keep building with demo reviews, or try again.');
+            $('#grwi-sync-notice-hint').text(message || i18n.syncFailedHint || 'Retry the sync or keep designing with sample reviews.');
         }
         $syncNotice.addClass('grw-sync-notice--error').removeAttr('hidden');
         if ($syncRetry.length) {
             if (isGoogleBusinessLimit(message)) {
                 $syncRetry.attr('hidden', true);
             } else {
-                $syncRetry.removeAttr('hidden');
+                $syncRetry.text(i18n.retrySync).removeAttr('hidden');
             }
         }
         updatePreviewSubtitle();
@@ -481,7 +486,7 @@
         if (hasSyncedPreviewReviews) {
             $sub.text(i18n.syncPreviewReady || 'Showing your synced Google reviews.');
         } else if (syncComplete) {
-            $sub.text(i18n.syncPreviewReady || 'Showing your synced Google reviews.');
+            $sub.text(i18n.syncEmpty);
         } else {
             $sub.text(i18n.syncPreviewDemo || 'Preview uses your business name and rating with demo reviews until sync completes.');
         }
@@ -490,112 +495,76 @@
     function onSyncComplete() {
         syncComplete = true;
         hideSyncNotice();
-        showSyncToast(i18n.syncComplete || 'Your reviews are synced and ready');
+        showSyncToast(hasSyncedPreviewReviews ? i18n.syncComplete : i18n.syncEmpty);
         updatePreviewSubtitle();
         mountLivePreview();
     }
 
-    function onSyncPending() {
-        var place = selectedPlace || placeFromForm();
-        showSyncNotice(place ? (place.business_name || place.name || '') : '');
+    var draftKey = 'grwi-onboarding-' + grwiAdmin.draftScope;
+    var retryMode = 'retry';
+    function rememberProgress() {
+        if (!$('.grwi-progress').length) return;
+        try {
+            if (!selectedPlace) window.sessionStorage.removeItem(draftKey);
+            else window.sessionStorage.setItem(draftKey, JSON.stringify({
+                id: selectedPlace.place_id, layout: selectedLayout, time: Date.now()
+            }));
+        } catch (e) { /* Storage is optional. */ }
     }
 
-    function pollPlaceSyncStatus(placeId) {
-        var pollMs = (window.grwiAdmin && grwiAdmin.syncPollMs) ? grwiAdmin.syncPollMs : 1500;
-        syncPollAttempts = 0;
-
-        function poll() {
-            if (syncActivePlaceId !== placeId) {
-                return;
-            }
-            syncPollAttempts += 1;
-            if (syncPollAttempts > SYNC_POLL_MAX) {
-                onSyncFailed();
-                return;
-            }
-
-            $.get(grwiAdmin.ajaxUrl, {
-                action: 'grwi_place_sync_status',
-                nonce: grwiAdmin.nonce,
-                place_id: placeId
-            }).done(function (response) {
-                if (syncActivePlaceId !== placeId) {
-                    return;
-                }
-                if (!response || !response.success) {
-                    var failMessage = response && response.data && response.data.message ? response.data.message : '';
-                    if (syncPollAttempts >= SYNC_POLL_MAX) {
-                        onSyncFailed(failMessage);
-                        return;
-                    }
-                    syncPollTimer = window.setTimeout(poll, pollMs);
-                    return;
-                }
-                var status = (response.data && response.data.status) ? response.data.status : 'syncing';
-                var shouldRemount = applySyncedPreviewFromStatus(response.data);
-                if (status === 'complete') {
-                    stopSyncPoll();
-                    onSyncComplete();
-                    return;
-                }
-                if (shouldRemount) {
-                    updatePreviewSubtitle();
-                    mountLivePreview();
-                }
-                if (status === 'failed') {
-                    onSyncFailed();
-                    return;
-                }
-                syncPollTimer = window.setTimeout(poll, pollMs);
-            }).fail(function (xhr) {
-                if (syncActivePlaceId !== placeId) {
-                    return;
-                }
-                var failMessage = '';
-                if (xhr && xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
-                    failMessage = xhr.responseJSON.data.message;
-                }
-                if (syncPollAttempts >= SYNC_POLL_MAX) {
-                    onSyncFailed(failMessage);
-                    return;
-                }
-                syncPollTimer = window.setTimeout(poll, pollMs);
-            });
+    function restoreProgress() {
+        if (selectedPlace || !$('.grwi-progress').length || $search.val()) return;
+        var draft;
+        try { draft = JSON.parse(window.sessionStorage.getItem(draftKey)); } catch (e) { return; }
+        if (!draft || Date.now() - draft.time > 3600000) return;
+        var place = cachedRecentPlaces.find(function (p) { return p.place_id === draft.id; });
+        if (!place) return;
+        setSelectedPlace(place, true);
+        var card = $('.grw-layout-card--selectable').filter(function () {
+            return $(this).data('layout') === draft.layout;
+        }).first();
+        if (card.length) {
+            card.find('input').prop('checked', true);
+            syncLayoutSelection(card, { scroll: false });
         }
-
-        poll();
     }
 
-    function triggerPlaceSync(place) {
-        if (!place || !place.place_id) {
-            return;
-        }
+    function observationNotice(message, mode) {
+        retryMode = mode;
+        $('#grwi-sync-notice-title').text(message);
+        $('#grwi-sync-notice-hint').empty();
+        $syncNotice.removeClass('grw-sync-notice--error').removeAttr('hidden');
+        $syncRetry.text(mode === 'retry' ? i18n.retrySync : i18n.checkReviews).prop('hidden', false);
+    }
 
+    var syncObserver = window.GrwiReviewSync(grwiAdmin, {
+        complete: function (data) {
+            applySyncedPreviewFromStatus(data);
+            onSyncComplete();
+        },
+        cached: function (data) {
+            if (applySyncedPreviewFromStatus(data)) {
+                updatePreviewSubtitle();
+                mountLivePreview();
+            }
+        },
+        paused: function () { observationNotice(i18n.syncPaused, 'observe'); },
+        missing: function () { observationNotice(i18n.syncMissing, 'retry'); },
+        blocked: function (data) { observationNotice(data.message || i18n.syncBlocked, 'observe'); },
+        failed: function (data) {
+            retryMode = 'retry';
+            onSyncFailed(data.message, data.upgrade_url);
+        }
+    });
+
+    function triggerPlaceSync(place, mode) {
+        if (!place || !place.place_id) return;
         syncActivePlaceId = place.place_id;
         syncComplete = false;
-        syncPollAttempts = 0;
         updatePreviewSubtitle();
-        onSyncPending();
-
-        $.post(grwiAdmin.ajaxUrl, {
-            action: 'grwi_sync_place',
-            nonce: grwiAdmin.nonce,
-            place_id: place.place_id,
-            business_name: place.business_name || place.name || '',
-            formatted_address: place.formatted_address || '',
-            rating: place.rating != null ? place.rating : '',
-            review_count: place.review_count != null ? place.review_count : ''
-        }).done(function () {
-            pollPlaceSyncStatus(place.place_id);
-        }).fail(function (xhr) {
-            var failMessage = '';
-            var upgradeUrl = '';
-            if (xhr && xhr.responseJSON && xhr.responseJSON.data) {
-                failMessage = xhr.responseJSON.data.message || '';
-                upgradeUrl = xhr.responseJSON.data.upgrade_url || '';
-            }
-            onSyncFailed(failMessage, upgradeUrl);
-        });
+        showSyncNotice();
+        syncObserver.watch(place, mode || (syncSubmitted[place.place_id] ? 'observe' : 'select'));
+        syncSubmitted[place.place_id] = true;
     }
 
     function wpAdminBarOffset() {
@@ -714,6 +683,10 @@
             return;
         }
 
+        if (!selectedLayout && !previewingLockedLayout) {
+            $panel.attr('hidden', true);
+            return;
+        }
         var layout = selectedLayout || $('#grwi-layout').val() || 'badge_card';
         applyPreviewFamily(layout);
         var reviews = livePreviewReviews();
@@ -787,8 +760,17 @@
         $box.empty().append($lead, $line).removeAttr('hidden');
     }
 
-    function setSelectedPlace(place) {
+    function setSelectedPlace(place, restoring) {
+        clearTimeout(debounceTimer);
+        searchSeq++;
+        if (searchRequest) searchRequest.abort();
+        searchRequest = null;
+        setSearchBusy(false);
+        $('.grw-field--place-search').addClass('grwi-has-business');
+        $('#grwi-selected-address').text(place.formatted_address || '');
         selectedPlace = place;
+        $('#grwi-layout-step').prop('hidden', false);
+        if (!selectedLayout) $('#grwi-preview-step').prop('hidden', true);
         $('#grwi-place-id').val(place.place_id || '');
         $('#grwi-business-name').val(place.business_name || place.name || '');
         $('#grwi-formatted-address').val(place.formatted_address || '');
@@ -799,24 +781,30 @@
         $results.attr('hidden', true).empty();
         setResultsExpanded(false);
         $search.val('');
-        persistRememberedPlace(place);
+        if (!restoring) persistRememberedPlace(place);
         renderRecentPlaces(cachedRecentPlaces);
         livePreviewMounted = false;
         resetSyncedPreview();
         mountLivePreview();
-        showSyncNotice(place.business_name || place.name || '');
         renderReviewSync(place);
-        triggerPlaceSync(place);
+        triggerPlaceSync(place, restoring ? 'observe' : null);
+        if (!restoring) {
+            document.getElementById('grwi-layout-label').focus({ preventScroll: true });
+            $selected[0].scrollIntoView({ block: 'nearest' });
+        }
         clearPlaceRequiredError();
         syncCreateSubmitState();
     }
 
     function clearSelectedPlace() {
         selectedPlace = null;
+        rememberProgress();
+        $('.grw-field--place-search').removeClass('grwi-has-business');
+        $('#grwi-layout-step, #grwi-preview-step').prop('hidden', true);
         syncActivePlaceId = null;
         syncComplete = false;
         resetSyncedPreview();
-        stopSyncPoll();
+        syncObserver.stop();
         searchSeq += 1;
         activeSearchQuery = '';
         if (searchRequest && searchRequest.abort) {
@@ -887,12 +875,7 @@
         places.forEach(function (place) {
             var $item = $('<div class="grw-recent-places__item" role="listitem"></div>');
             var $chip = $('<button type="button" class="grw-recent-places__chip"></button>');
-            var $name = $('<span class="grw-recent-places__chip-name"></span>').text(place.business_name || place.name || '');
-            $chip.append($name);
-            var rating = formatRecentRating(place);
-            if (rating) {
-                $chip.append($('<span class="grw-recent-places__chip-rating" aria-hidden="true"></span>').text(rating));
-            }
+            businessButton($chip, place);
             $chip.on('click', function () {
                 setSelectedPlace(place);
             });
@@ -978,8 +961,21 @@
             }
             var data = response.data || {};
             cachedRecentPlaces = data.places || data.results || [];
+            restoreProgress();
             renderRecentPlaces(cachedRecentPlaces);
         });
+    }
+
+    function businessButton(button, place) {
+        var copy = $('<span>', { 'class': 'grwi-business-result__copy' });
+        $('<strong>').text(place.business_name || place.name || '').appendTo(copy);
+        if (place.formatted_address) $('<small>').text(place.formatted_address).appendTo(copy);
+        var rating = formatRecentRating(place);
+        if (rating) $('<span>', { 'class': 'grwi-business-rating' }).text(rating).appendTo(copy);
+        button.addClass('grwi-business-result').append(
+            $('<span>', { 'class': 'dashicons dashicons-location grwi-pin', 'aria-hidden': true }),
+            copy, $('<span>', { 'class': 'grwi-business-result__action' }).text(i18n.useBusiness)
+        );
     }
 
     function renderResults(places, query) {
@@ -1002,9 +998,8 @@
         }
 
         places.forEach(function (place) {
-            var label = (place.business_name || place.name || '') + (place.formatted_address ? ' — ' + place.formatted_address : '');
-            var $btn = $('<button type="button" role="option"></button>');
-            $btn.text(label);
+            var $btn = $('<button type="button"></button>');
+            businessButton($btn, place);
             $btn.on('click', function () {
                 setSelectedPlace(place);
             });
@@ -1039,8 +1034,6 @@
         setSearchBusy(true);
         renderSearching(query);
 
-        var searchHadFocus = $search.length && document.activeElement === $search[0];
-
         function customerFacingSearchMessage(msg) {
             var fallback = i18n.searchUnavailable || 'Business search is temporarily unavailable. Please try again later.';
             var text = String(msg || '');
@@ -1051,6 +1044,7 @@
                 || lower.indexOf('budget') >= 0
                 || lower.indexOf('daily request') >= 0
                 || lower.indexOf('api key') >= 0
+                || /api error|http [45][0-9]{2}|curl error|timed out|https?:/.test(lower)
                 || lower.indexOf('.env') >= 0
                 || lower.indexOf('google cloud') >= 0
             ) {
@@ -1062,6 +1056,7 @@
         searchRequest = $.ajax({
             url: grwiAdmin.ajaxUrl,
             method: 'GET',
+            timeout: 20000,
             data: {
                 action: 'grwi_search_places',
                 nonce: grwiAdmin.nonce,
@@ -1091,7 +1086,7 @@
             if (status === 'abort' || seq !== searchSeq || activeSearchQuery !== query) {
                 return;
             }
-            var failMsg = i18n.searchFailed || 'Search failed. Try again.';
+            var failMsg = i18n.searchUnavailable || 'Business search is temporarily unavailable. Please try again later.';
             if (xhr && xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
                 failMsg = xhr.responseJSON.data.message;
             }
@@ -1107,27 +1102,44 @@
             }
             setSearchBusy(false);
             searchRequest = null;
-            if (searchHadFocus && $search.length && document.activeElement !== $search[0]) {
-                $search.trigger('focus');
-            }
         });
     }
 
     if ($search.length) {
+        $search.on('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === 'ArrowDown') {
+                event.preventDefault();
+                $results.find('button:visible').first().trigger('focus');
+            }
+            if (event.key === 'Escape') {
+                clearTimeout(debounceTimer);
+                searchSeq++;
+                if (searchRequest) searchRequest.abort();
+                searchRequest = null;
+                setSearchBusy(false);
+                hideResults();
+            }
+        });
+        $results.on('keydown', 'button', function (event) {
+            if (event.key === 'Escape') { $search.trigger('focus'); hideResults(); }
+            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+            event.preventDefault();
+            var next = event.key === 'ArrowDown' ? $(this).next() : $(this).prev();
+            if (next.length) next.trigger('focus');
+            else if (event.key === 'ArrowUp') $search.trigger('focus');
+        });
         $search.on('input', function () {
             var query = String($search.val() || '').trim();
             clearTimeout(debounceTimer);
+            searchSeq++;
+            hideResults();
+            if (searchRequest) searchRequest.abort();
+            searchRequest = null;
             if (query.length < 3) {
-                searchSeq += 1;
-                activeSearchQuery = '';
-                if (searchRequest && searchRequest.abort) {
-                    searchRequest.abort();
-                    searchRequest = null;
-                }
                 setSearchBusy(false);
-                hideResults();
                 return;
             }
+            renderSearching(query);
             debounceTimer = setTimeout(function () {
                 searchPlaces(query);
             }, 400);
@@ -1142,6 +1154,14 @@
         });
     }
 
+    // Consume the consent redirect once so a reload won't take focus again.
+    if (window.location.hash === '#grwi-find-business') {
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+        if (document.activeElement === document.body && $('.grwi-progress').length && $search.is(':visible')) {
+            $search[0].focus();
+        }
+    }
+
     $('#grwi-clear-place').on('click', function (e) {
         e.preventDefault();
         clearSelectedPlace();
@@ -1151,7 +1171,7 @@
     $('#grwi-sync-notice-retry').on('click', function () {
         var place = selectedPlace || placeFromForm();
         if (place && place.place_id) {
-            triggerPlaceSync(place);
+            triggerPlaceSync(place, retryMode);
         }
     });
 
@@ -1189,8 +1209,16 @@
             return;
         }
         var hasPlace = hasSelectedBusiness();
+        // Connecting this website completed the first step before the dashboard loaded.
+        var currentStep = hasPlace ? (selectedLayout ? 4 : 3) : 2;
+        $('.grwi-progress li').each(function (index) {
+            var step = index + 1;
+            $(this).attr('aria-current', step === currentStep ? 'step' : null).toggleClass('is-done', step < currentStep);
+        });
+        if (hasPlace) rememberProgress();
         var hint = i18n.selectBusinessContinue || 'Select a business to continue';
-        $submitBtn.prop('disabled', !hasPlace);
+        $('#grwi-preview-step').prop('hidden', !hasPlace || !selectedLayout);
+        $submitBtn.prop('disabled', !hasPlace || !selectedLayout);
         if (hasPlace) {
             $submitBtn.removeAttr('aria-disabled title');
             $('#grwi-create-business-hint').attr('hidden', true);
@@ -1212,6 +1240,8 @@
                 showPlaceRequiredError();
                 return;
             }
+
+            if (!selectedLayout) return;
 
             if (previewingLockedLayout && previewingLockedEntitlement === 'linked_free' && !previewFirstEnabled()) {
                 showLinkedFreeUnlockModal(selectedLayout, previewingLockedLabel);
@@ -1244,8 +1274,17 @@
                 }
 
                 var data = response.data || {};
+                syncObserver.stop();
+                try { window.sessionStorage.removeItem(draftKey); } catch (e) { /* optional */ }
                 var customizeUrl = data.customize_url || '';
                 if (customizeUrl) {
+                    if (data.reviews_syncing || (!syncComplete && syncActivePlaceId)) {
+                        var builderUrl = new URL(customizeUrl, window.location.href);
+                        if (builderUrl.origin === window.location.origin) {
+                            builderUrl.searchParams.set('grwi_reviews_pending', '1');
+                            customizeUrl = builderUrl.href;
+                        }
+                    }
                     window.location.href = customizeUrl;
                     return;
                 }
@@ -1284,6 +1323,7 @@
         $card.addClass('grw-layout-card--selected');
         $('#grwi-layout').val(key);
         selectedLayout = key;
+        syncCreateSubmitState();
         updateLayoutHint(key);
         mountLivePreview({ scroll: !(options && options.scroll === false) });
     }
@@ -1756,6 +1796,7 @@
         $card.addClass('grw-layout-card--previewing').attr('aria-pressed', 'true');
         selectedLayout = layoutKey;
         $('#grwi-layout').val(layoutKey);
+        syncCreateSubmitState();
         setLockedPreviewChrome(entitlement, planLabel, layoutLabel, layoutKey);
         mountLivePreview({ scroll: true });
         if (previewFirstEnabled() && entitlement !== 'linked_free' && !paidLayoutToastShown) {
@@ -2586,7 +2627,30 @@
         var open = $btn.attr('aria-expanded') === 'true';
         closeAllWidgetMenus(open ? null : this);
         $btn.attr('aria-expanded', open ? 'false' : 'true');
-        $btn.closest('.grw-widget-row__menu').find('.grw-widget-row__menu-panel').prop('hidden', open);
+        var $menu = $btn.siblings('.grw-widget-row__menu-panel').prop('hidden', open);
+        if (!open) $menu.find('[role="menuitem"]').first().trigger('focus');
+    });
+
+    $(document).on('keydown', '.grw-widget-row__menu', function (e) {
+        var $toggle = $(this).find('.grw-widget-row__menu-toggle');
+        var $items = $(this).find('[role="menuitem"]');
+        var open = $toggle.attr('aria-expanded') === 'true';
+        if (open && e.key === 'Escape') {
+            closeAllWidgetMenus();
+            $toggle.trigger('focus');
+            return;
+        }
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        e.preventDefault();
+        if (!open) $toggle.trigger('click');
+        var index = $items.index(e.target);
+        if (index < 0) index = e.key === 'ArrowDown' ? -1 : 0;
+        var next = index + (e.key === 'ArrowDown' ? 1 : -1);
+        $items.eq((next + $items.length) % $items.length).trigger('focus');
+    });
+
+    $(document).on('focusin', function (e) {
+        if (!$(e.target).closest('.grw-widget-row__menu').length) closeAllWidgetMenus();
     });
 
     $(document).on('click', function () {
@@ -2600,15 +2664,13 @@
         }
     });
 
-    $(document).on('click', '.grw-widget-row__copy-shortcode, .grw-widget-row__menu-item[data-copy]', function (e) {
+    $(document).on('click', '.grw-widget-row__copy-shortcode', function (e) {
         e.preventDefault();
         e.stopPropagation();
         var $btn = $(this);
         var text = $btn.data('copy') || '';
         copyTextToClipboard(text, function () {
-            markCopyButtonDone($btn.is('.grw-widget-row__menu-item')
-                ? $btn.closest('.grw-widget-row').find('.grw-widget-row__copy-shortcode')
-                : $btn);
+            markCopyButtonDone($btn);
             showCopiedShortcodeNotice();
             closeAllWidgetMenus();
         });
@@ -2693,6 +2755,7 @@
         e.stopPropagation();
         var $btn = $(this);
         closeAllWidgetMenus();
+        $btn.closest('.grw-widget-row__menu').find('.grw-widget-row__menu-toggle').trigger('focus');
         openDeleteWidgetModal($btn.data('embed-key') || '', $btn.data('widget-name') || '');
     });
 

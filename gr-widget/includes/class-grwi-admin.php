@@ -101,6 +101,7 @@ class GRWI_Admin
         add_action('wp_ajax_grwi_refresh_widgets', [self::class, 'ajax_refresh_widgets']);
         add_action('wp_ajax_grwi_dashboard_widget_preview', [self::class, 'ajax_dashboard_widget_preview']);
         add_action('wp_ajax_grwi_review_prompt', [self::class, 'ajax_review_prompt']);
+        add_action('wp_ajax_grwi_dismiss_dashboard_review_gap', [self::class, 'ajax_dismiss_dashboard_review_gap']);
         add_action('wp_ajax_grwi_install_check', [self::class, 'ajax_install_check']);
         add_action('wp_ajax_grwi_install_guide', [self::class, 'ajax_install_guide']);
         add_action('wp_ajax_grwi_install_help', [self::class, 'ajax_install_help']);
@@ -164,7 +165,8 @@ class GRWI_Admin
 
         $client = new GRWI_API_Client();
         if (! $client->is_registered() && ! $client->is_linked()) {
-            // Show a locally rendered opt-in screen without loading remote scripts.
+            // The opt-in screen uses bundled assets only.
+            wp_enqueue_style('grwi-consent', GRWI_PLUGIN_URL . 'assets/admin-consent.css', ['grwi-admin'], self::asset_version('assets/admin-consent.css'));
             return;
         }
         if ($client->is_registered()) {
@@ -172,7 +174,8 @@ class GRWI_Admin
         }
         add_filter('wp_resource_hints', [self::class, 'resource_hints'], 10, 2);
         $caps = $client->capabilities();
-        $admin_deps = ['jquery'];
+        wp_enqueue_script('grwi-review-sync', GRWI_PLUGIN_URL . 'assets/review-sync.js', ['jquery'], self::asset_version('assets/review-sync.js'), true);
+        $admin_deps = ['jquery', 'grwi-review-sync'];
         $preview_script = GRWI_PLUGIN_URL . 'assets/grw-preview.js';
         wp_enqueue_script('grwi-preview', $preview_script, [], self::asset_version('assets/grw-preview.js'), true);
         $admin_deps[] = 'grwi-preview';
@@ -213,8 +216,15 @@ class GRWI_Admin
             'previewFirstCatalog' => is_array($caps['preview_first_catalog'] ?? null) ? $caps['preview_first_catalog'] : [],
             'dashboardUrl' => self::admin_page_url(),
             'i18n' => [
+                'checkReviews' => __('Check again', 'gr-widget'),
+                'syncPaused' => __('We couldn’t confirm the latest review status. You can keep designing and check again.', 'gr-widget'),
+                'syncMissing' => __('No review sync was found. Start syncing to load your reviews.', 'gr-widget'),
+                'syncBlocked' => __('Refresh this page to check your connection.', 'gr-widget'),
+                'syncEmpty' => __('No reviews are available yet. The preview uses examples.', 'gr-widget'),
+                'retrySync' => __('Retry sync', 'gr-widget'),
                 'searching' => __('Searching…', 'gr-widget'),
-                'noResults' => __('No businesses found.', 'gr-widget'),
+                'noResults' => __('No businesses found. Try the name on Google Maps plus your location.', 'gr-widget'),
+                'useBusiness' => __('Select this business', 'gr-widget'),
                 'searchFailed' => __('Search failed. Try again.', 'gr-widget'),
                 'searchUnavailable' => __('Business search is temporarily unavailable. Please try again later.', 'gr-widget'),
                 'removeBusiness' => __('Remove business', 'gr-widget'),
@@ -324,10 +334,10 @@ class GRWI_Admin
                 'preview' => __('Preview', 'gr-widget'),
                 'previewFailed' => __('Could not load preview.', 'gr-widget'),
                 'previewFallback' => __('Live preview unavailable — showing layout preview.', 'gr-widget'),
-                'syncBackgroundTitle' => __('Syncing reviews in the background', 'gr-widget'),
-                'syncBackgroundHint' => __('You can continue building your widget — live review data will appear in the preview shortly.', 'gr-widget'),
+                'syncBackgroundTitle' => __('Your reviews are syncing in the background.', 'gr-widget'),
+                'syncBackgroundHint' => __('Choose a layout and open the builder. There’s no need to wait.', 'gr-widget'),
                 'syncFailedTitle' => __('Could not sync reviews', 'gr-widget'),
-                'syncFailedHint' => __('Review sync did not finish. You can keep building with demo reviews, or try again.', 'gr-widget'),
+                'syncFailedHint' => __('Google reviews couldn’t be loaded. Retry the sync or keep designing with sample reviews.', 'gr-widget'),
                 'syncComplete' => __('Your reviews are synced and ready', 'gr-widget'),
                 'syncPreviewDemo' => __('Preview uses your business name and rating with demo reviews until sync completes.', 'gr-widget'),
                 'syncPreviewReady' => __('Showing your synced Google reviews.', 'gr-widget'),
@@ -349,8 +359,8 @@ class GRWI_Admin
             ],
             'isLinked' => $client->is_linked(),
             'siteName' => wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES),
-            'syncPollMs' => 1500,
-            'syncTimeoutMs' => 45000,
+            'reviewLimit' => (int) ($caps['limits']['max_reviews_display'] ?? 6),
+            'draftScope' => get_current_user_id() . '-' . get_current_blog_id() . '-' . (int) get_option('grwi_site_id', 0),
         ]);
     }
 
@@ -373,11 +383,17 @@ class GRWI_Admin
         if ($action === 'enable_service') {
             // The administrator explicitly authorises communication with GRWidget.com.
             // This code only runs after the nonce + manage_options checks above.
+            $first_setup = ! GRWI_API_Client::has_existing_setup();
             update_option('grwi_service_consent', 1, false);
             if (! $client->ensure_registered(false)) {
                 $redirect = add_query_arg('grwi_connect_error', '1', $redirect);
-            } elseif (! wp_next_scheduled('grwi_refresh_capabilities')) {
-                wp_schedule_event(time() + HOUR_IN_SECONDS, 'twicedaily', 'grwi_refresh_capabilities');
+            } else {
+                if (! wp_next_scheduled('grwi_refresh_capabilities')) {
+                    wp_schedule_event(time() + HOUR_IN_SECONDS, 'twicedaily', 'grwi_refresh_capabilities');
+                }
+                if ($first_setup) {
+                    $redirect .= '#grwi-find-business';
+                }
             }
             wp_safe_redirect($redirect);
             exit;
@@ -1252,6 +1268,16 @@ class GRWI_Admin
      * One-time WordPress.org review ask. Dismiss and the close control are permanent.
      * Maybe later hides it for a week. Leave a review records that they went to the form.
      */
+    public static function ajax_dismiss_dashboard_review_gap(): void
+    {
+        check_ajax_referer('grwi_admin', 'nonce');
+        if (! current_user_can('manage_options')) {
+            wp_send_json_error(['message' => __('Forbidden.', 'gr-widget')], 403);
+        }
+        update_option('grwi_dashboard_review_gap_dismissed', true, false);
+        wp_send_json_success();
+    }
+
     public static function ajax_review_prompt(): void
     {
         check_ajax_referer('grwi_admin', 'nonce');
@@ -1458,31 +1484,7 @@ class GRWI_Admin
      */
     private static function render_consent_screen(): void
     {
-        ?>
-        <div class="wrap grw-admin">
-            <h1><?php esc_html_e('Set up GR Widget', 'gr-widget'); ?></h1>
-            <p><?php esc_html_e('GR Widget uses GRWidget.com (operated by EXTHUS LTD) to find Google businesses, host and synchronise reviews, create widgets, and render them on your website. A GRWidget.com account is not required to start.', 'gr-widget'); ?></p>
-            <p><?php esc_html_e('When you connect, this plugin sends your website URL and plugin version to GRWidget.com to register your site. When you choose to search for businesses or create widgets, the service receives your search terms, selected business information, and widget settings. Pages with published GR Widget embeds load the hosted script and send the visitor request to GRWidget.com.', 'gr-widget'); ?></p>
-            <p><?php esc_html_e('After connecting, previews and published widgets may load Google Fonts and Google-hosted reviewer images when those options are selected. Those browser requests disclose the IP address and browser information to the provider. Use the inherited font and disable photos to avoid these optional requests.', 'gr-widget'); ?></p>
-            <p>
-                <a href="<?php echo esc_url('https://grwidget.com/privacy'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Privacy policy', 'gr-widget'); ?></a>
-                &nbsp;|&nbsp;
-                <a href="<?php echo esc_url('https://grwidget.com/terms'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Terms of service', 'gr-widget'); ?></a>
-                &nbsp;|&nbsp;
-                <a href="<?php echo esc_url('https://policies.google.com/privacy'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Google privacy policy', 'gr-widget'); ?></a>
-            </p>
-            <?php if (! empty($_GET['grwi_connect_error'])) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
-                <div class="notice notice-error"><p><?php esc_html_e('Could not connect to GRWidget.com. Check connectivity and try again.', 'gr-widget'); ?></p></div>
-            <?php endif; ?>
-            <form method="post" action="<?php echo esc_url(self::admin_page_url()); ?>">
-                <?php wp_nonce_field('grwi_admin_action'); ?>
-                <input type="hidden" name="grwi_action" value="enable_service" />
-                <?php submit_button(__('Connect this website to GRWidget.com', 'gr-widget')); ?>
-            </form>
-            <p class="description"><?php esc_html_e('Activating this plugin alone does not register your site or contact GRWidget.com. Connecting is optional until you want to use the hosted widget features.', 'gr-widget'); ?></p>
-            <p class="description"><?php esc_html_e('If you used an earlier version without this consent step, your saved widgets and connection details are retained. Confirm the connection here to resume the hosted service.', 'gr-widget'); ?></p>
-        </div>
-        <?php
+        include GRWI_PLUGIN_DIR . 'includes/views/consent.php';
     }
 
     public static function render_page(): void

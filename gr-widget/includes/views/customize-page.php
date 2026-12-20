@@ -197,7 +197,8 @@ $grwi_section_display_title = static function ($section_id, $title) {
         <aside class="grw-customize__canvas" aria-label="<?php esc_attr_e('Live preview', 'gr-widget'); ?>">
             <div class="grw-live-preview__head">
                 <h2 class="grw-live-preview__title"><?php esc_html_e('Live preview', 'gr-widget'); ?></h2>
-                <p class="grw-live-preview__sub" id="grwi-customize-preview-sub"><?php esc_html_e('Showing your synced Google reviews.', 'gr-widget'); ?></p>
+                <p class="grw-live-preview__sub" id="grwi-customize-preview-sub" role="status"><?php esc_html_e('Loading preview…', 'gr-widget'); ?></p>
+                <button type="button" class="button button-secondary" id="grwi-builder-sync-action" hidden></button>
             </div>
             <?php
             $grwi_live_preview = is_array($editor['live_preview'] ?? null) ? $editor['live_preview'] : null;
