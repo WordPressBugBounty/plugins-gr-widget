@@ -1,0 +1,92 @@
+{
+    "badge_compact": {
+        "from": "975556f127179d9c72df8715677f4da3020f08de182c0c3afe1431499c28ea96",
+        "changes": {
+            "typo_flyout_button_size": "13px",
+            "show_more_button_bg_color": "#F8FAFC",
+            "show_more_button_border_color": "#DBE4F0",
+            "view_all_button_bg_color": "#FFFFFF",
+            "view_all_button_border_color": "#DBE4F0",
+            "view_all_button_text_color": "#1E3A8A",
+            "badge_show_google_logo": true,
+            "badge_logo_position": "left",
+            "review_mosaic_score_bg": "#182C4B",
+            "badge_avatar_stack_more": true,
+            "widget_border_color": "#E2E8F0",
+            "feed_header_show_google_logo": true,
+            "google_logo_size": "32px",
+            "logo_margin_right": 5,
+            "rating_display_mode": "auto",
+            "flyout_bg": "#0F1117",
+            "flyout_text": "#F8FAFC",
+            "flyout_heading": "#F8FAFC",
+            "flyout_border": "#2A3142",
+            "flyout_button_bg": "#1A73E8",
+            "flyout_button_text": "#FFFFFF",
+            "flyout_muted": "#94A3B8",
+            "flyout_ai_summary_alignment": "left",
+            "flyout_card_alignment": "left",
+            "flyout_header_alignment": "left",
+            "flyout_max_reviews": 10,
+            "flyout_max_reviews_mode": "custom",
+            "flyout_rating_display_mode": "auto",
+            "flyout_review_count_format": "short",
+            "flyout_review_count_label_after": "Reviews on Google",
+            "flyout_review_count_label_preset": "reviews_on_google",
+            "flyout_show_header_stars": true,
+            "flyout_show_rating_label": true,
+            "flyout_show_review_count": true,
+            "flyout_star_size_custom": 16,
+            "flyout_star_size_mode": "middle"
+        }
+    },
+    "badge_avatar": {
+        "from": "6b836c290de0f2f37e3a0f8201442ea12ece23a321ee0946d711c5543546c19c",
+        "changes": {
+            "ai_summary_enabled": false
+        }
+    },
+    "badge_stacked": {
+        "from": "5eb8a03a405395ef8a941413a321d660c1062ba780930c8eca04f8de111fb698",
+        "changes": {
+            "typo_rating_label_size": "12px",
+            "typo_rating_label_weight": "extralight",
+            "show_more_button_bg_color": "#F8FAFC",
+            "show_more_button_border_color": "#DBE4F0",
+            "view_all_button_bg_color": "#FFFFFF",
+            "view_all_button_border_color": "#DBE4F0",
+            "view_all_button_text_color": "#1E3A8A",
+            "badge_show_rating_label": false,
+            "badge_show_title": false,
+            "badge_avatar_size": "29px",
+            "feed_header_show_rating_label": false,
+            "google_logo_bg_radius": "12px",
+            "google_logo_style": "full",
+            "rating_display_mode": "custom",
+            "rating_custom_label": "Rated Excellent",
+            "star_size_custom": 28,
+            "flyout_rating_custom_label": "Rated Excellent"
+        }
+    },
+    "feed_grid": {
+        "from": "07f931f3af5ebcacfbb660b1bb59131ede09f9feeca304172446ce3fd0d4e4e0",
+        "changes": {
+            "grid_show_view_all": false,
+            "feed_rows": 3,
+            "review_text_mode": "truncate",
+            "review_text_inline_more": "on"
+        }
+    },
+    "feed_classic_carousel": {
+        "from": "1a8e22a803825d1b0bb1152ca95d65648bac30e70372322fc41cee522d0148b1",
+        "changes": {
+            "ai_summary_enabled": false
+        }
+    },
+    "feed_reputation_snapshot": {
+        "from": "129cdc09ba980d945fcdfec09d4cbd04c3f74359cfe269364829c250fa77c011",
+        "changes": {
+            "ai_summary_enabled": false
+        }
+    }
+}

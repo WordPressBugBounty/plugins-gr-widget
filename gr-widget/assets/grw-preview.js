@@ -675,44 +675,423 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         return css.trim();
     }
 
-    function scopeCustomCss(css) {
-        css = sanitizeCustomCss(css);
+
+    const widgetAppearance = (function () {
+      const states = new WeakMap();
+      let sequence = 0;
+      const factoryInk = {
+        review_text: '24354c 24374e 263649 26374e 29374a e2e8f0',
+        review_author: '26374e 33465f 344459 425775 5d718c f1f5f9',
+        review_date: '768498 8390a0 8591a2 89919d 94a3b8',
+        link: '376eaf 3973be 416ba9 4a72a4 7890ad 93c5fd d9e4f4',
+        rating_label: '030509 1f1f1f 334155 55657a 758294 94a3b8 ffffff e2e8f0 f8fafc',
+        rating_value: '203047 243247 253448 7b8797 ffffff f8fafc',
+        business_name: '253448 d2e0f1 f8fafc',
+        review_count: '475569 68778b 7c889a 7b8797 7f8b9c 94a3b8 c7c7c7 e8f0fe b6c8df cbd5e1 e2e8f0',
+        ribbon_card_date: '89919d 94a3b8',
+        ribbon_card_meta: '26374e f8fafc',
+        ribbon_card_text: '424b5a e2e8f0',
+        ribbon_closed_meta: '8290a2 94a3b8',
+        ribbon_footer_text: '818fa3 94a3b8',
+        ribbon_footer_link: '416ba9 93c5fd',
+        flyout_review_count: '7c889a 94a3b8',
+        flyout_label: '64748b 94a3b8',
+        flyout_rating_label: '334155 94a3b8',
+        flyout_heading: '0f172a f8fafc',
+        show_more_button_text: '334155',
+        view_all_button_text: '1e3a8a',
+        ai_summary_theme_text: 'cbe0ff 14203a',
+        flyout_google_link: '93c5fd',
+        ai_summary_headline: '111827 f0f5ff',
+        ai_summary_label: '111827 f0f5ff',
+        ai_summary_themes_label: '111827 f0f5ff',
+        ai_summary_body: '545d76 bdcbe1',
+        ai_summary_pill: '155ee8 a9c9ff',
+        reviews_button_title: 'f8fafc',
+        review_request_headline: 'f8fafc',
+        review_request_kicker: '93c5fd',
+        review_request_body: 'cbd5e1',
+        showcase_title: 'f8fafc',
+        ribbon_closed_text: 'f1f5f9',
+        button: 'ffffff',
+        flyout_button: 'ffffff'
+      };
+      function factoryColor(role, color) {
+        return (factoryInk[role] || '').split(' ').includes(color.toLowerCase().replace(/^#/, ''));
+      }
+      function explicitInk(config) {
+        const result = new Set();
+        for (const key of Object.keys(config)) {
+          if (!/^(typo_.+_color|.*(?:text|label|link|title)_color)$/.test(key)) continue;
+          const color = String(config[key]).trim().toLowerCase().replace(/^#([a-f0-9])([a-f0-9])([a-f0-9])$/, '#$1$1$2$2$3$3');
+          if (!/^#[0-9a-f]{6}$/.test(color)) continue;
+          const role = key.replace(/^typo_/, '').replace(/_color$/, '');
+          if (!factoryColor(role, color)) result.add(parseInt(color.slice(1), 16));
+        }
+        return result;
+      }
+
+      function builderRules(css, root, state) {
         if (!css) return '';
-
-
-        if (css.indexOf('{') === -1) {
-            return '.grw-widget-root{' + css.replace(/;?\s*$/, '') + ';}';
+        const bare = !css.includes('{');
+        if (bare) css = '.grw-widget-root{' + css.replace(/;?\s*$/, '') + ';}';
+        const scope = '[data-grw-scope="w' + (++sequence) + '"]';
+        root.setAttribute('data-grw-scope', 'w' + sequence);
+        if (typeof CSSStyleSheet === 'undefined' || !CSSStyleSheet.prototype.replaceSync) {
+          return css.replace(/([^{}]+)\{/g, function (_, selector) {
+            return selector.split(',').map(function (part) {
+              return scope + (part.trim().startsWith('.grw-widget-root') ? '' : '.grw-widget-root ') + part.trim();
+            }).join(',') + '{';
+          });
         }
-        if (css.indexOf('.grw-widget-root') !== -1) return css;
-        return css.replace(/([^{}@\/][^{}@]*)\{/g, function (match, selector) {
-            const sel = String(selector).trim();
-            if (!sel || sel.indexOf('@') === 0) return match;
-            return sel.split(',').map(function (part) {
-                part = part.trim();
-                if (!part || part.indexOf('.grw-widget-root') === 0) return part;
-                return '.grw-widget-root ' + part;
-            }).join(',') + ' {';
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(css);
+        function compile(rules, important) {
+          let output = '';
+          for (const rule of rules) {
+            if (rule.type === 4 || rule.type === 12) {
+              output += (rule.type === 4 ? '@media ' : '@supports ') + rule.conditionText + '{' + compile(rule.cssRules, important) + '}';
+              continue;
+            }
+            if (rule.type !== 1) continue;
+            const selector = rule.selectorText;
+            const style = rule.style;
+            const properties = [];
+            let declarations = '';
+            for (const key of style) {
+              if (Boolean(style.getPropertyPriority(key)) !== important) continue;
+              properties.push(key);
+              declarations += key + ':' + style.getPropertyValue(key) + '!important;';
+            }
+            if (!declarations) continue;
+            if (properties.includes('color') && !style.getPropertyValue('-webkit-text-fill-color')) {
+              properties.push('-webkit-text-fill-color');
+              declarations += '-webkit-text-fill-color:currentColor!important;';
+            }
+            if (properties.includes('-webkit-text-fill-color')) declarations += '--grw-builder-ink:1!important;';
+            if (properties.some(key => key.includes('text-stroke'))) declarations += '--grw-builder-stroke:1!important;';
+            state.rules.push({ selector, properties });
+            if (selector.includes('::') && typeof CSSScopeRule !== 'undefined') {
+              output += '@scope(' + scope + '){' + selector.replace(/\.grw-widget-root\b/g, ':scope') + '{' + declarations + '}}';
+            } else {
+              output += scope + ':is(' + selector + '),' + scope + ' :is(' + selector + '){' + declarations + '}';
+            }
+          }
+          return output;
+        }
+        return '@layer grw-explicit,grw-builder;@layer grw-explicit{' + compile(sheet.cssRules, true) +
+          '}@layer grw-builder{' + compile(sheet.cssRules, false) + '}';
+      }
+
+      function write(state, el, key, value, priority) {
+        const old = el.style.getPropertyValue(key);
+        const strength = el.style.getPropertyPriority(key);
+        el.style.setProperty(key, value, priority);
+        const applied = el.style.getPropertyValue(key);
+        state.undo.push(function () {
+          if (el.style.getPropertyValue(key) === applied && el.style.getPropertyPriority(key) === priority) {
+            el.style.setProperty(key, old, strength);
+          }
         });
-    }
+      }
+      function restore(state) {
+        while (state.undo.length) state.undo.pop()();
+      }
+      function allowBuilderOverrides(root, state) {
+        for (const rule of state.rules) {
+          const selector = rule.selector.replace(/:(hover|active|focus-visible|focus-within|focus)\b/g, '');
+          let matches;
+          try {
+            matches = Array.from(root.querySelectorAll(selector));
+            if (root.matches(selector)) matches.push(root);
+          } catch (_) { continue; }
+          for (const el of matches) {
+            for (const key of rule.properties) {
+              if (el.style.getPropertyPriority(key)) write(state, el, key, el.style.getPropertyValue(key), '');
+            }
+          }
+        }
+      }
 
-    function injectCustomCssInPreview(host, css) {
-        if (!host) return;
-        css = scopeCustomCss(css);
-        let styleEl = host.querySelector('style[data-grw-custom-css]');
-        if (!css) {
-            if (styleEl) styleEl.remove();
+      function rgb(color) {
+        if (!color || !color.startsWith('rgb')) return null;
+        return color.match(/[\d.]+/g).map(Number);
+      }
+      function over(a, b) {
+        if (a[3] === undefined || a[3] === 1) return a;
+        return a.slice(0, 3).map((v, i) => v * a[3] + b[i] * (1 - a[3]));
+      }
+      function luminance(color) {
+        function linear(n) {
+          const x = n / 255;
+          return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4);
+        }
+        return .2126 * linear(color[0]) + .7152 * linear(color[1]) + .0722 * linear(color[2]);
+      }
+      function contrast(a, b) {
+        return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+      }
+
+      function currentDesign(c) {
+        return c && (c.builderPreview || c.marketingPreview || c.layoutPickerPreview || Number(c.builder_appearance_revision) >= 18);
+      }
+      function usesPortraitControls(c) {
+        return currentDesign(c) || !!(c && ([false, 0, '0'].includes(c.reviewer_avatars_visible) ||
+          Number(c.reviewer_avatar_border_width) >= 0 || Number(c.reviewer_avatar_size) > 0 ||
+          Number(c.mini_mobile_avatar_size) > 0 || portraitRoles.some(([, key]) => key && Number(c[key]) > 0)));
+      }
+      function avatarsVisible(c) {
+        if (!usesPortraitControls(c)) return true;
+        const key = /^badge_(avatar|stacked|review_request|inline_reviews|micro_strip)$/.test(c.layout)
+          ? 'badge_show_avatars' : 'reviewer_avatars_visible';
+        return ![false, 0, '0'].includes(c[key]);
+      }
+      function stickerScale(c) {
+        return currentDesign(c) ? Math.min(120, Math.max(65, Number(c.sticker_size_percent) || 85)) / 100 : 1;
+      }
+      function ringWidth(c) {
+        if (!currentDesign(c)) return 13;
+        return Math.min(16, Math.max(0, Number(c.classic_sticker_ring_width ?? 11))) / stickerScale(c);
+      }
+
+      const portraitRoles = [
+        ['.grw-popup-avatar-wrap', 'review_popup_avatar_size'],
+        ['.grw-flyout-review-card', 'review_panel_avatar_size'],
+        ['.grw-photo-lightbox-panel', 'review_lightbox_avatar_size'],
+        ['.grw-ss-faces', 'signature_stack_avatar_size'],
+        ['.grw-ss-dialog-author', 'signature_dialog_avatar_size'],
+        ['.grw-qt-dialog-avatar', 'quote_dialog_avatar_size'],
+        ['.grw-pp-person', 'pocket_author_avatar_size'],
+        ['.grw-pp-review-tabs', 'pocket_tabs_avatar_size'],
+        ['.og-story-photo--fallback', 'spotlight_fallback_avatar_size'],
+        ['.grw-og-dialog-author', 'spotlight_dialog_avatar_size'],
+        ['.og-face-stack,.grw-avatar-face,.lf-face,.grw-avatar-stack__face', null]
+      ];
+      function portraitStyles(root, state) {
+        const c = state.config;
+        if (currentDesign(c) && ['sticker_light', 'sticker_bold', 'sticker_tag'].includes(c.layout)) {
+          root.querySelectorAll('.grw-sticker-shape').forEach(el => write(state, el, 'zoom', String(stickerScale(c)), ''));
+        }
+        if (!usesPortraitControls(c)) return;
+        const hidden = !avatarsVisible(c);
+        const border = Number(c.reviewer_avatar_border_width ?? -1);
+        if (!hidden && border < 0 && !Number(c.reviewer_avatar_size) &&
+            !Number(c.mini_mobile_avatar_size) && !portraitRoles.some(([, key]) => key && Number(c[key])) &&
+            !root.querySelector('[data-grw-portrait]:not(img)')) return;
+        function set(el, name, value) { write(state, el, name, value, 'important'); }
+        if (hidden) {
+          root.querySelectorAll('.grw-avatar-faces,.lf-faces,.grw-avatar-stack,.grw-list-review__avatar,.grw-rs-faces,.grw-qt-portraits,.grw-ss-faces,.grw-pp-faces,.og-face-stack,.grw-popup-avatar-wrap,.og-author>span:first-child:not(:only-child)').forEach(el => set(el, 'display', 'none'));
+        }
+        root.querySelectorAll('.grw-mini-slider-card').forEach(el => {
+          if (hidden) set(el, '--grw-mini-quote', 'none');
+          if (hidden || Number(c.reviewer_avatar_size)) {
+            const px = hidden ? 0 : Number(c.reviewer_avatar_size);
+            set(el, '--grw-mini-inset', (px ? px + 44 : 25) + 'px');
+            set(el, '--grw-mini-quote-x', (px + 1) + 'px');
+            set(el, '--grw-mini-quote-y', (px + 11) + 'px');
+          }
+        });
+        root.querySelectorAll('[data-grw-portrait],.grw-pp-person>img,.grw-review-avatar-initials,.grw-p97-avatar,.grw-ss-avatar,.grw-qt-dialog-avatar,.grw-avatar-face-img,.grw-avatar-stack__img,.og-avatar,.grw-mini-slider-avatar').forEach(el => {
+          const frame = el.closest('.grw-avatar-face,.grw-avatar-stack__face,.lf-face,.grw-rs-face,.grw-pp-face');
+          const face = frame || el;
+          if (hidden) {
+            const tab = el.closest('.grw-pp-review-tabs button');
+            if (tab) {
+              set(tab, 'width', '12px');
+              set(tab, 'height', '12px');
+              set(tab, 'background', tab.getAttribute('aria-pressed') === 'true' ? '#4274da' : '#b6c5dd');
+            }
+            set(face, 'display', 'none');
             return;
+          }
+          if (el.hasAttribute('data-grw-portrait') && el.tagName !== 'IMG') {
+            set(el, 'display', 'inline-flex');
+            set(el, 'align-items', 'center');
+            set(el, 'justify-content', 'center');
+            set(el, 'box-sizing', 'border-box');
+            set(el, 'border-radius', '50%');
+            set(el, 'background', '#e4ecfc');
+            set(el, 'color', '#284475');
+            set(el, 'font-weight', '600');
+            set(el, 'line-height', '1');
+            set(el, 'font-size', Math.max(8, Math.round((face.offsetWidth || 32) * .32)) + 'px');
+          }
+          const role = portraitRoles.find(([selector]) => el.closest(selector));
+          let key = role ? role[1] : 'reviewer_avatar_size';
+          if (el.closest('.grw-mini-slider-card') && getComputedStyle(el).position !== 'absolute') key = 'mini_mobile_avatar_size';
+          const size = key && Number(c[key]) ? Math.max(16, Math.min(80, Number(c[key]))) : 0;
+          if (size) {
+            const px = size + 'px';
+            const slot = el.closest('.grw-popup-avatar-wrap,.grw-list-review__avatar,.og-author>span:first-child,.grw-qt-person,.grw-pp-review-tabs button,.og-story-thumb.og-story-photo--fallback');
+            [face, slot].forEach(node => {
+              if (!node) return;
+              const length = node.matches('.grw-qt-person,.grw-pp-review-tabs button') ? (size + 6) + 'px' : px;
+              ['width', 'height', 'min-width', 'min-height', 'max-width', 'max-height'].forEach(name => set(node, name, length));
+              set(node, 'box-sizing', 'border-box');
+              set(node, 'flex-shrink', '0');
+            });
+            if (el.tagName !== 'IMG') set(el, 'font-size', Math.round(size * .34) + 'px');
+          }
+          if (border >= 0) {
+            const width = Math.min(8, border);
+            const color = /^#[0-9a-f]{6}$/i.test(c.reviewer_avatar_border_color) ? c.reviewer_avatar_border_color : '#fff';
+            set(face, 'box-sizing', 'border-box');
+            set(face, 'border', width + 'px solid ' + color);
+            if (frame) set(el, 'border', '0');
+          }
+          if (frame && (size || border >= 0 || el.tagName !== 'IMG')) {
+            ['width', 'height'].forEach(name => set(el, name, '100%'));
+            if (!frame.matches('.grw-rs-face')) set(frame, 'overflow', 'hidden');
+          }
+        });
+      }
+      function resolve(root, state) {
+        restore(state);
+        portraitStyles(root, state);
+        allowBuilderOverrides(root, state);
+        if (!root.isConnected || !root.getClientRects().length) return;
+        const protectedInk = explicitInk(state.config);
+        let owner = root;
+        while (owner && !owner.__grwCreditStop) owner = owner.parentElement;
+        const managedCredit = owner ? root.querySelector('.grw-branding-link') : null;
+        const surfaces = new Map();
+        const changes = [];
+        function surface(el) {
+          if (!el) return [255, 255, 255];
+          if (surfaces.has(el)) return surfaces.get(el);
+          const style = getComputedStyle(el);
+          let fill = rgb(style.backgroundColor);
+          if (style.backgroundImage !== 'none') {
+            fill = null;
+            const plate = el.querySelector(':scope>.grw-sticker-classic__inner');
+            if (plate && getComputedStyle(plate).backgroundImage === 'none') {
+              fill = rgb(getComputedStyle(plate).backgroundColor);
+            } else if (/^linear-gradient\([^)]*rgb/.test(style.backgroundImage)) {
+              const stops = (style.backgroundImage.match(/rgba?\([^)]+\)/g) || []).map(rgb);
+              if (stops.length >= 2 && !style.backgroundImage.includes('),url(') &&
+                  stops.every(stop => stop && stop.length === 3)) {
+                stops.sort((a, b) => luminance(a) - luminance(b));
+                const first = stops[0], last = stops[stops.length - 1];
+                if (luminance(first) >= .3) fill = first;
+                if (luminance(last) < .17) fill = last;
+              }
+            }
+          }
+          let result = fill;
+          if (fill && fill[3] < 1) {
+            const parent = surface(el.parentElement || el.getRootNode().host);
+            result = parent && over(fill, parent);
+          }
+          surfaces.set(el, result);
+          return result;
         }
-        if (!styleEl) {
-            styleEl = document.createElement('style');
-            L.attribute(styleEl, 'data-grw-custom-css', '1', null);
-            host.insertBefore(styleEl, host.firstChild);
+        const walker = document.createTreeWalker(root, 4);
+        const checked = new Set();
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          const el = node.parentElement;
+          if (!el || checked.has(el) || !node.nodeValue.trim() || el.matches('style,script,noscript,option') || el.ownerSVGElement) continue;
+          checked.add(el);
+          if (managedCredit?.contains(el) || !el.getClientRects().length) continue;
+          const style = getComputedStyle(el);
+          if (style.visibility === 'hidden' || style.getPropertyValue('--grw-builder-ink')) continue;
+          const ink = rgb(style.webkitTextFillColor || style.color);
+          if (!ink || ink[3] === 0 || protectedInk.has((ink[0] << 16) + (ink[1] << 8) + ink[2])) continue;
+          const bg = surface(el);
+          if (!bg) continue;
+          const light = luminance(bg);
+          const size = parseFloat(style.fontSize);
+          const min = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700) ? 3 : 4.5;
+          if (contrast(luminance(over(ink, bg)), light) >= min) continue;
+          const dark = light < .179;
+          if (/^[★☆\s]+$/.test(node.nodeValue)) {
+            if (contrast(luminance(ink), light) < 3 && !parseFloat(style.webkitTextStrokeWidth) &&
+                !style.getPropertyValue('--grw-builder-stroke') &&
+                [0xfbbc04,0xfbbc05,0xf9b400,0xf9b600,0xefad16,0x4285f4,0xea4335,0x34a853].includes((ink[0] << 16) + (ink[1] << 8) + ink[2])) {
+              changes.push([el, null, dark ? '#fff' : '#735014']);
+            }
+            continue;
+          }
+          const muted = /date|meta|count|time|branding/.test(el.className);
+          const link = el.matches('a,button,[role=button]') || /link|more|read/.test(el.className);
+          const candidate = link ? (dark ? [147,197,253] : [33,93,168])
+            : muted ? (dark ? [203,213,225] : [82,99,122]) : (dark ? [248,250,252] : [36,53,76]);
+          const value = contrast(luminance(candidate), light) >= min ? 'rgb(' + candidate.join(',') + ')' : dark ? '#fff' : '#000';
+          changes.push([el, value]);
         }
-        L.text(styleEl, css, null);
+        for (const [el, value, stroke] of changes) {
+          if (stroke) {
+            write(state, el, '-webkit-text-stroke-color', stroke, '');
+            write(state, el, '-webkit-text-stroke-width', '.65px', '');
+            write(state, el, 'paint-order', 'stroke fill', '');
+            continue;
+          }
+          write(state, el, 'color', value, 'important');
+          write(state, el, '-webkit-text-fill-color', 'currentColor', 'important');
+        }
+      }
+
+      function apply(root, config) {
+        if (!root) return;
+        const previous = states.get(root);
+        if (previous) {
+          previous.observer?.disconnect();
+          previous.resize?.disconnect();
+          restore(previous);
+          previous.style?.remove();
+        }
+        const state = { config, undo: [], rules: [] };
+        states.set(root, state);
+        root.removeAttribute('data-grw-scope');
+        let css = builderRules(sanitizeCustomCss(config.custom_css), root, state);
+        if (config.layout === 'feed_mini_slider' && (!avatarsVisible(config) || Number(config.reviewer_avatar_size))) {
+          css = '.grw-mini-slider-card:before{left:var(--grw-mini-quote-x,62px);top:var(--grw-mini-quote-y,72px);display:var(--grw-mini-quote,grid)}' +
+            '.grw-mini-slider-card>.grw-mini-slider-review{padding-left:var(--grw-mini-inset,105px)}' +
+            '@container grw-widget (max-width:480px){.grw-mini-slider-card>.grw-mini-slider-review{padding-left:18px}}' + css;
+        }
+        if (css) {
+          state.style = document.createElement('style');
+          state.style.setAttribute('data-grw-custom-css', '1');
+          state.style.textContent = css;
+          root.appendChild(state.style);
+        }
+        resolve(root, state);
+        if (typeof requestAnimationFrame !== 'function') return;
+        function schedule() {
+          if (state.pending) return;
+          state.pending = true;
+          requestAnimationFrame(function () {
+            state.pending = false;
+            if (root.isConnected && states.get(root) === state) resolve(root, state);
+          });
+        }
+        if (typeof MutationObserver !== 'undefined') {
+          state.observer = new MutationObserver(schedule);
+          state.observer.observe(root, { childList: true, characterData: true, subtree: true });
+        }
+        if (typeof ResizeObserver !== 'undefined') {
+          let width = root.clientWidth;
+          state.resize = new ResizeObserver(function () {
+            if (root.clientWidth !== width) {
+              width = root.clientWidth;
+              schedule();
+            }
+          });
+          state.resize.observe(root);
+        }
+      }
+      return { apply, factoryColor, avatarsVisible, ringWidth, currentDesign, usesPortraitControls, patch(root, updates) {
+        apply(root, Object.assign({}, states.get(root)?.config, updates));
+      } };
+    })();
+
+
+    function appearanceRoot(host) {
+        return host.querySelector('.grw-widget-root') || host;
     }
 
     function patchCustomCssInPreview(host, css) {
-        injectCustomCssInPreview(host, css);
+        widgetAppearance.patch(appearanceRoot(host), { custom_css: css });
         return true;
     }
 
@@ -894,7 +1273,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         if (!opts) return true;
 
         if (element === 'author_avatar') {
-            return true;
+            return widgetAppearance.avatarsVisible(opts);
         }
         const key = layout + '_show_' + element;
         if (Object.prototype.hasOwnProperty.call(opts, key)) {
@@ -3084,7 +3463,7 @@ return renderDescriptor(descriptors[Number(id)],ctx).replace(/&/g,'&amp;').repla
         const themeName = String(theme || (opts && opts.theme) || '').toLowerCase();
 
 
-        if (custom && themeName === 'dark' && isGenericLightTypoSeed(custom)) custom = '';
+        if (custom && themeName === 'dark' && widgetAppearance.factoryColor(role, custom) && isGenericLightTypoSeed(custom)) custom = '';
         if (custom === 'multicolour') return typoColorInlineDecl(GOOGLE_BLUE);
         if (custom) return typoColorInlineDecl(custom);
         if (role === 'flyout_button') {
@@ -6910,7 +7289,7 @@ if(showCount && !countInline){ stackH+=countRowH || 16;stackItems++;}
 if(showLogo){ stackH+=logoWordmark ? 30 : Math.max(18,Math.ceil((logoIconPx || 16)+6));stackItems++;}
 if(stackItems>1)stackH+=(stackItems-1)*gap;return stackH;}
 function stickerCircularCssVars(opts,rowCount,sizingOpts){
-sizingOpts=sizingOpts || {};const showLabel=!!sizingOpts.showLabel;const showValue=!!sizingOpts.showValue;const showStars=!!sizingOpts.showStars;const showCount=!!sizingOpts.showCount;const showLogo=!!sizingOpts.showLogo;const isClassic=!!sizingOpts.classic;const countInline=showStars && showCount && isShortReviewCountFormat(opts);const logoWordmark=showLogo && googleLogoStyleOpt(opts)==='full';const verifiedExtra=stickerCircularVerifiedExtra(opts,showCount,countInline);const logoIconPx=sizingOpts.logoIconPx || 16;const starPx=sizingOpts.starPx || stickerCircularStarPx(opts);const valuePx=sizingOpts.valuePx || stickerCircularValuePx(opts);const labelText=stickerCircularPlainText(sizingOpts.labelText || '',opts);const valueText=stickerCircularPlainText(sizingOpts.valueText || '4.8',opts);const countText=stickerCircularPlainText(sizingOpts.countText || '',opts);const labelPx=sizingOpts.labelPx || 12;const countPx=sizingOpts.countPx || 12;const gap=3;const ring=isClassic ? 6 : 0;const innerInset=isClassic ? 7 : 0;const padX=isClassic ? 13 : 14;const shellInset=ring+innerInset;const padEdgeMin=9;const labelShift=isClassic && showLabel ? 3 : 0;const absFloor=96;const maxCap=isClassic ? 220 : 185;const sizeBuffer=isClassic ? 5 : 4;let contentMax=64;if(showLabel && labelText){
+sizingOpts=sizingOpts || {};const showLabel=!!sizingOpts.showLabel;const showValue=!!sizingOpts.showValue;const showStars=!!sizingOpts.showStars;const showCount=!!sizingOpts.showCount;const showLogo=!!sizingOpts.showLogo;const isClassic=!!sizingOpts.classic;const countInline=showStars && showCount && isShortReviewCountFormat(opts);const logoWordmark=showLogo && googleLogoStyleOpt(opts)==='full';const verifiedExtra=stickerCircularVerifiedExtra(opts,showCount,countInline);const logoIconPx=sizingOpts.logoIconPx || 16;const starPx=sizingOpts.starPx || stickerCircularStarPx(opts);const valuePx=sizingOpts.valuePx || stickerCircularValuePx(opts);const labelText=stickerCircularPlainText(sizingOpts.labelText || '',opts);const valueText=stickerCircularPlainText(sizingOpts.valueText || '4.8',opts);const countText=stickerCircularPlainText(sizingOpts.countText || '',opts);const labelPx=sizingOpts.labelPx || 12;const countPx=sizingOpts.countPx || 12;const gap=3;const ring=isClassic ?(widgetAppearance.currentDesign(opts)? widgetAppearance.ringWidth(opts): 6): 0;const innerInset=isClassic && !widgetAppearance.currentDesign(opts)? 7 : 0;const padX=isClassic ? 13 : 14;const shellInset=ring+innerInset;const padEdgeMin=9;const labelShift=isClassic && showLabel ? 3 : 0;const absFloor=96;const maxCap=isClassic ? 220 : 185;const sizeBuffer=isClassic ? 5 : 4;let contentMax=64;if(showLabel && labelText){
 contentMax=Math.max(contentMax,Math.ceil(labelText.length*stickerCircularLabelCharWidth(labelPx))+14);}
 if(showValue)contentMax=Math.max(contentMax,Math.ceil(valueText.length*valuePx*0.56)+8);if(showStars){
 let starsW=Math.ceil(5*starPx*1.08);if(countInline && countText){
@@ -7452,7 +7831,7 @@ if(!opts)return true;if(opts.reviewerAvatars===false)return false;layout=layout 
 const value=opts[key];if(value===false || value===0 || value==='0')return false;}
 return true;}
 function applyReviewerAvatarPlanLimits(items,opts){
-if(!items || !items.length)return items || [];if(showReviewerProfilePhotosOpt(opts,opts && opts.layout))return items;return items.map(function(r){
+if(!items || !items.length)return items || [];if(widgetAppearance.avatarsVisible(opts)&& showReviewerProfilePhotosOpt(opts,opts && opts.layout))return items;return items.map(function(r){
 if(!r.profile_photo_url)return r;return Object.assign({},r,{ profile_photo_url: null });});}
 function applyReviewPhotoPlanLimits(items,opts){
 if(!items || !items.length)return items || [];if(opts && opts.forDrawer){
@@ -7469,9 +7848,9 @@ var letters=words.map(initial);return letters.every(Boolean)? letters.map(functi
 function reviewAvatarInitialsCircleCss(){
 return '.grw-review-avatar-initials{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex-shrink:0!important;aspect-ratio:1/1!important;border-radius:50%!important;line-height:1!important;padding:0!important;margin:0!important;width:40px;height:40px;}'+'.grw-review-avatar-initials.w-7{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;}'+'.grw-review-avatar-initials.w-8{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;}'+'.grw-review-avatar-initials.w-10{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;}'+'.grw-review-avatar-initials.w-11{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;}';}
 function authorAvatarHtml(review,showAvatars,opts){
-if(showAvatars===false)return '';const usePhoto=review.profile_photo_url && showReviewerProfilePhotosOpt(opts,opts && opts.layout);if(usePhoto){
-return '<img src="' + esc(review.profile_photo_url) + '" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-10 h-10 rounded-full object-cover shrink-0 shadow-md" style="aspect-ratio:1/1;border-radius:50%;object-fit:cover;flex-shrink:0;" />';}
-return '<div class="w-10 h-10 rounded-full grw-review-avatar-initials bg-gradient-to-br ' + review.gradient + ' text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-md" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;flex-shrink:0;box-sizing:border-box;aspect-ratio:1/1;line-height:1;">'+esc(review.initials)+'</div>';}
+const marker=widgetAppearance.usesPortraitControls(opts)? ' data-grw-portrait' : '';if(showAvatars===false)return '';const usePhoto=review.profile_photo_url && showReviewerProfilePhotosOpt(opts,opts && opts.layout);if(usePhoto){
+return '<img src="' + esc(review.profile_photo_url) + '" alt=""'+marker+' width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-10 h-10 rounded-full object-cover shrink-0 shadow-md" style="aspect-ratio:1/1;border-radius:50%;object-fit:cover;flex-shrink:0;" />';}
+return '<div class="w-10 h-10 rounded-full grw-review-avatar-initials bg-gradient-to-br ' + review.gradient + ' text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-md"'+marker+' style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;flex-shrink:0;box-sizing:border-box;aspect-ratio:1/1;line-height:1;">'+esc(review.initials)+'</div>';}
 const FEED_TEXT_MAX_WITH_PHOTOS=140;const FEED_TEXT_MAX_NO_PHOTOS=480;const FEED_LINE_CLAMP_WITH_PHOTOS=3;const FEED_LINE_CLAMP_NO_PHOTOS_DEFAULT=10;const FEED_LINE_CLAMP_GRID_NO_PHOTOS=8;function reviewPhotoDedupeKey(url){
 const trimmed=String(url || '').trim();if(!trimmed)return '';if(trimmed.indexOf('googleusercontent.com')>=0){
 const slashPos=trimmed.lastIndexOf('/');const equalsPos=trimmed.lastIndexOf('=');if(equalsPos>slashPos){
@@ -7786,7 +8165,7 @@ photoLightboxUrls=[];photoLightboxIndex=0;} else {
 applyPhotoLightboxGalleryEntry(photoLightboxGallery[photoLightboxGalleryIndex]);}
 const panel=document.getElementById('grw-photo-lightbox-panel-body');if(panel)L.html(panel,renderPhotoLightboxPanel(review,photoLightboxOpts,photoLightboxPlace),opts);const lightboxPanel=root.querySelector('.grw-photo-lightbox-panel');if(lightboxPanel){
 lightboxPanel.style.cssText=typographyCssVariables(photoLightboxOpts,photoLightboxOpts.theme || 'light');}
-syncPhotoLightboxSlide();root.classList.add('grw-photo-lightbox-open');photoLightboxOpen=true;if(!isBuilderPreviewPage()){
+syncPhotoLightboxSlide();root.classList.add('grw-photo-lightbox-open');widgetAppearance.apply(root,opts);photoLightboxOpen=true;if(!isBuilderPreviewPage()){
 document.body.style.overflow='hidden';}
 if(photoLightboxKeyHandler)document.removeEventListener('keydown',photoLightboxKeyHandler);photoLightboxKeyHandler=function(e){
 if(!photoLightboxOpen)return;if(e.key==='Escape')closeReviewPhotoLightbox();else if(e.key==='ArrowLeft')stepReviewPhotoLightbox(-1);else if(e.key==='ArrowRight')stepReviewPhotoLightbox(1);};document.addEventListener('keydown',photoLightboxKeyHandler);}
@@ -8474,6 +8853,7 @@ const writeReviewHtml=flyoutWriteReviewHtml(place,drawerOpts,'popup');const view
         applyCurrentReviewPhotoControls(root, Object.assign({}, drawerOpts, {builderPreview: !!opts.builderPreview || !!drawerOpts.builderPreview}));
         syncAiSummaryReferenceTypography(root,Object.assign({},drawerOpts,{builderPreview:!!opts.builderPreview||!!drawerOpts.builderPreview}));
         wireAiSummaryReference(root, Object.assign({}, drawerOpts, {builderPreview: !!opts.builderPreview || !!drawerOpts.builderPreview}), place, items);
+        widgetAppearance.apply(root, drawerOpts);
         const closeBtn = root.querySelector('.grw-drawer-close');
         if (closeBtn && !scoped) closeBtn.focus();
 
@@ -9242,6 +9622,7 @@ const readBtn=root.querySelector('.grw-qt-read');let qtInvoker=null;const qtDial
             qtInvoker = button;
             if (typeof qtDialog.showModal === 'function') qtDialog.showModal();
             else L.attribute(qtDialog, 'open', '', null);
+            widgetAppearance.apply(qtDialog, opts);
         }
         qtDialog.addEventListener('click', function (event) {
             if (event.target.closest('.grw-qt-dialog-close')) qtDialog.close();
@@ -9311,7 +9692,7 @@ L.text(button,L.msg("reviews.read_more"),null);L.attribute(button,'aria-expanded
 root.addEventListener('click',function(event){
 const button=event.target.closest('button');if(!button || !root.contains(button))return;if(button.hasAttribute('data-grw-ss-review'))select(Number(button.getAttribute('data-grw-ss-review')));else if(button.classList.contains('grw-ss-next'))select(selected+1);else if(button.classList.contains('grw-ss-read-more')){
 const panel=button.closest('.grw-ss-panel');const expanded=panel.classList.toggle('grw-ss-expanded');L.attribute(button,'aria-expanded',String(expanded),null);L.text(button,expanded ? L.msg("reviews.show_less"): L.msg("reviews.read_more"),null);} else if(button.classList.contains('grw-ss-all-reviews')){
-event.preventDefault();event.stopPropagation();ssInvoker=button;if(typeof ssDialog.showModal==='function')ssDialog.showModal();else L.attribute(ssDialog,'open','',null);}
+event.preventDefault();event.stopPropagation();ssInvoker=button;if(typeof ssDialog.showModal==='function')ssDialog.showModal();else L.attribute(ssDialog,'open','',null);widgetAppearance.apply(ssDialog,opts);}
 });if(tablist){
 tablist.addEventListener('keydown',function(event){
 const horizontal=tablist.getAttribute('aria-orientation')==='horizontal';const previous=horizontal ? 'ArrowLeft' : 'ArrowUp';const next=horizontal ? 'ArrowRight' : 'ArrowDown';if([previous,next,'Home','End'].indexOf(event.key)<0)return;event.preventDefault();select(event.key==='Home' ? 0 : event.key==='End' ? tabs.length-1 : selected+(event.key===previous ?-1 : 1),true);});}
@@ -9346,7 +9727,7 @@ function openPopover(){
 if(hasPopover){
 if(!isOpen())popover.showPopover();} else {
 L.attribute(popover,'data-grw-pp-open','true',localeOpts);popover.style.display='block';}
-L.attribute(root,'data-open','true',localeOpts);if(ratingBtn)L.attribute(ratingBtn,'aria-expanded','true',localeOpts);measure();const closeBtn=popover.querySelector('.grw-pp-close');if(closeBtn)closeBtn.focus({ preventScroll: true });}
+L.attribute(root,'data-open','true',localeOpts);if(ratingBtn)L.attribute(ratingBtn,'aria-expanded','true',localeOpts);measure();widgetAppearance.apply(popover,opts);const closeBtn=popover.querySelector('.grw-pp-close');if(closeBtn)closeBtn.focus({ preventScroll: true });}
 function closePopover(){
 if(hasPopover)popover.hidePopover();else {
 L.attribute(popover,'data-grw-pp-open','false',localeOpts);popover.style.display='none';}
@@ -9366,7 +9747,7 @@ const expanded=popover.getAttribute('data-expanded')!=='true';L.attribute(popove
 });if(hasPopover){
 popover.addEventListener('toggle',function(event){
 const open=event.newState==='open';L.attribute(root,'data-open',String(open),localeOpts);if(ratingBtn)L.attribute(ratingBtn,'aria-expanded',String(open),localeOpts);if(open){
-measure();const closeBtn=popover.querySelector('.grw-pp-close');if(closeBtn)closeBtn.focus({ preventScroll: true });} else if(invoker && invoker.isConnected)invoker.focus({ preventScroll: true });});} else {
+measure();widgetAppearance.apply(popover,opts);const closeBtn=popover.querySelector('.grw-pp-close');if(closeBtn)closeBtn.focus({ preventScroll: true });} else if(invoker && invoker.isConnected)invoker.focus({ preventScroll: true });});} else {
 popover.style.display='none';}
 window.addEventListener('resize',position,{ passive: true });window.addEventListener('scroll',position,{ passive: true });if(typeof ResizeObserver==='function')new ResizeObserver(position).observe(root);if(document.fonts && document.fonts.ready)document.fonts.ready.then(measure);}
 function reputationSnapshotCss(){
@@ -10172,6 +10553,7 @@ const quoteCount=photos.length ? 2 : Math.min(4,Math.max(2,items.length));const 
     // cannot leave initials on the strip while Avatar photos stays on.
     function ribbonShowsFaceStackOpt(opts) {
         if (!layoutShowsOpt(opts, 'review_ribbon', 'avatars')) return false;
+        if (widgetAppearance.currentDesign(opts)) return widgetAppearance.avatarsVisible(opts);
         const key = 'review_ribbon_show_author_avatar';
         if (opts && key in opts) {
             const value = opts[key];
@@ -10232,7 +10614,7 @@ const person=esc(displayReviewAuthorName(r,opts,r.name)||(L.msg("reviews.reviewe
 ? '<blockquote class="og-ribbon-card-text" id="' + quoteId + '">“'+quote+'”</blockquote>'+'<button type="button" class="og-ribbon-more" hidden aria-expanded="false" aria-controls="' + quoteId + ("\">" + L.msg("reviews.read_more") + "</button>")
                 : '';
             const authorName = showAuthor ? '<strong class="og-ribbon-card-author">' + person + '</strong>' : '';
-            const cardAvatar = showAvatars ? '<span>' + ogAvatarHtml(r, 37, opts) + '</span>' : '';
+            const cardAvatar = (widgetAppearance.currentDesign(opts) ? widgetAppearance.avatarsVisible(opts) : showAvatars) ? '<span>' + ogAvatarHtml(r, 37, opts) + '</span>' : '';
             return '<article class="og-ribbon-review"' + reviewLightboxAttrs(i, r.name, r.id) + '>' + cardStars +
                 quoteHtml +
                 previewPhotosAfterText(r, showPhotos, opts, 'feed_review_ribbon') +
@@ -10576,7 +10958,7 @@ const person=esc(displayReviewAuthorName(r,opts,r.name)||(L.msg("reviews.reviewe
         if (photoOnly) {
             L.html(dialog, ("<header><h2>" + L.msg("photos.closer") + "</h2><button type=\"button\" class=\"grw-og-dialog-close\" aria-label=\""+L.msg("navigation.close_photo")+"\">×</button></header>")+photo,opts);} else {
 const t=tokensFromOpts(opts || {});const stars=previewStarsMarkup(review.rating || rating,headerStarOpts(opts || {}),t,14,'og-stars');const avatar=authorAvatarHtml(review,true,Object.assign({},opts || {},{ layout: 'feed_photo_spotlight' }));L.html(dialog,("<header><h2>"+L.msg("reviews.customer")+"</h2><button type=\"button\" class=\"grw-og-dialog-close\" aria-label=\""+L.msg("reviews.close_customer")+"\">×</button></header>")+'<div class="grw-og-dialog-author">'+avatar+'<span><strong>'+person+'</strong><small>'+when+'</small></span></div>'+'<div class="grw-og-dialog-stars">'+stars+'</div>'+'<blockquote>“'+linkedReviewTextHtml(String(review.text || '').trim())+'”</blockquote>'+photo,opts);}
-if(typeof dialog.showModal==='function')dialog.showModal();}
+if(typeof dialog.showModal==='function')dialog.showModal();widgetAppearance.apply(dialog,opts);}
 function initPreviewOgStory(host){
 const root=host.querySelector('[data-grw-og-story]');if(!root || root.__grwOgStoryBound)return;root.__grwOgStoryBound=true;const opts=host.__grwLightboxOpts || {};const rating=(opts.previewPlace && opts.previewPlace.rating)||(host.__grwLightboxPlace && host.__grwLightboxPlace.rating)|| 4.8;const count=(opts.previewPlace && opts.previewPlace.review_count)||(host.__grwLightboxPlace && host.__grwLightboxPlace.review_count)|| 0;const tabs=root.querySelectorAll('.og-story-tabs button');if(!tabs.length)return;let index=0;const main=root.querySelector('.og-story-main');const countEl=root.querySelector('.og-story-count');const live=root.querySelector('.og-live');function reviewFromTab(tab){
 const image=tab.getAttribute('data-story-image')|| '';return {
@@ -15054,7 +15436,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         const custom = sanitizeTypoColor(opts && opts['typo_' + role + '_color']);
         if (!custom || custom === 'multicolour') return '';
         const themeName = String((opts && opts.theme) || '').toLowerCase();
-        if (themeName === 'dark' && isGenericLightTypoSeed(custom)) return '';
+        if (themeName === 'dark' && widgetAppearance.factoryColor(role, custom) && isGenericLightTypoSeed(custom)) return '';
         return custom;
     }
 
@@ -15522,6 +15904,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
             });
         }
         syncCurrentReviewCountBadges(host, opts);
+        widgetAppearance.patch(appearanceRoot(host), opts);
         return true;
     }
 
@@ -15880,6 +16263,7 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         let layoutCtx = syncPreviewLayoutOpts(layout === 'header' ? 'sticker_light' : layout, opts);
         layoutCtx = applyBuilderMarketingPreviewOpts(layoutCtx);
         opts = examplesPreviewOpts(applyThemeChrome(layoutCtx.opts), layoutCtx.canonical);
+        if (opts.demo && /^sticker_(light|bold|tag)$/.test(layoutCtx.canonical)) opts.marketingPreview = true;
         L.configure(el, opts);
         if (el.hasAttribute('data-grw-marketing-preview')) {
             opts.marketingPreview = true;
@@ -16130,13 +16514,13 @@ html+='<button type="button" class="grw-classic-carousel-dot' + (i === active ? 
         if (!el.__grwSkipSsrReflow) {
             patchTypographyInPreview(el, opts);
             if (isGoogleTracerBorder(opts)) patchGoogleTracerWidthInPreview(el, opts);
-            injectCustomCssInPreview(el, opts.custom_css || '');
         }
         applyCurrentWidgetButtonControls(el, opts);
         applyCurrentReviewPhotoControls(el, opts);
         syncCurrentReviewCountBadges(el, opts);
         applyCurrentStarSpacing(el, opts);
         wireAiSummaryReference(el, opts, place, opts.reviews || []);
+        if (el.__grwSkipSsrReflow) widgetAppearance.apply(appearanceRoot(el), opts);
         if (opts.builderPreview) {
             if (!isWbFlyoutPanelActive() || opts.flyout_enabled === false) {
                 closeAllBuilderOverlayLayers();

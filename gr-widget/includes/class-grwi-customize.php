@@ -96,6 +96,30 @@ class GRWI_Customize
         );
     }
 
+    /** Exact, preview-only compatibility for explicit changes to a different layout. */
+    private static function layout_switch_overrides(array $preview): array
+    {
+        $path = __DIR__ . '/layout-preview-switch-parity.json';
+        if (! is_readable($path)) {
+            return [];
+        }
+        $snapshot = json_decode((string) file_get_contents($path), true);
+        $out = [];
+        foreach ((array) $snapshot as $layout => $themes) {
+            foreach ($themes as $theme => $record) {
+                $defaults = $preview['layout_full_defaults_by_layout'][$layout][$theme] ?? null;
+                if (is_array($defaults) && is_array($record['changes'] ?? null)) {
+                    ksort($defaults);
+                    if (hash('sha256', (string) json_encode($defaults)) === ($record['from'] ?? null)) {
+                        $out[$layout][$theme] = $record['changes'];
+                    }
+                }
+            }
+        }
+
+        return $out;
+    }
+
     public static function assets(string $hook): void
     {
         if ($hook !== 'admin_page_grwi-customize') {
@@ -205,6 +229,7 @@ class GRWI_Customize
             'layoutSections' => $caps['layout_sections'] ?? [],
             'layoutPreviewTheme' => $caps['layout_preview_theme'] ?? 'light',
             'layoutPreviewDemo' => GRWI_Admin::layout_preview_demo($caps['layout_preview_demo'] ?? null),
+            'layoutSwitchOverrides' => self::layout_switch_overrides($fresh_editor['builder']['preview'] ?? []),
             'adminEmail' => (string) wp_get_current_user()->user_email,
             'i18n' => [
                 'checkReviews' => __('Check again', 'gr-widget'),

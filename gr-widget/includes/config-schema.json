@@ -4256,6 +4256,87 @@
         "type": "text",
         "max_length": 4096
     },
+    "reviewer_avatars_visible": {
+        "type": "bool"
+    },
+    "reviewer_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "reviewer_avatar_border_width": {
+        "type": "int",
+        "min": -1,
+        "max": 8
+    },
+    "reviewer_avatar_border_color": {
+        "type": "color"
+    },
+    "sticker_size_percent": {
+        "type": "int",
+        "min": 65,
+        "max": 120
+    },
+    "classic_sticker_ring_width": {
+        "type": "int",
+        "min": 0,
+        "max": 16
+    },
+    "signature_stack_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "signature_dialog_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "quote_dialog_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "pocket_author_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "pocket_tabs_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "spotlight_fallback_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "spotlight_dialog_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "mini_mobile_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "review_panel_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "review_popup_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
+    "review_lightbox_avatar_size": {
+        "type": "int",
+        "min": 0,
+        "max": 80
+    },
     "ai_summary_icon_color": {
         "type": "color"
     },

@@ -6255,7 +6255,15 @@
             defaults = bundle[theme] || bundle.light || bundle || {};
         }
 
+        // The website may publish approved gallery styling separately from the site
+        // defaults. Apply only the exact server-matched subset for an explicit new
+        // layout selection. Existing live layouts and stored designs remain authoritative.
+        var switchByLayout = (window.grwiCustomize || {}).layoutSwitchOverrides || {};
+        var switchOverrides = layoutKey !== editor.live_layout && switchByLayout[layoutKey]
+            ? (switchByLayout[layoutKey][theme] || {}) : {};
+        defaults = $.extend({}, defaults, switchOverrides);
         var keys = uniqueKeys([].concat(
+            Object.keys(switchOverrides),
             editor.builder.style_reset_keys || [],
             previewMeta.appearance_keys || [],
             previewMeta.typography_keys || [],
@@ -6424,9 +6432,34 @@
         (activeEditorRef.builder && activeEditorRef.builder.sections || []).forEach(function (section) {
             var $body = $('[data-grwi-section-body="' + section.id + '"]');
             if ($body.length) {
-                $body.html(renderSectionBody(section.id, activeEditorRef));
-                disableLockedExploreControls($body.find('.grw-customize-panel--locked, .grw-collapse--locked > .grw-collapse__body'));
-                initExclusiveAccordions(($body.get && $body.get(0)) || $body[0] || null);
+                var node = ($body.get && $body.get(0)) || $body[0] || null;
+                // Layout selection rebuilds the panel. Preserve the exact open category
+                // so customers can compare layouts without repeatedly opening it.
+                var picker = section.id === 'layout' && node && node.querySelector('[data-grwi-layout-picker]');
+                var captured = picker ? captureOpenAccordionGroups(picker) : null;
+                var activeCard = picker && document.activeElement && picker.contains(document.activeElement)
+                    ? document.activeElement.closest('[data-grwi-layout-card]') : null;
+                var focusedLayout = activeCard ? activeCard.getAttribute('data-layout') : '';
+                var previousPending = pendingAccordionOpenGroups;
+                if (captured) pendingAccordionOpenGroups = captured;
+                try {
+                    $body.html(renderSectionBody(section.id, activeEditorRef));
+                    disableLockedExploreControls($body.find('.grw-customize-panel--locked, .grw-collapse--locked > .grw-collapse__body'));
+                    initExclusiveAccordions(node);
+                    if (captured) {
+                        var newPicker = node.querySelector('[data-grwi-layout-picker]');
+                        restoreOpenAccordionGroups(newPicker, captured);
+                        if (newPicker && focusedLayout) {
+                            Array.prototype.some.call(newPicker.querySelectorAll('[data-grwi-layout-card]'), function (card) {
+                                if (card.getAttribute('data-layout') !== focusedLayout) return false;
+                                card.focus({preventScroll: true});
+                                return true;
+                            });
+                        }
+                    }
+                } finally {
+                    pendingAccordionOpenGroups = previousPending;
+                }
             }
         });
     }

@@ -1,0 +1,180 @@
+{
+    "badge_compact": {
+        "light": {
+            "from": "17ebb14589980c74c197d9397488b83a61d74dfaba4f896f970a094ed456b45c",
+            "changes": {
+                "typo_flyout_button_size": "13px",
+                "show_more_button_bg_color": "#F8FAFC",
+                "show_more_button_border_color": "#DBE4F0",
+                "view_all_button_bg_color": "#FFFFFF",
+                "view_all_button_border_color": "#DBE4F0",
+                "view_all_button_text_color": "#1E3A8A",
+                "badge_show_google_logo": true,
+                "badge_logo_position": "left",
+                "review_mosaic_score_bg": "#182C4B",
+                "badge_avatar_stack_more": true,
+                "star_color": "multicolour",
+                "widget_border_color": "#E2E8F0",
+                "feed_header_show_google_logo": true,
+                "google_logo_size": "32px",
+                "logo_margin_right": 5,
+                "rating_display_mode": "auto",
+                "flyout_ai_summary_alignment": "left",
+                "flyout_card_alignment": "left",
+                "flyout_header_alignment": "left",
+                "flyout_max_reviews": 10,
+                "flyout_max_reviews_mode": "custom",
+                "flyout_rating_display_mode": "auto",
+                "flyout_review_count_format": "short",
+                "flyout_review_count_label_after": "Reviews on Google",
+                "flyout_review_count_label_preset": "reviews_on_google",
+                "flyout_show_header_stars": true,
+                "flyout_show_rating_label": true,
+                "flyout_show_review_count": true,
+                "flyout_star_size_custom": 16,
+                "flyout_star_size_mode": "middle"
+            }
+        },
+        "dark": {
+            "from": "e565fd3cb6c80a713acaa326f742961312a874bb826efc0810a4503a2c5a9084",
+            "changes": {
+                "typo_flyout_button_size": "13px",
+                "show_more_button_bg_color": "#F8FAFC",
+                "show_more_button_border_color": "#DBE4F0",
+                "view_all_button_bg_color": "#FFFFFF",
+                "view_all_button_border_color": "#DBE4F0",
+                "view_all_button_text_color": "#1E3A8A",
+                "badge_show_google_logo": true,
+                "badge_logo_position": "left",
+                "review_mosaic_score_bg": "#182C4B",
+                "badge_avatar_stack_more": true,
+                "feed_header_show_google_logo": true,
+                "google_logo_size": "32px",
+                "logo_margin_right": 5,
+                "rating_display_mode": "auto",
+                "flyout_ai_summary_alignment": "left",
+                "flyout_card_alignment": "left",
+                "flyout_header_alignment": "left",
+                "flyout_max_reviews": 10,
+                "flyout_max_reviews_mode": "custom",
+                "flyout_rating_display_mode": "auto",
+                "flyout_review_count_format": "short",
+                "flyout_review_count_label_after": "Reviews on Google",
+                "flyout_review_count_label_preset": "reviews_on_google",
+                "flyout_show_header_stars": true,
+                "flyout_show_rating_label": true,
+                "flyout_show_review_count": true,
+                "flyout_star_size_custom": 16,
+                "flyout_star_size_mode": "middle"
+            }
+        }
+    },
+    "badge_avatar": {
+        "light": {
+            "from": "6b836c290de0f2f37e3a0f8201442ea12ece23a321ee0946d711c5543546c19c",
+            "changes": {
+                "ai_summary_enabled": false
+            }
+        },
+        "dark": {
+            "from": "ca9f2c17be50662b941510e07aeae57544a2cfcf9bb0d8ff1e1045b4aa50599e",
+            "changes": {
+                "ai_summary_enabled": false
+            }
+        }
+    },
+    "badge_stacked": {
+        "light": {
+            "from": "5eb8a03a405395ef8a941413a321d660c1062ba780930c8eca04f8de111fb698",
+            "changes": {
+                "typo_rating_label_size": "12px",
+                "typo_rating_label_weight": "extralight",
+                "show_more_button_bg_color": "#F8FAFC",
+                "show_more_button_border_color": "#DBE4F0",
+                "view_all_button_bg_color": "#FFFFFF",
+                "view_all_button_border_color": "#DBE4F0",
+                "view_all_button_text_color": "#1E3A8A",
+                "badge_show_rating_label": false,
+                "badge_show_title": false,
+                "badge_avatar_size": "29px",
+                "feed_header_show_rating_label": false,
+                "google_logo_bg_radius": "12px",
+                "google_logo_style": "full",
+                "rating_display_mode": "custom",
+                "rating_custom_label": "Rated Excellent",
+                "star_size_custom": 28,
+                "flyout_rating_custom_label": "Rated Excellent"
+            }
+        },
+        "dark": {
+            "from": "dc0d1ec4921c8b750862e69d7f63314935e3c1845c4f989a6fb014393f6b11eb",
+            "changes": {
+                "typo_rating_label_size": "12px",
+                "typo_rating_label_weight": "extralight",
+                "show_more_button_bg_color": "#F8FAFC",
+                "show_more_button_border_color": "#DBE4F0",
+                "view_all_button_bg_color": "#FFFFFF",
+                "view_all_button_border_color": "#DBE4F0",
+                "view_all_button_text_color": "#1E3A8A",
+                "badge_show_rating_label": false,
+                "badge_show_title": false,
+                "badge_avatar_size": "29px",
+                "feed_header_show_rating_label": false,
+                "google_logo_bg_radius": "12px",
+                "google_logo_style": "full",
+                "rating_display_mode": "custom",
+                "rating_custom_label": "Rated Excellent",
+                "star_size_custom": 28,
+                "flyout_rating_custom_label": "Rated Excellent"
+            }
+        }
+    },
+    "feed_grid": {
+        "light": {
+            "from": "cf59125394d75357ef429722c11feca8488ca1292a7a9c4c2b9932222977c0f0",
+            "changes": {
+                "grid_show_view_all": false,
+                "feed_rows": 3,
+                "review_text_mode": "truncate",
+                "review_text_inline_more": "on"
+            }
+        },
+        "dark": {
+            "from": "daac7bd2d6aee4abb63d43f15836761376d7103f13086c629cc9aff11f965937",
+            "changes": {
+                "grid_show_view_all": false,
+                "feed_rows": 3,
+                "review_text_mode": "truncate",
+                "review_text_inline_more": "on"
+            }
+        }
+    },
+    "feed_classic_carousel": {
+        "light": {
+            "from": "1a8e22a803825d1b0bb1152ca95d65648bac30e70372322fc41cee522d0148b1",
+            "changes": {
+                "ai_summary_enabled": false
+            }
+        },
+        "dark": {
+            "from": "b6cc9cc19428a5142c7d6593f1cefdcdd1ad6c25aa7bd2cc100ae7f054985349",
+            "changes": {
+                "ai_summary_enabled": false
+            }
+        }
+    },
+    "feed_reputation_snapshot": {
+        "light": {
+            "from": "005cb930cc0718e6a1aa467654b050cbc894550decc5e927c0a9ddf8774072a7",
+            "changes": {
+                "ai_summary_enabled": false
+            }
+        },
+        "dark": {
+            "from": "4355f6a4fc2e736ea3424e39e7e63c8210e4c84723cb3873ce838a2e47054e08",
+            "changes": {
+                "ai_summary_enabled": false
+            }
+        }
+    }
+}

@@ -18,19 +18,24 @@ class GRWI_Admin
             return $demo;
         }
 
-        $path = __DIR__ . '/layout-preview-defaults.json';
-        if (! is_readable($path)) {
-            return $demo;
-        }
-        $updates = json_decode((string) file_get_contents($path), true);
-        foreach ((array) $updates as $layout => $update) {
-            $config = $demo['configs'][$layout] ?? null;
-            if (! is_array($config) || ! is_array($update['changes'] ?? null)) {
+        // Both snapshots are preview-only and guarded by exact service fingerprints.
+        // Match the original service preset before applying any legacy overlay.
+        $original = $demo['configs'];
+        foreach (['layout-preview-defaults.json', 'layout-preview-website-parity.json'] as $filename) {
+            $path = __DIR__ . '/' . $filename;
+            if (! is_readable($path)) {
                 continue;
             }
-            ksort($config);
-            if (hash('sha256', (string) json_encode($config)) === ($update['from'] ?? null)) {
-                $demo['configs'][$layout] = array_replace($demo['configs'][$layout], $update['changes']);
+            $updates = json_decode((string) file_get_contents($path), true);
+            foreach ((array) $updates as $layout => $update) {
+                $config = $original[$layout] ?? null;
+                if (! is_array($config) || ! is_array($update['changes'] ?? null)) {
+                    continue;
+                }
+                ksort($config);
+                if (hash('sha256', (string) json_encode($config)) === ($update['from'] ?? null)) {
+                    $demo['configs'][$layout] = array_replace($demo['configs'][$layout], $update['changes']);
+                }
             }
         }
 
