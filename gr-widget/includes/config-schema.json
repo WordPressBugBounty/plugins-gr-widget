@@ -2200,6 +2200,9 @@
             "all"
         ]
     },
+    "review_photo_beside": {
+        "type": "bool"
+    },
     "review_photo_style": {
         "type": "enum",
         "values": [

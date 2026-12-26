@@ -4,7 +4,7 @@ Tags: google reviews, google reviews widget, google reviews embed, business revi
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.12
+Stable tag: 1.2.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Show Google reviews in WordPress with 34 layouts, a block or shortcode, 21 langu
 
 **Show your Google reviews on WordPress.** Add a rating badge to your header or footer, a carousel to your homepage, or a full reviews wall to your testimonials page. Build your first Google reviews widget in WordPress without writing code, adding a Google API key, or signing into a Google account.
 
-https://youtu.be/MiG5o8uG1wc
+https://youtu.be/6YMtB-J6T1Q
 
 GR Widget connects your website to the hosted [GRWidget.com](https://grwidget.com) review service. After you explicitly allow the connection, search for your business by name and location, choose a layout, preview and publish, then place your widget with the GR Widget block or shortcode. A separate GR Widget account is optional to get started.
 
@@ -297,6 +297,10 @@ Optional AI/MCP integrations are managed through GRWidget.com and supported exte
 This plugin does not load third-party advertising or analytics trackers on your public site. Scripts and styles for wp-admin UI (except the GRWidget.com connections above) are bundled in the plugin. Upgrade and account links open GRWidget.com in your browser only when you click them.
 
 == Changelog ==
+
+= 1.2.13 =
+* Carousel previews stay steadier as reviews change. Classic Carousel now gives each review more room on tablet screens.
+* Carousel feed and Photo spotlight previews support photos beside the review text when that option is enabled.
 
 = 1.2.12 =
 * Switch designs without losing your place in the layout gallery. New previews, including Stacked Rating, now match the website builder more closely.
