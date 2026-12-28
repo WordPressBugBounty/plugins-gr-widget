@@ -4,7 +4,7 @@ Tags: google reviews, google reviews widget, google reviews embed, business revi
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.13
+Stable tag: 1.2.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,7 @@ GR Widget connects your website to the hosted [GRWidget.com](https://grwidget.co
 = Why choose GR Widget? =
 
 * **34 layouts** across rating badges, carousels, sliders, lists, grids, stickers, review highlights and photo showcases. Publishing allowances depend on your plan; all layouts can be explored before upgrading.
+* **Manage Widget** brings your saved preview, installation checks and shortcode together in WordPress. See your plan allowance and switch between widgets from the dashboard.
 * **Native WordPress builder** with live desktop and mobile previews, layout selection, review display controls, light/dark/blend styles and font choices. Advanced design controls are available on eligible paid plans.
 * **Gutenberg block and shortcode** — insert `[grwi_widget id="your-key"]` in WordPress, or use the GR Widget block. Compatible with page builders that support shortcodes. The embed script loads on pages containing a widget, not site-wide.
 * **No Google API key or Google account required** — select a public Google Business Profile and let GR Widget handle its supported review data and scheduled syncing on our servers.
@@ -228,6 +229,7 @@ This plugin uses GRWidget.com as an external SaaS service. Installing or activat
 * **Plugin activation** — does not make external requests or register your site
 * **User-initiated setup** — on selecting **Connect this website to GRWidget.com**, transmits the site URL and plugin version to register the site and retrieves applicable plan limits
 * **wp-admin (GR Widget)** — business search, widget create/delete, account linking, plan refresh; layout cards use local miniature previews (no iframes); live preview loads `grw-preview.js`; widget style editor runs entirely in wp-admin
+* **Manage Widget previews** — when you open an eligible widget, the service can read your registered website’s public homepage and stylesheets to show a design comparison. Viewing it leaves your saved design and plan unchanged.
 * **Widget customisation** — colours, fonts, and display options are edited on the native **Customise** screen in wp-admin (API-backed; no external tabs or iframes). After linking an account, you can also customise the same widgets in the full-featured web builder
 * **Public site** — loads `grwidget.com/v1/grwidget.js` only after service authorisation (explicit consent or established legacy configuration as described above), on pages that actually render a GR Widget shortcode, block or embed container (not site-wide); the script fetches widget JSON to render review embeds
 * **Background** — plan limits may refresh twice daily via WordPress cron
@@ -297,6 +299,13 @@ Optional AI/MCP integrations are managed through GRWidget.com and supported exte
 This plugin does not load third-party advertising or analytics trackers on your public site. Scripts and styles for wp-admin UI (except the GRWidget.com connections above) are bundled in the plugin. Upgrade and account links open GRWidget.com in your browser only when you click them.
 
 == Changelog ==
+
+= 1.2.14 =
+* Open Manage Widget to preview a saved design, copy its shortcode and check where it appears on your site.
+* See your remaining widget allowance and reach editing and installation tools more easily on a phone.
+* Choose equal or natural card heights on supported feeds and set the autoplay interval on carousels and sliders.
+* New Slider Feed designs start with the footer off. Existing widgets keep their saved settings.
+* Improved alignment, shadows and spacing in narrow columns. Classic Carousel pauses during keyboard navigation.
 
 = 1.2.13 =
 * Carousel previews stay steadier as reviews change. Classic Carousel now gives each review more room on tablet screens.

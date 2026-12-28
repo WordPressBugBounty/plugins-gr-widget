@@ -65,13 +65,13 @@ $grwi_section_display_title = static function ($section_id, $title) {
 
     <header class="grw-customize__topbar">
         <div class="grw-customize__topbar-left">
-            <a class="grw-customize__back-btn" href="<?php echo esc_url(GRWI_Admin::admin_page_url()); ?>" aria-label="<?php esc_attr_e('All widgets', 'gr-widget'); ?>">
+            <a class="grw-customize__back-btn" href="<?php echo esc_url(GRWI_Manage::url($grwi_embed_key)); ?>" aria-label="<?php esc_attr_e('Manage widget', 'gr-widget'); ?>">
                 <svg class="grw-customize__back-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
                 </svg>
             </a>
-            <a class="grw-customize__back-label" href="<?php echo esc_url(GRWI_Admin::admin_page_url()); ?>">
-                <?php esc_html_e('All widgets', 'gr-widget'); ?>
+            <a class="grw-customize__back-label" href="<?php echo esc_url(GRWI_Manage::url($grwi_embed_key)); ?>">
+                <?php esc_html_e('Manage widget', 'gr-widget'); ?>
             </a>
             <span class="grw-customize__divider" aria-hidden="true"></span>
             <div class="grw-customize__title-wrap">
@@ -300,7 +300,8 @@ $grwi_section_display_title = static function ($section_id, $title) {
                 <?php endif; ?>
             </div>
             <div class="grw-bug-modal__actions">
-                <button type="button" class="button button-primary" data-grwi-install-close><?php esc_html_e('Done', 'gr-widget'); ?></button>
+                <button type="button" class="button" data-grwi-install-close><?php esc_html_e('Keep editing', 'gr-widget'); ?></button>
+                <a class="button button-primary" data-grwi-manage-return href="<?php echo esc_url(GRWI_Manage::url($grwi_embed_key)); ?>"><?php esc_html_e('Done', 'gr-widget'); ?></a>
             </div>
         </div>
     </div>

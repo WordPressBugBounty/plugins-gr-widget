@@ -201,7 +201,9 @@ class GRWI_Customize
             'adminNonce' => wp_create_nonce('grwi_admin'),
             'embedKey' => $embed_key,
             'siteId' => $site_id,
-            'dashboardUrl' => GRWI_Admin::admin_page_url(),
+            'dashboardUrl' => GRWI_Manage::url($embed_key),
+            'manageUpgradeUrl' => in_array($caps['plan'] ?? '', ['business', 'agency'], true)
+                ? '' : add_query_arg('grwi_from', 'builder', GRWI_Manage::url($embed_key)) . '#upgrade',
             'previewScriptUrl' => $fresh_editor['preview_script_url'] ?? $caps['preview_script_url'] ?? '',
             'pluginUrl' => GRWI_PLUGIN_URL,
             'pluginVersion' => GRWI_VERSION,
@@ -239,6 +241,13 @@ class GRWI_Customize
                 'syncEmpty' => __('No reviews are available yet. The preview uses examples.', 'gr-widget'),
                 'retrySync' => __('Retry sync', 'gr-widget'),
                 'saved' => __('Widget styling saved.', 'gr-widget'),
+                'manageWidget' => __('Manage widget', 'gr-widget'),
+                /* translators: %s is the number of Google reviews. */
+                'businessReviews' => __('Your business has %s Google reviews.', 'gr-widget'),
+                /* translators: %s is the current review allowance. */
+                'planReviews' => __('Your plan can show up to %s per widget. Compare plans and see your widget styled for your website.', 'gr-widget'),
+                'previewUpgrades' => __('Preview upgrades', 'gr-widget'),
+                'newerChanges' => __('Saved. You have newer changes to save before leaving.', 'gr-widget'),
                 'saveFailed' => __('Could not save widget styling.', 'gr-widget'),
                 'saving' => __('Saving…', 'gr-widget'),
                 'save' => __('Save changes', 'gr-widget'),

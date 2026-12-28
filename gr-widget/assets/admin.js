@@ -384,6 +384,11 @@
         }
     }
 
+    // Reuse the exact saved-design renderer on the native management screen.
+    if (document.getElementById('grwi-manage')) {
+        window.grwiMountManagedPreview = mountSavedWidgetPreviewFromPayload;
+    }
+
     function hideSyncNotice() {
         if ($syncNotice.length) {
             $syncNotice.attr('hidden', true).removeClass('grw-sync-notice--error');
@@ -1371,45 +1376,33 @@
 
     function readTrialEligible() {
         var adminCfg = window.grwiAdmin || {};
-        if (!Object.prototype.hasOwnProperty.call(adminCfg, 'trialEligible')) {
-            return adminCfg.isLinked ? true : null;
-        }
-        if (adminCfg.trialEligible === '' || adminCfg.trialEligible === null) {
+        if (!adminCfg.isLinked) {
             return null;
         }
-        return adminCfg.trialEligible === true || adminCfg.trialEligible === 1 || adminCfg.trialEligible === '1';
+        if ([1, true, '1'].indexOf(adminCfg.trialEligible) !== -1) {
+            return true;
+        }
+        return [0, false, '0'].indexOf(adminCfg.trialEligible) !== -1 ? false : null;
     }
 
     function openTrialForLayout(layoutKey, planKey) {
         var adminCfg = window.grwiAdmin || {};
         var catalog = adminCfg.previewFirstCatalog || {};
         var trialEligible = readTrialEligible();
-        var preferTrial = trialEligible !== false;
         planKey = planKey === 'business' || planKey === 'agency' || planKey === 'site'
             ? planKey
             : planKeyFromLabel(previewingLockedPlan);
+        // Never assume entitlement to a trial or substitute a different tier's checkout.
+        var pricing = adminCfg.comparePlansUrl || 'https://grwidget.com/pricing?source=wordpress';
         var urls = catalog.checkout_urls || {};
         var bags = catalog.trial || {};
-        var base = urls[planKey]
-            || (bags[planKey] && bags[planKey].checkout_url)
-            || '';
-        if (!base) {
-            if (planKey === 'agency') {
-                base = preferTrial
-                    ? (adminCfg.agencyTrialUrl || adminCfg.trialUrl || '')
-                    : (adminCfg.agencyUpgradeCheckoutUrl || adminCfg.upgradeCheckoutUrl || adminCfg.trialUrl || '');
-            } else if (planKey === 'business') {
-                base = preferTrial
-                    ? (adminCfg.businessTrialUrl || adminCfg.trialUrl || '')
-                    : (adminCfg.businessUpgradeCheckoutUrl || adminCfg.upgradeCheckoutUrl || adminCfg.trialUrl || '');
-            } else {
-                base = preferTrial
-                    ? (adminCfg.trialUrl || adminCfg.upgradeCheckoutUrl || adminCfg.upgradeUrl || '')
-                    : (adminCfg.upgradeCheckoutUrl || adminCfg.trialUrl || adminCfg.upgradeUrl || '');
-            }
-        }
-        if (!base) {
-            return;
+        var base = pricing;
+        if (trialEligible === true) {
+            var trialUrls = { site: adminCfg.trialUrl, business: adminCfg.businessTrialUrl, agency: adminCfg.agencyTrialUrl };
+            base = urls[planKey] || (bags[planKey] && bags[planKey].checkout_url) || trialUrls[planKey] || pricing;
+        } else if (trialEligible === false) {
+            var upgradeUrls = { site: adminCfg.upgradeCheckoutUrl, business: adminCfg.businessUpgradeCheckoutUrl, agency: adminCfg.agencyUpgradeCheckoutUrl };
+            base = upgradeUrls[planKey] || pricing;
         }
         var url = base;
         try {
@@ -1575,7 +1568,10 @@
 
     function paidLayoutNoticeBody(planKey, layoutLabel) {
         var trialEligible = readTrialEligible();
-        if (trialEligible === false) {
+        if (trialEligible !== true) {
+            if (planKey === 'agency') {
+                return paidLayoutCtaLabel(planKey, layoutLabel);
+            }
             if (planKey === 'business') {
                 return formatNamed(
                     i18n.lockedPreviewNoticeBusinessBodyIneligible || 'Upgrade to Business to use %s.',
@@ -1608,7 +1604,10 @@
     function paidLayoutSupporting(planKey) {
         var trialEligible = readTrialEligible();
         var bags = (window.grwiAdmin && grwiAdmin.trialCopy) ? grwiAdmin.trialCopy : {};
-        var bag = bags[planKey] || bags.site || {};
+        var bag = bags[planKey] || {};
+        if (trialEligible === null) {
+            return i18n.trialUnknownSupporting || 'Trial eligibility will be confirmed before payment.';
+        }
         if (trialEligible === false) {
             return bag.ineligible_supporting || i18n.trialIneligibleSupporting || 'Charged at checkout. Cancel anytime.';
         }
@@ -1633,6 +1632,9 @@
                 return i18n.previewRailLinkBodyOne || 'Link a free account to unlock this and 1 other layout.';
             }
             return String(i18n.previewRailLinkBody || 'Link a free account to unlock this and %d other layouts.').replace('%d', String(others));
+        }
+        if (readTrialEligible() !== true) {
+            return paidLayoutNoticeTitle(planKeyFromLabel(previewingLockedPlan));
         }
         if (others <= 0) {
             return i18n.previewRailSiteBodyOnly || 'Start a 7-day trial to use this layout immediately.';
@@ -1930,11 +1932,13 @@
                 mode: 'site',
                 title: i18n.widgetAllowanceTitle || 'Widget limit reached',
                 body: i18n.widgetAllowanceLinkedBody || 'Upgrade on GRWidget.com for more widgets and every layout.',
-                primaryLabel: i18n.widgetAllowanceLinkedCta || 'Start free trial',
+                primaryLabel: readTrialEligible() === true
+                    ? (i18n.widgetAllowanceLinkedCta || 'Start free trial')
+                    : ($('.grw-admin').attr('data-view-plans') || 'View plans'),
                 secondaryLabel: i18n.widgetAllowanceSecondary || 'Not now',
                 onPrimary: function () {
                     closeUnlockModal();
-                    openTrialForLayout('');
+                    openTrialForLayout('', 'site');
                 }
             });
             return;
@@ -1958,18 +1962,18 @@
         var catalog = (window.grwiAdmin && grwiAdmin.previewFirstCatalog) ? grwiAdmin.previewFirstCatalog : {};
         var trial = catalog.trial || {};
         var planKey = planKeyFromLabel(previewingLockedPlan);
-        var bag = bags[planKey] || trial[planKey] || bags.site || trial.site || {};
+        var bag = bags[planKey] || trial[planKey] || {};
         var trialEligible = readTrialEligible();
         var planName = (catalog.plan_names && catalog.plan_names[planKey]) || previewingLockedPlan || 'Site';
         var price = bag.price_label || '';
         var cycle = bag.cycle_label || '/month';
         var days = bag.days || (trial.days) || 7;
         var body;
-        if (trialEligible === false) {
-            body = layoutLabel + ' require ' + planName + '. Upgrade to publish this version'
+        if (trialEligible !== true) {
+            body = layoutLabel + ' requires ' + planName + '. Upgrade to publish this version'
                 + (price ? ('—' + price + cycle) : '') + '.';
         } else {
-            body = layoutLabel + ' require ' + planName + '. Start a ' + days
+            body = layoutLabel + ' requires ' + planName + '. Start a ' + days
                 + '-day free trial to publish this version—no charge today, then '
                 + (price ? (price + cycle) : 'the listed plan price') + '.';
         }
@@ -1978,10 +1982,11 @@
             layout: layoutKey,
             title: formatNamed(i18n.previewFirstPublishTitle || 'Your %s design is ready', layoutLabel),
             body: body,
-            supporting: trialEligible === false ? (bag.ineligible_supporting || '') : (bag.eligible_supporting || ''),
-            primaryLabel: trialEligible === false
-                ? (i18n.customizeUpgradeCta || ('Upgrade to ' + planName))
-                : (i18n.previewFirstStartTrial || 'Start my free trial'),
+            supporting: trialEligible === null ? (i18n.trialUnknownSupporting || '')
+                : (trialEligible ? (bag.eligible_supporting || '') : (bag.ineligible_supporting || '')),
+            primaryLabel: trialEligible === true
+                ? (i18n.previewFirstStartTrial || 'Start my free trial')
+                : ($('.grw-admin').attr('data-view-plans') || 'View plans'),
             secondaryLabel: i18n.previewFirstContinueEditing || 'Continue editing',
             footer: trialEligible === true ? (i18n.siteLayoutFooter || 'Cancel anytime during the trial') : '',
             onPrimary: function () {
@@ -1994,9 +1999,7 @@
     function showSiteTrialModal(layoutKey, layoutLabel) {
         var i18n = (window.grwiAdmin && grwiAdmin.i18n) ? grwiAdmin.i18n : {};
         var isLinked = !!(window.grwiAdmin && grwiAdmin.isLinked);
-        var trialEligible = window.grwiAdmin && Object.prototype.hasOwnProperty.call(grwiAdmin, 'trialEligible')
-            ? (grwiAdmin.trialEligible === '' || grwiAdmin.trialEligible === null ? null : !!(grwiAdmin.trialEligible === true || grwiAdmin.trialEligible === 1 || grwiAdmin.trialEligible === '1'))
-            : (isLinked ? true : null);
+        var trialEligible = readTrialEligible();
         var body = (i18n.siteLayoutBody || 'Display your reviews using the %s. Site also includes 31 layouts, up to 30 reviews, reviewer photos, filters, bi-weekly syncing and full design control.').replace('%s', layoutLabel);
         var supporting = trialEligible === null
             ? (i18n.trialUnknownSupporting || 'Trial eligibility will be confirmed before payment.')
@@ -2004,10 +2007,10 @@
                 ? (i18n.siteLayoutSupporting || '')
                 : (i18n.trialIneligibleSupporting || 'Charged at checkout. Cancel anytime.'));
         var primaryLabel = trialEligible === null
-            ? (isLinked ? 'Sign in to continue' : 'View Site plan')
+            ? ($('.grw-admin').attr('data-view-plans') || 'View plans')
             : (trialEligible
                 ? (i18n.siteLayoutCta || 'Start 7-day Site trial')
-                : (i18n.customizeUpgradeCta || i18n.siteLayoutCta || 'Upgrade to Site'));
+                : (i18n.customizeUpgradeCta || 'Upgrade to Site'));
         openUnlockModal({
             mode: 'site',
             layout: layoutKey,
@@ -2015,9 +2018,7 @@
             body: body,
             supporting: supporting,
             primaryLabel: primaryLabel,
-            secondaryLabel: isLinked
-                ? (i18n.siteLayoutSecondary || 'Continue with current layout')
-                : 'Compare plans',
+            secondaryLabel: i18n.siteLayoutSecondary || 'Continue with current layout',
             footer: trialEligible === true ? (i18n.siteLayoutFooter || 'Cancel anytime during the trial') : '',
             linkOnlyLabel: !isLinked ? 'Link free account only' : '',
             linkOnlyNote: !isLinked ? 'Linking a free account does not unlock this Site feature.' : '',
@@ -2025,13 +2026,7 @@
                 closeUnlockModal();
                 openTrialForLayout(layoutKey);
             },
-            onSecondary: function () {
-                if (!isLinked) {
-                    var compare = (window.grwiAdmin && grwiAdmin.comparePlansUrl) ? grwiAdmin.comparePlansUrl : 'https://grwidget.com/pricing?source=wordpress';
-                    window.open(compare, '_blank', 'noopener,noreferrer');
-                }
-                closeUnlockModal();
-            },
+            onSecondary: closeUnlockModal,
             onLinkOnly: function () {
                 closeUnlockModal();
                 writePendingLayout({ layout: layoutKey, entitlement: 'site', openTrial: true });
@@ -2381,6 +2376,8 @@
         widgetPreviewLastFocus = $btn;
         $widgetPreviewModal.find('[data-grwi-saved-preview-label]').prop('hidden',true).text('');
         $widgetPreviewModal.find('#grwi-widget-preview-modal-title').text(title);
+        var manageUrl = $btn.closest('.grw-widget-row').find('a.grw-widget-row__name').attr('href');
+        $widgetPreviewModal.find('[data-grwi-preview-manage]').attr('href', manageUrl || null).prop('hidden', !manageUrl);
         $widgetPreviewModal.removeAttr('hidden');
         $('body').addClass('grw-modal-open');
 
@@ -2430,18 +2427,6 @@
         }
         $wrap.empty().append($notice);
         $('html, body').animate({ scrollTop: $wrap.offset().top - 40 }, 200);
-    }
-
-    function updateWidgetCountLabel() {
-        var $subtitle = $('#grwi-widgets-count-label');
-        if (!$subtitle.length) {
-            return;
-        }
-        var count = $('.grw-widget-row').length;
-        var singular = i18n.widgetCountSingular || '%d widget on this site';
-        var plural = i18n.widgetCountPlural || '%d widgets on this site';
-        var template = count === 1 ? singular : plural;
-        $subtitle.text(template.replace('%d', String(count)));
     }
 
     function closeAllWidgetMenus(except) {
@@ -2573,10 +2558,20 @@
             return;
         }
         $card.attr('data-grwi-plan', plan);
-        $card.find('[data-grwi-plan-switch]').attr('aria-selected', 'false').removeClass('is-active');
-        $(this).attr('aria-selected', 'true').addClass('is-active');
+        $card.find('[data-grwi-plan-switch]').attr({ 'aria-selected': 'false', tabindex: '-1' }).removeClass('is-active');
+        $(this).attr({ 'aria-selected': 'true', tabindex: '0' }).addClass('is-active');
         $card.find('[data-grwi-plan-panel]').prop('hidden', true);
         $card.find('[data-grwi-plan-panel="' + plan + '"]').prop('hidden', false);
+    });
+
+    $(document).on('keydown', '[data-grwi-plan-switch]', function (e) {
+        if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) === -1) {
+            return;
+        }
+        e.preventDefault();
+        var $tabs = $(this).closest('[role="tablist"]').find('[data-grwi-plan-switch]');
+        var $next = e.key === 'Home' ? $tabs.first() : (e.key === 'End' ? $tabs.last() : $tabs.not(this));
+        $next.trigger('click').trigger('focus');
     });
 
     $(document).on('click', '[data-grwi-review-ask]', function (e) {
@@ -2730,14 +2725,19 @@
                 return;
             }
             closeDeleteWidgetModal();
-            var $row = $('.grw-widget-row[data-embed-key="' + embedKey + '"]');
-            $row.remove();
-            updateWidgetCountLabel();
-            if ($('.grw-widget-row').length === 0) {
-                window.location.reload();
+            // Deletion can change the allowance, personalised offer and single-widget shortcuts.
+            // Rebuild these together and avoid replaying an old creation result on refresh or Back.
+            var dashboard = new URL(window.location.href);
+            if (dashboard.searchParams.has('grwi_created') || dashboard.searchParams.has('grwi_widget')) {
+                dashboard.searchParams.delete('grwi_created');
+                dashboard.searchParams.delete('grwi_widget');
+                if (dashboard.hash === '#grwi-create-result') {
+                    dashboard.hash = '';
+                }
+                window.location.replace(dashboard.toString());
                 return;
             }
-            showAdminNotice(i18n.deleted || 'Widget deleted.', 'success');
+            window.location.reload();
         }).fail(function (xhr) {
             var errMsg = i18n.deleteFailed || 'Could not delete widget.';
             if (xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
@@ -3254,7 +3254,7 @@
         if (!window.grwiAdmin || !grwiAdmin.isLinked || !grwiAdmin.ajaxUrl) {
             return;
         }
-        var $wrap = $('.grw-admin').first();
+        var $wrap = $('.grw-admin[data-embed-keys]').first();
         if (!$wrap.length) {
             return;
         }

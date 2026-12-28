@@ -605,7 +605,7 @@ class GRWI_API_Client
         return $this->integration_request('POST', '/integrations/wordpress/widgets/' . rawurlencode($embed_key) . '/ai-summary', $settings, $this->linked_site_query());
     }
 
-    public function get_widget_preview_data(string $embed_key, bool $dashboard = false)
+    public function get_widget_preview_data(string $embed_key, bool $dashboard = false, bool $manage = false)
     {
         $embed_key = sanitize_text_field($embed_key);
 
@@ -614,14 +614,14 @@ class GRWI_API_Client
                 'GET',
                 '/integrations/wordpress/widgets/' . rawurlencode($embed_key) . '/preview-data',
                 null,
-                array_merge($this->linked_site_query(), $dashboard ? ['dashboard_preview' => '1'] : [])
+                array_merge($this->linked_site_query(), $dashboard ? ['dashboard_preview' => '1'] : [], $manage ? ['manage_preview' => '1'] : [])
             );
         }
 
         return $this->reject_linked_anonymous(
             $this->request(
                 'GET',
-                '/wordpress/anonymous/widgets/' . rawurlencode($embed_key) . '/preview-data' . ($dashboard ? '?dashboard_preview=1' : ''),
+                '/wordpress/anonymous/widgets/' . rawurlencode($embed_key) . '/preview-data' . ($dashboard ? '?dashboard_preview=1' . ($manage ? '&manage_preview=1' : '') : ''),
                 null,
                 $this->site_headers()
             )

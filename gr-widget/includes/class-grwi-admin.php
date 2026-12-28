@@ -2,6 +2,8 @@
 
 defined('ABSPATH') || exit;
 
+require_once __DIR__ . '/class-grwi-manage.php';
+
 /**
  * wp-admin settings and widget management UI.
  */
@@ -188,6 +190,43 @@ class GRWI_Admin
         $admin_deps[] = 'grwi-preview-opts';
         wp_enqueue_script('grwi-admin', GRWI_PLUGIN_URL . 'assets/admin.js', $admin_deps, self::asset_version('assets/admin.js'), true);
         wp_enqueue_script('grwi-install-check', GRWI_PLUGIN_URL . 'assets/install-check.js', ['grwi-admin'], self::asset_version('assets/install-check.js'), true);
+
+        if (GRWI_Manage::requested()) {
+            wp_enqueue_style('grwi-manage', GRWI_PLUGIN_URL . 'assets/manage.css', ['grwi-admin'], self::asset_version('assets/manage.css'));
+            wp_enqueue_script('grwi-manage', GRWI_PLUGIN_URL . 'assets/manage.js', ['grwi-admin', 'grwi-install-check'], self::asset_version('assets/manage.js'), true);
+            wp_localize_script('grwi-manage', 'grwiManageText', [
+                'review' => __('Google review', 'gr-widget'),
+                'reviews' => __('Google reviews', 'gr-widget'),
+                'verified' => __('Verified on this website. Check another page.', 'gr-widget'),
+                'currentLimit' => (int) ($caps['limits']['max_reviews_display'] ?? 0),
+                /* translators: 1: number of reviews on Google, 2: review limit for this widget. */
+                'reviewGap' => __('You have %1$s Google reviews. Your plan can show up to %2$s per widget.', 'gr-widget'),
+                'matched' => __('The same styling is included in both plans.', 'gr-widget'),
+                'install' => __('Compare designs before installing', 'gr-widget'),
+                'check' => __('Explore review updates', 'gr-widget'),
+                'support' => __('Compare plan features', 'gr-widget'),
+                'trialActive' => __('Your trial is active. You can review your plan in billing.', 'gr-widget'),
+                'included' => __('Your plan already includes the design and review tools shown here.', 'gr-widget'),
+                'planDetails' => __('Your plan', 'gr-widget'),
+                'businessNote' => __('Keep recent feedback in view across your websites.', 'gr-widget'),
+                'siteNote' => __('Match your website’s colours, typography and spacing.', 'gr-widget'),
+                'photoNote' => __('Show photos from your customers alongside their reviews.', 'gr-widget'),
+                'moreReviews' => __('Show more of your reviews with a higher display limit.', 'gr-widget'),
+                'noCap' => __('No plan limit on reviews', 'gr-widget'),
+                'reviewsUpTo' => __('Up to %s reviews per widget', 'gr-widget'),
+                'oneSite' => __('1 website', 'gr-widget'),
+                'websites' => __('%s websites', 'gr-widget'),
+                'oneProfile' => __('1 Google Business Profile', 'gr-widget'),
+                'profiles' => __('%s Google Business Profiles', 'gr-widget'),
+                'widgets' => __('Unlimited widgets', 'gr-widget'),
+                'filters' => __('Design controls and review filters', 'gr-widget'),
+                'photos' => __('Customer photos on supported layouts', 'gr-widget'),
+                'profilesPhotos' => __('Reviewer profile pictures', 'gr-widget'),
+                'summaries' => __('AI review summaries', 'gr-widget'),
+                'currentReviews' => __('%1$s has %2$s Google reviews. Your current plan allows up to %3$s per widget.', 'gr-widget'),
+                'fortnight' => __('Reviews sync every two weeks', 'gr-widget'),
+            ]);
+        }
 
         $embed_script = (string) get_option('grwi_embed_script_url', GRWI_EMBED_SCRIPT);
         if ($embed_script !== '') {
@@ -673,7 +712,12 @@ class GRWI_Admin
         $key = sanitize_text_field(wp_unslash($_POST['embed_key'] ?? ''));
         if ($key === '') wp_send_json_error(['message'=>__('Missing widget key.', 'gr-widget')], 422);
         $client = new GRWI_API_Client();
-        $preview = $client->get_widget_preview_data($key, true);
+        $manage = ! empty($_POST['manage_preview']);
+        $preview = $client->get_widget_preview_data($key, true, $manage);
+        if ($manage && is_array($preview)) {
+            // Only authenticated wp-admin previews pass through this hook. Never the public embed.
+            $preview['management'] = apply_filters('grwi_management_preview', $preview['management'] ?? [], $preview);
+        }
         if (!is_wp_error($preview) && !empty($preview['saved_design_preview'])) wp_send_json_success($preview);
         $editor = $client->get_widget_editor($key);
         if (is_wp_error($preview) || is_wp_error($editor)) wp_send_json_error(['message'=>__('Could not load the saved widget preview.', 'gr-widget')], 502);
@@ -1507,7 +1551,8 @@ class GRWI_Admin
         // Linked accounts: live-fetch widgets on this screen so web-builder widgets
         // appear without a manual Refresh click. Guarded so a re-init does not loop.
         static $grwi_admin_widgets_response = null;
-        if ($client->is_linked()) {
+        // assets() already refreshed registered sites during this same admin request.
+        if (! $registered && $client->is_linked()) {
             $client->refresh_capabilities();
         }
         $caps = $client->capabilities();
@@ -1535,6 +1580,15 @@ class GRWI_Admin
             $widgets_error = $widgets_reconnect
                 ? $client->reconnect_message()
                 : $client->user_facing_message($widgets_response->get_error_message());
+            $error_data = $widgets_response->get_error_data();
+            if (is_array($error_data) && (int) ($error_data['status'] ?? 0) === 429) {
+                $widgets_error = __('There have been several requests in a short time. Wait a minute and try again. Your saved widgets are unchanged.', 'gr-widget');
+            }
+            if (GRWI_Manage::requested() && ! $widgets_reconnect) {
+                GRWI_Manage::retry($widgets_error);
+                return;
+            }
+            $can_create = false;
             $getting_started = false;
         } else {
             $widgets = $widgets_response['widgets'] ?? [];
@@ -1607,6 +1661,10 @@ class GRWI_Admin
         $link_url = esc_url($caps['link_url'] ?? 'https://grwidget.com/dashboard/account?source=wordpress&wp_link=1#wordpress');
         $site_id = (int) get_option('grwi_site_id', 0);
         $is_linked = $client->is_linked();
+        if (GRWI_Manage::requested() && ! $widgets_error && ! $widgets_reconnect) {
+            GRWI_Manage::render($widgets, $layout_labels, $caps, $is_linked);
+            return;
+        }
         $linked_account = get_option('grwi_linked_account', []);
         if (! is_array($linked_account)) {
             $linked_account = [];

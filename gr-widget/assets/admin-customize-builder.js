@@ -4523,8 +4523,14 @@
 
             if (layoutHasCarouselNav(layout, builder)) {
                 var navHtml = renderColorFieldsForCustomizeGroup(colors, 'navigation', config, layout);
-                navHtml += renderFieldsHtml(groups.navigation || [], config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
-                accordionHtml += renderSectionAccordion('Navigation', renderNestedGroups([{ title: 'Navigation Style', html: navHtml, key: 'nav_style' }]), '', 'navigation', lockedChrome);
+                var navigationFields = groups.navigation || [];
+                var playbackFields = navigationFields.filter(function (field) { return field.key.indexOf('review_autoplay') === 0; });
+                var styleFields = navigationFields.filter(function (field) { return field.key.indexOf('review_autoplay') !== 0; });
+                navHtml += renderFieldsHtml(styleFields, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade);
+                accordionHtml += renderSectionAccordion('Navigation', renderNestedGroups([
+                    { title: 'Navigation Style', html: navHtml, key: 'nav_style' },
+                    { title: 'Autoplay', html: renderFieldsHtml(playbackFields, config, layout, upgradeUrl, renderedUpgradeFeatures, upgrade), key: 'autoplay' }
+                ]), '', 'navigation', lockedChrome);
             }
 
             accordionHtml += renderFeedFooter(groups, config, layout, loadMoreFields, lockedChrome);

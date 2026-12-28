@@ -9,6 +9,7 @@ $grwi_plan_badge = $is_linked
     : __('Unlinked', 'gr-widget');
 $grwi_widget_count = count($widgets);
 $grwi_embed_keys = [];
+$grwi_published_widgets = [];
 foreach ($widgets as $grwi_key_row) {
     if (! is_array($grwi_key_row)) {
         continue;
@@ -16,17 +17,19 @@ foreach ($widgets as $grwi_key_row) {
     $grwi_ek = sanitize_text_field((string) ($grwi_key_row['embed_key'] ?? ''));
     if ($grwi_ek !== '') {
         $grwi_embed_keys[] = $grwi_ek;
+        if (! empty($grwi_key_row['is_active'])) {
+            $grwi_published_widgets[$grwi_ek] = $grwi_key_row;
+        }
     }
 }
-$grwi_max_widgets = array_key_exists('max_widgets', $caps['limits'] ?? [])
-    ? $caps['limits']['max_widgets']
-    : null;
-$grwi_widgets_unlimited = $is_linked
-    ? (! empty($linked_account['usage']['widgets']['unlimited']) || $grwi_max_widgets === null)
-    : ($grwi_max_widgets === null);
-if (! $is_linked && $grwi_max_widgets === null) {
-    $grwi_max_widgets = 1;
-}
+$grwi_single_manage = $grwi_widget_count === 1 && count($grwi_embed_keys) === 1
+    ? GRWI_Manage::url($grwi_embed_keys[0])
+    : '';
+$grwi_can_compare = ! $is_linked || ! empty($grwi_account_is_free) || ($caps['plan'] ?? '') === 'free';
+$grwi_max_widgets = $caps['limits']['max_widgets'] ?? ($is_linked ? null : 1);
+$grwi_widgets_unlimited = $is_linked && (
+    ! empty($linked_account['usage']['widgets']['unlimited']) || $grwi_max_widgets === null
+);
 $grwi_max_reviews = array_key_exists('max_reviews_display', $caps['limits'] ?? [])
     ? $caps['limits']['max_reviews_display']
     : null;
@@ -41,14 +44,7 @@ $grwi_footer_plan_name = $is_linked
 if ($grwi_max_reviews === null && ! $is_linked) {
     $grwi_max_reviews = 5;
 }
-$grwi_trial_url_raw = (string) ($caps['trial_url'] ?? 'https://grwidget.com/pricing?source=wordpress&plan=site&cycle=monthly');
-if (! $is_linked && (int) ($site_id ?? 0) > 0) {
-    $grwi_trial_url_raw = add_query_arg('site_id', (int) $site_id, $grwi_trial_url_raw);
-}
-$grwi_trial_url = esc_url($grwi_trial_url_raw);
-$grwi_compare_plans_url = esc_url('https://grwidget.com/pricing?source=wordpress');
-$grwi_trial_eligible = array_key_exists('trial_eligible', $caps) ? $caps['trial_eligible'] : null;
-$grwi_site_trial_copy = is_array($caps['trial_copy']['site'] ?? null) ? $caps['trial_copy']['site'] : [];
+$grwi_compare_plans_url = 'https://grwidget.com/pricing?source=wordpress';
 $grwi_reviews_shown_label = $grwi_max_reviews === null
     ? __('Unlimited', 'gr-widget')
     : sprintf(
@@ -97,8 +93,13 @@ $grwi_refreshed = ! empty($_GET['grwi_refreshed']);
 $grwi_unlinked = ! empty($_GET['grwi_unlinked']);
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unslash($_GET['grwi_widget'])) : '';
+if ($grwi_widget_created !== '' && ! in_array($grwi_widget_created, $grwi_embed_keys, true)) {
+    $grwi_widget_created = '';
+    $grwi_created = false;
+}
+$grwi_created_published = isset($grwi_published_widgets[$grwi_widget_created]);
 ?>
-<div class="wrap grw-admin<?php echo ! empty($caps['preview_first']) ? ' grw-admin--preview-first' : ''; ?>" data-can-create="<?php echo ! empty($can_create) ? '1' : '0'; ?>" data-widget-count="<?php echo (int) $grwi_widget_count; ?>" data-embed-keys="<?php echo esc_attr(implode(',', $grwi_embed_keys)); ?>" data-linked="<?php echo $is_linked ? '1' : '0'; ?>" data-preview-first="<?php echo ! empty($caps['preview_first']) ? '1' : '0'; ?>">
+<div class="wrap grw-admin<?php echo ! empty($caps['preview_first']) ? ' grw-admin--preview-first' : ''; ?>" data-view-plans="<?php esc_attr_e('View plans', 'gr-widget'); ?>" data-can-create="<?php echo ! empty($can_create) ? '1' : '0'; ?>" data-widget-count="<?php echo (int) $grwi_widget_count; ?>" data-embed-keys="<?php echo esc_attr(implode(',', $grwi_embed_keys)); ?>" data-linked="<?php echo $is_linked ? '1' : '0'; ?>" data-preview-first="<?php echo ! empty($caps['preview_first']) ? '1' : '0'; ?>">
     <div id="grwi-admin-notices" class="grw-admin-notices" aria-live="polite"></div>
     <?php if ($grwi_error !== '') : ?>
         <div class="notice notice-error is-dismissible"><p><?php echo esc_html($grwi_error); ?><?php if ($grwi_upgrade !== '') : ?> <a href="<?php echo esc_url($grwi_upgrade); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('View plans', 'gr-widget'); ?></a><?php endif; ?></p></div>
@@ -175,33 +176,30 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
     ?>
     <div class="grw-layout">
         <main class="grw-main">
-                <?php if ($grwi_widget_count > 0 && ! empty($grwi_review_gap['lead']) && ! get_option('grwi_dashboard_review_gap_dismissed', false)) : ?>
-                    <?php
-                    $grwi_gap_total = (int) ($grwi_review_gap['google_total'] ?? 0);
-                    $grwi_gap_limit = (int) ($grwi_review_gap['plan_limit'] ?? 0);
-                    $grwi_gap_names = [];
-                    $grwi_gap_site_names = [];
+                <?php
+                $grwi_gap_total = (int) ($grwi_review_gap['google_total'] ?? 0);
+                $grwi_gap_limit = (int) ($grwi_review_gap['plan_limit'] ?? 0);
+                $grwi_gap_matches = [];
+                if ($grwi_can_compare && ! empty($grwi_review_gap['lead']) && $grwi_gap_total > $grwi_gap_limit
+                    && $grwi_gap_limit > 0 && ! get_option('grwi_dashboard_review_gap_dismissed', false)) {
+                    // A linked account can have widgets on several sites. Prefer a matching name and avoid ambiguous offers.
                     $grwi_gap_widget_name = trim((string) ($grwi_review_gap['widget_name'] ?? ''));
-                    foreach ($widgets as $grwi_gap_widget) {
-                        if (! is_array($grwi_gap_widget)) {
+                    foreach ($grwi_published_widgets as $grwi_gap_key => $grwi_gap_widget) {
+                        $grwi_gap_name = trim((string) ($grwi_gap_widget['business_name'] ?? ''));
+                        $grwi_gap_count = (int) ($grwi_gap_widget['google_review_count'] ?? $grwi_gap_widget['google_total'] ?? 0);
+                        if ($grwi_gap_count > 0 && $grwi_gap_count !== $grwi_gap_total) {
                             continue;
                         }
-                        $grwi_gap_name = sanitize_text_field((string) ($grwi_gap_widget['business_name'] ?? ''));
-                        if ($grwi_gap_name === '') {
-                            continue;
-                        }
-                        $grwi_gap_site_names[$grwi_gap_name] = true;
-                        if ((int) ($grwi_gap_widget['google_review_count'] ?? $grwi_gap_widget['review_count'] ?? $grwi_gap_widget['google_total'] ?? 0) === $grwi_gap_total
+                        if ((! $is_linked && $grwi_widget_count === 1)
+                            || ($grwi_gap_widget_name === '' && $grwi_widget_count === 1 && $grwi_gap_count === $grwi_gap_total)
                             || ($grwi_gap_widget_name !== '' && in_array($grwi_gap_widget_name, [(string) ($grwi_gap_widget['name'] ?? ''), $grwi_gap_name], true))) {
-                            $grwi_gap_names[$grwi_gap_name] = true;
+                            $grwi_gap_matches[$grwi_gap_key] = $grwi_gap_name;
                         }
                     }
-                    if (! $is_linked && ! $grwi_gap_names && count($grwi_gap_site_names) === 1) {
-                        // The anonymous offer is calculated only from this site's widgets.
-                        $grwi_gap_names = $grwi_gap_site_names;
-                    }
-                    $grwi_gap_name = count($grwi_gap_names) === 1 ? (string) array_key_first($grwi_gap_names) : '';
-                    $grwi_gap_plan_key = sanitize_key((string) ($grwi_review_gap['plan_key'] ?? ''));
+                }
+                if (count($grwi_gap_matches) === 1) :
+                    $grwi_gap_key = (string) array_key_first($grwi_gap_matches);
+                    $grwi_gap_name = $grwi_gap_matches[$grwi_gap_key];
                     $grwi_gap_title = $grwi_gap_name !== ''
                         ? sprintf(
                             /* translators: 1: business name, 2: total Google review count. */
@@ -216,34 +214,9 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                         );
                     $grwi_gap_body = sprintf(
                         /* translators: %s: maximum reviews supported by the current plan. */
-                        __('Your current setup can display up to %s reviews per widget.', 'gr-widget'),
+                        __('Your plan supports up to %s reviews per widget. Preview a new design and compare review limits.', 'gr-widget'),
                         number_format_i18n($grwi_gap_limit)
                     );
-                    $grwi_site_review_cap = 30;
-                    $grwi_gap_can_trial = $grwi_trial_eligible !== false;
-                    $grwi_gap_business_trial = trim((string) ($caps['business_trial_url'] ?? ''));
-                    if ($grwi_gap_business_trial === '') {
-                        $grwi_gap_business_trial = 'https://grwidget.com/pricing?source=wordpress&plan=business&cycle=monthly';
-                    }
-                    $grwi_gap_site_trial = $grwi_trial_url;
-                    $grwi_gap_offer_site = $grwi_gap_limit < $grwi_site_review_cap;
-                    $grwi_gap_offer_business = $grwi_gap_plan_key === 'business' || $grwi_gap_total > $grwi_site_review_cap;
-
-                    $grwi_gap_offer_html = $grwi_gap_offer_site
-                        ? sprintf(
-                            /* translators: %s: maximum reviews the Site plan can display. */
-                            __('Site can display up to %s reviews when available.', 'gr-widget'),
-                            number_format_i18n($grwi_site_review_cap)
-                        )
-                        : __('Business removes the plan’s review limit.', 'gr-widget');
-
-                    $grwi_gap_site_label = $grwi_gap_can_trial
-                        ? __('Start 7-day Site trial', 'gr-widget')
-                        : (string) ($grwi_site_trial_copy['ineligible_cta'] ?? __('Upgrade to Site', 'gr-widget'));
-                    $grwi_gap_business_copy = is_array($caps['trial_copy']['business'] ?? null) ? $caps['trial_copy']['business'] : [];
-                    $grwi_gap_business_label = $grwi_gap_can_trial
-                        ? __('Start 7-day Business trial', 'gr-widget')
-                        : (string) ($grwi_gap_business_copy['ineligible_cta'] ?? __('Upgrade to Business', 'gr-widget'));
                     ?>
                     <div class="grwi-dash-gap" id="grwi-dashboard-review-sync" data-grwi-review-gap>
                         <div class="grwi-dash-gap__card">
@@ -258,26 +231,11 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                             </span>
                             <div class="grwi-dash-gap__copy">
                                 <h3 class="grwi-dash-gap__title"><?php echo esc_html($grwi_gap_title); ?></h3>
-                                <?php if ($grwi_gap_body !== '') : ?>
-                                    <p class="grwi-dash-gap__body"><?php echo esc_html($grwi_gap_body); ?></p>
-                                <?php endif; ?>
-                                <?php if ($grwi_gap_offer_html !== '') : ?>
-                                    <p class="grwi-dash-gap__offer"><?php echo wp_kses($grwi_gap_offer_html, ['strong' => []]); ?></p>
-                                <?php endif; ?>
+                                <p class="grwi-dash-gap__body"><?php echo esc_html($grwi_gap_body); ?></p>
                             </div>
                             <div class="grwi-dash-gap__actions">
-                                <?php if ($grwi_gap_offer_site) : ?>
-                                    <a class="grwi-dash-gap__btn grwi-dash-gap__btn--primary" href="<?php echo esc_url($grwi_gap_site_trial); ?>" target="_blank" rel="noopener noreferrer">
-                                        <?php echo esc_html($grwi_gap_site_label); ?>
-                                    </a>
-                                <?php endif; ?>
-                                <?php if ($grwi_gap_offer_business) : ?>
-                                    <a class="grwi-dash-gap__btn grwi-dash-gap__btn--primary" href="<?php echo esc_url($grwi_gap_business_trial); ?>" target="_blank" rel="noopener noreferrer">
-                                        <?php echo esc_html($grwi_gap_business_label); ?>
-                                    </a>
-                                <?php endif; ?>
-                                <a class="grwi-dash-gap__compare" href="<?php echo esc_url($grwi_compare_plans_url); ?>" target="_blank" rel="noopener noreferrer">
-                                    <?php esc_html_e('Compare all plans', 'gr-widget'); ?>
+                                <a class="grwi-dash-gap__btn grwi-dash-gap__btn--primary" href="<?php echo esc_url(add_query_arg('grwi_from', 'banner', GRWI_Manage::url($grwi_gap_key)) . '#upgrade'); ?>">
+                                    <?php esc_html_e('Preview upgrades', 'gr-widget'); ?>
                                 </a>
                             </div>
                         </div>
@@ -348,10 +306,11 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                             $grwi_layout_key = sanitize_key($grwi_widget['layout'] ?? '');
                             $grwi_layout_label = $layout_labels[$grwi_layout_key] ?? $grwi_layout_key;
                             $grwi_configure_url = GRWI_Admin::customize_url($grwi_embed_key, 'style');
+                            $grwi_manage_url = GRWI_Manage::url($grwi_embed_key);
                             $grwi_business_name = sanitize_text_field($grwi_widget['business_name'] ?? '');
                             $grwi_saved_name = sanitize_text_field($grwi_widget['name'] ?? '');
                             $grwi_is_live = ! empty($grwi_widget['is_active']);
-                            $grwi_status_label = $grwi_is_live ? __('Live', 'gr-widget') : __('Draft', 'gr-widget');
+                            $grwi_status_label = $grwi_is_live ? __('Published', 'gr-widget') : __('Draft', 'gr-widget');
                             // The layout has its own line. Suppress a generated suffix in the row title.
                             $grwi_has_custom_name = $grwi_saved_name !== ''
                                 && $grwi_business_name !== ''
@@ -412,7 +371,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                                 </div>
                                 <div class="grw-widget-row__identity">
                                     <div class="grw-widget-row__heading">
-                                        <p class="grw-widget-row__name" title="<?php echo esc_attr($grwi_display_name); ?>"><?php echo esc_html($grwi_display_name); ?></p>
+                                        <a class="grw-widget-row__name" href="<?php echo esc_url($grwi_manage_url); ?>" title="<?php echo esc_attr($grwi_display_name); ?>"><?php echo esc_html($grwi_display_name); ?></a>
                                         <span class="grw-widget-row__status grw-widget-row__status--<?php echo $grwi_is_live ? 'live' : 'draft'; ?>">
                                             <?php echo esc_html($grwi_status_label); ?>
                                         </span>
@@ -427,25 +386,25 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
 
                                 <div class="grw-widget-row__actions">
                                     <?php if ($grwi_configure_url !== '') : ?>
-                                        <a class="grw-widget-row__btn grw-widget-row__btn--edit" href="<?php echo esc_url($grwi_configure_url); ?>">
-                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M4 15.5 15.8 3.7a2.5 2.5 0 0 1 3.6 0l.9.9a2.5 2.5 0 0 1 0 3.6L8.5 20 3 21l1-5.5ZM14.5 5l4.5 4.5"/>
-                                            </svg>
-                                            <?php esc_html_e('Edit widget', 'gr-widget'); ?>
+                                        <a class="grw-widget-row__btn grw-widget-row__btn--edit" href="<?php echo esc_url($grwi_manage_url); ?>">
+                                            <?php esc_html_e('Manage widget', 'gr-widget'); ?>
+                                            <span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
                                         </a>
                                     <?php endif; ?>
-                                    <button
-                                        type="button"
-                                        class="grw-widget-row__btn grw-widget-row__btn--icon grw-widget-row__copy-shortcode"
-                                        data-copy="<?php echo esc_attr($grwi_shortcode); ?>"
-                                        title="<?php esc_attr_e('Copy shortcode', 'gr-widget'); ?>"
-                                        aria-label="<?php esc_attr_e('Copy shortcode', 'gr-widget'); ?>"
-                                    >
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <rect x="8" y="8" width="13" height="13" rx="2.5"/>
-                                            <path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/>
-                                        </svg>
-                                    </button>
+                                    <?php if ($grwi_is_live) : ?>
+                                        <button
+                                            type="button"
+                                            class="grw-widget-row__btn grw-widget-row__btn--icon grw-widget-row__copy-shortcode"
+                                            data-copy="<?php echo esc_attr($grwi_shortcode); ?>"
+                                            title="<?php esc_attr_e('Copy shortcode', 'gr-widget'); ?>"
+                                            aria-label="<?php esc_attr_e('Copy shortcode', 'gr-widget'); ?>"
+                                        >
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+                                                <path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/>
+                                            </svg>
+                                        </button>
+                                    <?php endif; ?>
                                     <div class="grw-widget-row__menu">
                                         <button
                                             type="button"
@@ -457,10 +416,24 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                                             <span class="dashicons dashicons-ellipsis" aria-hidden="true"></span>
                                         </button>
                                         <div class="grw-widget-row__menu-panel" role="menu" hidden>
-                                            <button type="button" class="grw-widget-row__menu-item" role="menuitem" data-grwi-install-check-pick data-embed-key="<?php echo esc_attr($grwi_embed_key); ?>">
-                                                <span class="dashicons dashicons-yes-alt" aria-hidden="true"></span>
-                                                <?php esc_html_e('Check installation', 'gr-widget'); ?>
-                                            </button>
+                                            <a class="grw-widget-row__menu-item" role="menuitem" href="<?php echo esc_url($grwi_configure_url); ?>">
+                                                <span class="dashicons dashicons-edit" aria-hidden="true"></span>
+                                                <?php esc_html_e('Edit widget', 'gr-widget'); ?>
+                                            </a>
+                                            <a class="grw-widget-row__menu-item" role="menuitem" href="<?php echo esc_url(add_query_arg('grwi_from', 'menu', $grwi_manage_url) . '#upgrade'); ?>">
+                                                <span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
+                                                <?php echo esc_html(in_array($caps['plan'] ?? '', ['business', 'agency'], true) ? __('Plan details', 'gr-widget') : __('Upgrade', 'gr-widget')); ?>
+                                            </a>
+                                            <?php if ($grwi_is_live) : ?>
+                                                <a class="grw-widget-row__menu-item" role="menuitem" href="<?php echo esc_url($grwi_manage_url . '#install'); ?>">
+                                                    <span class="dashicons dashicons-editor-code" aria-hidden="true"></span>
+                                                    <?php esc_html_e('Install widget', 'gr-widget'); ?>
+                                                </a>
+                                                <a class="grw-widget-row__menu-item" role="menuitem" href="<?php echo esc_url($grwi_manage_url . '#check'); ?>">
+                                                    <span class="dashicons dashicons-yes-alt" aria-hidden="true"></span>
+                                                    <?php esc_html_e('Check installation', 'gr-widget'); ?>
+                                                </a>
+                                            <?php endif; ?>
                                             <button type="button" class="grw-widget-row__menu-item" role="menuitem" data-grw-duplicate-widget data-embed-key="<?php echo esc_attr($grwi_embed_key); ?>">
                                                 <span class="dashicons dashicons-admin-page" aria-hidden="true"></span>
                                                 <?php esc_html_e('Duplicate widget', 'gr-widget'); ?>
@@ -489,50 +462,72 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
 
                     <div class="grw-widget-library__install">
                         <span class="grw-widget-library__install-icon" aria-hidden="true">i</span>
-                        <p class="grw-widget-library__install-text">
-                            <?php esc_html_e('Add your widget with the GR Widget block or a shortcode.', 'gr-widget'); ?>
-                        </p>
-                        <a
-                            class="grw-widget-library__install-link"
-                            href="https://grwidget.com/blog/wordpress?source=wordpress-plugin"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <?php esc_html_e('Installation help', 'gr-widget'); ?>
-                            <span class="dashicons dashicons-external" aria-hidden="true"></span>
-                        </a>
+                        <?php if (! $grwi_published_widgets) : ?>
+                            <p class="grw-widget-library__install-text"><?php esc_html_e('Publish your widget before adding it to a page.', 'gr-widget'); ?></p>
+                            <?php if ($grwi_single_manage !== '') : ?>
+                                <a class="grw-widget-library__install-link" href="<?php echo esc_url(GRWI_Admin::customize_url($grwi_embed_keys[0], 'style')); ?>"><?php esc_html_e('Continue editing', 'gr-widget'); ?></a>
+                            <?php endif; ?>
+                        <?php elseif ($grwi_single_manage !== '') : ?>
+                            <p class="grw-widget-library__install-text"><?php esc_html_e('Add your widget with the GR Widget block or a shortcode.', 'gr-widget'); ?></p>
+                            <div class="grwi-install-shortcuts">
+                                <a class="grw-widget-library__install-link" href="<?php echo esc_url($grwi_single_manage . '#install'); ?>"><?php esc_html_e('Install widget', 'gr-widget'); ?></a>
+                                <a class="grw-widget-library__install-link" href="<?php echo esc_url($grwi_single_manage . '#check'); ?>"><?php esc_html_e('Check installation', 'gr-widget'); ?></a>
+                            </div>
+                        <?php else : ?>
+                            <p class="grw-widget-library__install-text"><?php esc_html_e('Open a published widget’s menu to install it or check a page.', 'gr-widget'); ?></p>
+                            <a class="grw-widget-library__install-link" href="https://grwidget.com/blog/embed-google-reviews-wordpress?source=wordpress-plugin" target="_blank" rel="noopener noreferrer">
+                                <?php esc_html_e('Installation help', 'gr-widget'); ?>
+                                <span class="dashicons dashicons-external" aria-hidden="true"></span>
+                            </a>
+                        <?php endif; ?>
                     </div>
-                    <details class="grwi-install-check-fold">
-                        <summary><?php esc_html_e('Check if a widget is live', 'gr-widget'); ?></summary>
-                        <?php include GRWI_PLUGIN_DIR . 'includes/views/install-check.php'; ?>
-                    </details>
+                    <?php if ($grwi_published_widgets && $grwi_single_manage === '') : ?>
+                        <details class="grwi-install-check-fold">
+                            <summary><?php esc_html_e('Check if a widget is live', 'gr-widget'); ?></summary>
+                            <?php
+                            (static function (array $widgets): void {
+                                include GRWI_PLUGIN_DIR . 'includes/views/install-check.php';
+                            })($grwi_published_widgets);
+                            ?>
+                        </details>
+                    <?php endif; ?>
                 <?php endif; ?>
             </section>
             <?php endif; ?>
 
             <?php if ($grwi_widget_count > 0) : ?>
                 <section class="grw-panel grwi-dashboard-next" aria-labelledby="grwi-next-heading">
-                    <div><h2 id="grwi-next-heading"><?php echo $can_create ? esc_html__('Create another widget', 'gr-widget') : esc_html__('Explore layout styles', 'gr-widget'); ?></h2>
-                    <p><?php echo $can_create ? esc_html__('Choose a layout for another Google reviews widget.', 'gr-widget') : esc_html__('You’ve reached your widget limit. You can still browse the layout styles.', 'gr-widget'); ?></p></div>
-                    <?php if ($grwi_widget_count > 0) : ?>
-                        <div class="grw-widget-library__header-actions">
-                            <button
-                                type="button"
-                                class="<?php echo ! empty($can_create) ? 'button button-primary' : 'grw-widget-library__create'; ?>"
-                                id="grwi-create-widget-btn"
-                                aria-expanded="<?php echo ($grwi_widget_created !== '') ? 'true' : 'false'; ?>"
-                                aria-controls="grwi-create-panel"
-                            >
-                                <span aria-hidden="true">+</span>
-                                <?php echo ! empty($can_create)
-                                    ? esc_html__('Create another widget', 'gr-widget')
-                                    : esc_html__('Browse layout styles', 'gr-widget'); ?>
-                            </button>
-                        </div>
-                    <?php endif; ?>
-
+                    <div>
+                        <h2 id="grwi-next-heading"><?php echo $can_create ? esc_html__('Create another widget', 'gr-widget') : esc_html__('Explore layout styles', 'gr-widget'); ?></h2>
+                        <?php if ($can_create) : ?>
+                            <p><?php esc_html_e('Choose a layout for another Google reviews widget.', 'gr-widget'); ?></p>
+                        <?php elseif (! $is_linked) : ?>
+                            <p>
+                                <?php esc_html_e('Want to create more widgets?', 'gr-widget'); ?>
+                                <button class="button-link" type="button" data-grwi-connect-account><?php esc_html_e('Link a free account', 'gr-widget'); ?></button>
+                            </p>
+                            <p class="grwi-dashboard-next__status" data-grwi-connect-status role="status"></p>
+                        <?php else : ?>
+                            <p><?php esc_html_e('You’ve reached your widget limit. Browse layouts without changing your widgets.', 'gr-widget'); ?></p>
+                        <?php endif; ?>
+                    </div>
+                    <div class="grw-widget-library__header-actions">
+                        <button
+                            type="button"
+                            class="<?php echo ! empty($can_create) ? 'button button-primary' : 'grw-widget-library__create'; ?>"
+                            id="grwi-create-widget-btn"
+                            aria-expanded="<?php echo ($grwi_widget_created !== '') ? 'true' : 'false'; ?>"
+                            aria-controls="grwi-create-panel"
+                        >
+                            <span aria-hidden="true">+</span>
+                            <?php echo ! empty($can_create)
+                                ? esc_html__('Create another widget', 'gr-widget')
+                                : esc_html__('Browse layout styles', 'gr-widget'); ?>
+                        </button>
+                    </div>
                 </section>
             <?php endif; ?>
+            <?php if (empty($widgets_error)) : ?>
             <?php $grwi_create_collapsed = $grwi_widget_count > 0 && $grwi_widget_created === ''; ?>
             <section class="grw-panel grw-panel--create<?php echo $grwi_widget_created !== '' ? ' grw-panel--create-has-result' : ''; ?>" id="grwi-create-panel" aria-labelledby="grwi-create-heading"<?php echo $grwi_create_collapsed ? ' hidden' : ''; ?>>
                 <?php if ($grwi_widget_created !== '') : ?>
@@ -543,23 +538,26 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                     <div id="grwi-create-result" class="grw-create-result" role="status">
                         <div class="grw-create-result__head">
                             <h3 class="grw-create-result__title"><?php esc_html_e('Widget created', 'gr-widget'); ?></h3>
-                            <p class="grw-create-result__hint"><?php esc_html_e('Copy the shortcode below or customize colors and display options.', 'gr-widget'); ?></p>
+                            <p class="grw-create-result__hint"><?php echo $grwi_created_published ? esc_html__('Copy the shortcode below or customize colors and display options.', 'gr-widget') : esc_html__('Finish your design and publish when you’re ready.', 'gr-widget'); ?></p>
                         </div>
                         <div class="grw-create-result__preview" id="grwi-create-result-preview">
                             <div class="wb-preview-root grw-create-result__preview-root">
                                 <div id="grwi-create-result-preview-mount" class="grw-live-preview__target" data-wb-builder-preview></div>
                             </div>
                         </div>
-                        <div class="grw-create-result__codes">
-                            <label class="grw-field__label" for="grwi-created-shortcode"><?php esc_html_e('Shortcode', 'gr-widget'); ?></label>
-                            <div class="grw-shortcode-field">
-                                <input type="text" id="grwi-created-shortcode" class="grw-shortcode-input" readonly value="<?php echo esc_attr($grwi_created_shortcode); ?>" />
-                                <button type="button" class="button button-small grw-copy-btn grw-copy-btn--install" data-copy="<?php echo esc_attr($grwi_created_shortcode); ?>">
-                                    <?php esc_html_e('Copy', 'gr-widget'); ?>
-                                </button>
+                        <?php if ($grwi_created_published) : ?>
+                            <div class="grw-create-result__codes">
+                                <label class="grw-field__label" for="grwi-created-shortcode"><?php esc_html_e('Shortcode', 'gr-widget'); ?></label>
+                                <div class="grw-shortcode-field">
+                                    <input type="text" id="grwi-created-shortcode" class="grw-shortcode-input" readonly value="<?php echo esc_attr($grwi_created_shortcode); ?>" />
+                                    <button type="button" class="button button-small grw-copy-btn grw-copy-btn--install" data-copy="<?php echo esc_attr($grwi_created_shortcode); ?>">
+                                        <?php esc_html_e('Copy', 'gr-widget'); ?>
+                                    </button>
+                                </div>
                             </div>
-                        </div>
+                        <?php endif; ?>
                         <div class="grw-create-result__actions">
+                            <a class="button" href="<?php echo esc_url(GRWI_Manage::url($grwi_widget_created)); ?>"><?php esc_html_e('Manage widget', 'gr-widget'); ?></a>
                             <?php if ($grwi_created_customize_url !== '') : ?>
                                 <a class="button button-primary" href="<?php echo esc_url($grwi_created_customize_url); ?>">
                                     <?php esc_html_e('Customize', 'gr-widget'); ?>
@@ -606,9 +604,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                             <p class="grw-panel__subtitle"><?php esc_html_e('Search for your business by name — no Google sign-in or API keys required.', 'gr-widget'); ?></p>
                         <?php else : ?>
                             <h2 id="grwi-create-heading" class="grw-panel__title"><?php esc_html_e('Explore layouts', 'gr-widget'); ?></h2>
-                            <p class="grw-panel__subtitle"><?php echo $is_linked
-                                ? esc_html__('Browse the layouts available for your next widget. Upgrade above when you’re ready to create it.', 'gr-widget')
-                                : esc_html__('Browse the layouts available for your next widget. Link your free account above when you’re ready to create it.', 'gr-widget'); ?></p>
+                            <p class="grw-panel__subtitle"><?php esc_html_e('Browse layouts without changing your existing widgets.', 'gr-widget'); ?></p>
                         <?php endif; ?>
                     </div>
                     <?php if ($grwi_widget_count > 0) : ?>
@@ -678,7 +674,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                         $grwi_badge = __('SITE PLAN', 'gr-widget');
                         $grwi_badge_class = 'grw-admin-badge--site';
                         $grwi_icon_class = 'grw-layout-card__icon--lock';
-                        $grwi_hover_hint = __('Start free trial', 'gr-widget');
+                        $grwi_hover_hint = __('View Site plan', 'gr-widget');
                     }
 
                     // Plan entitlement lock only — never restyle included layouts for widget-count limits.
@@ -997,6 +993,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                     </form>
                 <?php endif; ?>
             </section>
+            <?php endif; ?>
         </main>
 
         <aside class="grw-sidebar">
@@ -1024,7 +1021,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                                 <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 21V8M12 8C11 1 5 1.5 5 5.5 5 7 6 8 8 8h8c2 0 3-1 3-2.5C19 1.5 13 1 12 8Z"/>
                             </svg>
                         </span>
-                        <span class="grw-account__status grw-account__status--upgrade"><?php esc_html_e('Free upgrade', 'gr-widget'); ?></span>
+                        <span class="grw-account__status grw-account__status--upgrade"><?php esc_html_e('Free account', 'gr-widget'); ?></span>
                     <?php endif; ?>
                 </summary>
                 <div class="grw-account__body">
@@ -1053,7 +1050,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                             _n('%d layout', '%d layouts', $grwi_layout_count, 'gr-widget'),
                             $grwi_layout_count
                         );
-                        $grwi_plan_label = $grwi_linked_plan_name !== '' ? $grwi_linked_plan_name : __('Free', 'gr-widget');
+                        $grwi_plan_label = $grwi_linked_plan_name !== '' ? $grwi_linked_plan_name : $grwi_footer_plan_name;
                         ?>
                         <h3 class="grw-account__heading"><?php esc_html_e('Connected to GR Widget', 'gr-widget'); ?></h3>
                         <p class="grw-account__text">
@@ -1134,7 +1131,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                                     <span class="grw-account-link__title-line"><?php esc_html_e('Get more from GR Widget.', 'gr-widget'); ?></span>
                                     <span class="grw-account-link__title-accent"><?php esc_html_e('For free.', 'gr-widget'); ?></span>
                                 </h3>
-                                <p class="grw-account-link__lede"><?php esc_html_e('Linking is free. Create a free GR Widget account to instantly upgrade this plugin. Your existing widgets and shortcodes stay in place.', 'gr-widget'); ?></p>
+                                <p class="grw-account-link__lede"><?php esc_html_e('Link a free account for more widgets and layouts. Your existing widgets and shortcodes stay in place.', 'gr-widget'); ?></p>
                                 <ul class="grw-account-link__benefits">
                                     <?php
                                     $grwi_render_link_benefit(
@@ -1147,19 +1144,14 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                                         . esc_html__('instead of', 'gr-widget')
                                         . ' <strong class="grw-account-link__was">5</strong>'
                                     );
-                                    $grwi_render_link_benefit(
-                                        '<strong class="grw-account-link__gain">' . esc_html__('22 layouts', 'gr-widget') . '</strong> '
-                                        . esc_html__('instead of', 'gr-widget')
-                                        . ' <strong class="grw-account-link__was">5</strong>'
-                                    );
-                                    $grwi_render_link_benefit('<strong class="grw-account-link__was">' . esc_html__('Cloud backup', 'gr-widget') . '</strong>');
+                                    $grwi_render_link_benefit('<strong class="grw-account-link__gain">' . esc_html__('More layouts', 'gr-widget') . '</strong>');
                                     $grwi_render_link_benefit('<strong class="grw-account-link__was">' . esc_html__('Web dashboard', 'gr-widget') . '</strong>');
                                     ?>
                                 </ul>
                             </header>
                             <p class="grw-account-link__actions">
                                 <button type="button" class="button button-primary grw-account__connect grw-account-link__cta" data-grwi-connect-account>
-                                    <?php esc_html_e('Unlock free features', 'gr-widget'); ?>
+                                    <?php esc_html_e('Link a free account', 'gr-widget'); ?>
                                     <span class="grw-account-link__cta-arrow" aria-hidden="true">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="16" height="16" fill="none">
                                             <path d="M4 10h11M11.5 5.5L16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1174,17 +1166,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                                             <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>
                                     </span>
-                                    <span><?php esc_html_e('Free forever', 'gr-widget'); ?></span>
-                                    <span class="grw-account-link__dot" aria-hidden="true">•</span>
                                     <span><?php esc_html_e('No card required.', 'gr-widget'); ?></span>
-                                </span>
-                                <span class="grw-account-link__meta-line">
-                                    <span class="grw-account-link__meta-icon" aria-hidden="true">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="14" height="14" fill="none">
-                                            <path d="M10 5.5V10l2.75 1.75M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                        </svg>
-                                    </span>
-                                    <span><?php esc_html_e('Takes ~20 seconds', 'gr-widget'); ?></span>
                                 </span>
                             </p>
                             <button type="button" class="grw-account-link__existing" data-grwi-connect-account>
@@ -1210,7 +1192,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
             </details>
             </div>
 
-            <?php if ($show_paid_upgrade_ui) : ?>
+            <?php if ($show_paid_upgrade_ui && $grwi_can_compare) : ?>
                 <?php
                 $grwi_render_sidebar_upgrade_benefit = static function (string $feature, string $detail = ''): void {
                     ?>
@@ -1230,83 +1212,60 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                     </li>
                     <?php
                 };
-                ?>
-                <?php
-                $grwi_business_trial_copy = is_array($caps['trial_copy']['business'] ?? null) ? $caps['trial_copy']['business'] : [];
-                $grwi_business_trial_url = trim((string) ($caps['business_trial_url'] ?? ''));
-                if ($grwi_business_trial_url === '') {
-                    $grwi_business_trial_url = 'https://grwidget.com/pricing?source=wordpress&plan=business&cycle=monthly';
-                }
-                if (! $is_linked && (int) ($site_id ?? 0) > 0) {
-                    $grwi_business_trial_url = add_query_arg('site_id', (int) $site_id, $grwi_business_trial_url);
-                }
+
                 $grwi_sidebar_plans = [
                     'site' => [
-                        'title' => $grwi_trial_eligible === false
-                            ? __('Upgrade to Site', 'gr-widget')
-                            : __('Try Site free for 7 days', 'gr-widget'),
-                        'lede' => $grwi_trial_eligible === false
-                            ? (string) ($grwi_site_trial_copy['ineligible_supporting'] ?? __('Charged at checkout. Cancel anytime.', 'gr-widget'))
-                            : (string) ($grwi_site_trial_copy['eligible_supporting'] ?? __('$0 today. Your first payment of $5.99 is after 7 days unless you cancel.', 'gr-widget')),
-                        'cta' => $grwi_trial_eligible === false
-                            ? (string) ($grwi_site_trial_copy['ineligible_cta'] ?? __('Upgrade to Site', 'gr-widget'))
-                            : __('Start 7-day Site trial', 'gr-widget'),
-                        'url' => $grwi_trial_url,
+                        'title' => __('Match your website', 'gr-widget'),
+                        'lede' => __('Fine-tune the colours, fonts and spacing of your reviews.', 'gr-widget'),
                         'benefits' => [
                             __('Unlimited widgets', 'gr-widget'),
-                            __('Up to 30 reviews', 'gr-widget'),
-                            __('Reviewer avatar photos', 'gr-widget'),
-                            __('Every layout', 'gr-widget'),
-                            __('Advanced customisation', 'gr-widget'),
+                            __('Up to 30 reviews per widget', 'gr-widget'),
+                            __('Reviewer profile photos', 'gr-widget'),
+                            __('Review filters', 'gr-widget'),
                         ],
                     ],
                     'business' => [
-                        'title' => $grwi_trial_eligible === false
-                            ? __('Upgrade to Business', 'gr-widget')
-                            : __('Try Business free for 7 days', 'gr-widget'),
-                        'lede' => $grwi_trial_eligible === false
-                            ? (string) ($grwi_business_trial_copy['ineligible_supporting'] ?? __('Charged at checkout. Cancel anytime.', 'gr-widget'))
-                            : (string) ($grwi_business_trial_copy['eligible_supporting'] ?? __('$0 today. Your first payment of $14.99 is after 7 days unless you cancel.', 'gr-widget')),
-                        'cta' => $grwi_trial_eligible === false
-                            ? (string) ($grwi_business_trial_copy['ineligible_cta'] ?? __('Upgrade to Business', 'gr-widget'))
-                            : __('Start 7-day Business trial', 'gr-widget'),
-                        'url' => $grwi_business_trial_url,
+                        'title' => __('Show more of your reviews', 'gr-widget'),
+                        'lede' => __('Everything in Site, plus more ways to share what customers say.', 'gr-widget'),
                         'benefits' => [
-                            __('Unlimited widgets', 'gr-widget'),
                             __('Unlimited reviews', 'gr-widget'),
-                            __('Reviewer avatar photos', 'gr-widget'),
-                            __('Every layout', 'gr-widget'),
-                            __('Advanced customisation', 'gr-widget'),
-                            __('Daily sync', 'gr-widget'),
+                            __('Daily review sync', 'gr-widget'),
                             __('AI review summary', 'gr-widget'),
-                            __('Stars in Google search', 'gr-widget'),
-                            __('Photos uploaded with reviews', 'gr-widget'),
+                            __('Photos shared with reviews', 'gr-widget'),
                         ],
                     ],
                 ];
+                $grwi_known_trial = $is_linked && is_bool($caps['trial_eligible'] ?? null);
                 ?>
-                <details class="grw-layout-upgrade grw-layout-upgrade--sidebar grwi-premium-fold" data-grwi-plan="business" aria-labelledby="grwi-sidebar-upgrade-heading">
+                <details class="grw-layout-upgrade grw-layout-upgrade--sidebar grwi-premium-fold" data-grwi-plan="site" aria-labelledby="grwi-sidebar-upgrade-heading">
                     <summary class="grwi-premium-fold__summary">
                         <span class="grwi-offer-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
                                 <path d="M4.2 16.2 2.5 6.8l5.6 4.1L12 4l3.9 6.9 5.6-4.1-1.7 9.4H4.2ZM5 20h14"/>
                             </svg>
                         </span>
-                        <span class="grw-layout-upgrade__pill"><?php esc_html_e('Try premium', 'gr-widget'); ?></span>
+                        <span class="grw-layout-upgrade__pill"><?php esc_html_e('Compare plans', 'gr-widget'); ?></span>
                     </summary>
                     <header class="grw-layout-upgrade__intro">
-                        <h3 id="grwi-sidebar-upgrade-heading" class="grw-layout-upgrade__intro-title"><?php esc_html_e('Unlock everything GR Widget can do', 'gr-widget'); ?></h3>
+                        <h3 id="grwi-sidebar-upgrade-heading" class="grw-layout-upgrade__intro-title"><?php esc_html_e('Site or Business?', 'gr-widget'); ?></h3>
                         <p class="grw-layout-upgrade__intro-copy">
-                            <?php esc_html_e('Try our premium features free for 7 days.', 'gr-widget'); ?><br>
-                            <?php esc_html_e('Choose the plan that fits your website', 'gr-widget'); ?>
+                            <?php esc_html_e('Choose a plan to explore its features.', 'gr-widget'); ?>
                         </p>
                     </header>
                     <div class="grw-plan-switch" role="tablist" aria-label="<?php esc_attr_e('Compare Site and Business', 'gr-widget'); ?>">
-                        <button type="button" class="grw-plan-switch__btn" role="tab" aria-selected="false" data-grwi-plan-switch="site"><?php esc_html_e('Site', 'gr-widget'); ?></button>
-                        <button type="button" class="grw-plan-switch__btn is-active" role="tab" aria-selected="true" data-grwi-plan-switch="business"><?php esc_html_e('Business', 'gr-widget'); ?></button>
+                        <button type="button" class="grw-plan-switch__btn is-active" role="tab" id="grwi-plan-tab-site" aria-controls="grwi-plan-panel-site" aria-selected="true" data-grwi-plan-switch="site"><?php esc_html_e('Site', 'gr-widget'); ?></button>
+                        <button type="button" class="grw-plan-switch__btn" role="tab" id="grwi-plan-tab-business" aria-controls="grwi-plan-panel-business" aria-selected="false" tabindex="-1" data-grwi-plan-switch="business"><?php esc_html_e('Business', 'gr-widget'); ?></button>
                     </div>
                     <?php foreach ($grwi_sidebar_plans as $grwi_plan_key => $grwi_plan) : ?>
-                        <div class="grw-plan-panel" data-grwi-plan-panel="<?php echo esc_attr($grwi_plan_key); ?>"<?php echo $grwi_plan_key === 'business' ? '' : ' hidden'; ?>>
+                        <?php
+                        // Use the same verified destination as Manage. Unknown eligibility goes to plan details.
+                        $grwi_offer = GRWI_Manage::offer($caps, $is_linked, $grwi_known_trial ? 'free' : '', $grwi_plan_key);
+                        $grwi_offer_url = remove_query_arg(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'], $grwi_offer['url']);
+                        if (! $is_linked && (int) ($site_id ?? 0) > 0) {
+                            $grwi_offer_url = add_query_arg('site_id', (int) $site_id, $grwi_offer_url);
+                        }
+                        ?>
+                        <div class="grw-plan-panel" role="tabpanel" id="grwi-plan-panel-<?php echo esc_attr($grwi_plan_key); ?>" aria-labelledby="grwi-plan-tab-<?php echo esc_attr($grwi_plan_key); ?>" data-grwi-plan-panel="<?php echo esc_attr($grwi_plan_key); ?>"<?php echo $grwi_plan_key === 'site' ? '' : ' hidden'; ?>>
                             <header class="grw-layout-upgrade__head">
                                 <h3 class="grw-layout-upgrade__title">
                                     <?php echo esc_html($grwi_plan['title']); ?>
@@ -1319,17 +1278,12 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                                 </ul>
                             </header>
                             <p class="grw-layout-upgrade__actions">
-                                <a class="button button-primary grw-layout-upgrade__cta" href="<?php echo esc_url($grwi_plan['url']); ?>" target="_blank" rel="noopener noreferrer">
-                                    <?php echo esc_html($grwi_plan['cta']); ?>
+                                <a class="button button-primary grw-layout-upgrade__cta" href="<?php echo esc_url($grwi_offer_url); ?>" target="_blank" rel="noopener noreferrer">
+                                    <?php echo esc_html($grwi_offer['label']); ?>
                                 </a>
                             </p>
                         </div>
                     <?php endforeach; ?>
-                    <p class="grw-layout-upgrade__compare">
-                        <a href="<?php echo esc_url($grwi_compare_plans_url); ?>" target="_blank" rel="noopener noreferrer">
-                            <?php esc_html_e('Compare all plans', 'gr-widget'); ?>
-                        </a>
-                    </p>
                 </details>
             <?php endif; ?>
 
@@ -1365,7 +1319,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                     </span>
                     <div class="grw-setup-help__copy">
                         <h3 id="grwi-setup-help-heading" class="grw-setup-help__title"><?php esc_html_e('Need help?', 'gr-widget'); ?></h3>
-                        <a class="grw-setup-help__link" href="https://grwidget.com/blog/wordpress?source=wordpress-plugin" target="_blank" rel="noopener noreferrer">
+                        <a class="grw-setup-help__link" href="https://grwidget.com/blog/embed-google-reviews-wordpress?source=wordpress-plugin" target="_blank" rel="noopener noreferrer">
                             <?php esc_html_e('View our installation guide', 'gr-widget'); ?>
                             <span aria-hidden="true">→</span>
                         </a>
@@ -1438,6 +1392,10 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                     <div class="wb-preview-root grw-widget-preview-modal__preview-root">
                         <div id="grwi-widget-preview-mount" data-grwidget-locale="<?php echo esc_attr(GRWI_Embed::frontend_locale()); ?>" class="grw-widget-preview-modal__mount" data-wb-builder-preview hidden></div>
                     </div>
+                    <a class="grw-widget-library__install-link" data-grwi-preview-manage hidden>
+                        <?php esc_html_e('Manage widget', 'gr-widget'); ?>
+                        <span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -1506,7 +1464,7 @@ $grwi_widget_created = isset($_GET['grwi_widget']) ? sanitize_text_field(wp_unsl
                     esc_html($grwi_reviews_shown_label)
                 );
             ?></li>
-            <li><a href="<?php echo esc_url($upgrade_url); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('View plans & start free trial', 'gr-widget'); ?></a></li>
+            <li><a href="<?php echo esc_url($grwi_compare_plans_url); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('View plans', 'gr-widget'); ?></a></li>
             <li><a href="https://grwidget.com/community/c/wordpress-plugin" target="_blank" rel="noopener noreferrer"><?php esc_html_e('WordPress help', 'gr-widget'); ?></a></li>
         </ul>
     </footer>

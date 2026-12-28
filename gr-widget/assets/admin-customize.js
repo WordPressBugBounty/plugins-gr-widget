@@ -34,8 +34,6 @@
             return;
         }
         var sync = editor.review_sync || {};
-        var catalog = editor.preview_first_catalog || cfg.previewFirstCatalog || {};
-        var caps = catalog.max_reviews || {};
         var parsed = String(notice.message).match(/has\s+([\d,]+)\s+Google reviews\.\s+Your\s+(.+?)\s+plan syncs\s+([\d,]+)/i);
         function asCount(value) {
             var n = parseInt(String(value == null ? '' : value).replace(/,/g, ''), 10);
@@ -59,86 +57,19 @@
         if (total <= 0 || limit <= 0 || total <= limit) {
             return;
         }
-        var linked = cfg.isLinked === true || cfg.isLinked === 1 || cfg.isLinked === '1';
-        var planLabel = 'current';
-        if (linked) {
-            planLabel = String(catalog.account_plan_name || '').trim();
-            if (!planLabel && parsed) {
-                planLabel = String(parsed[2] || '').trim();
-            }
-            if (!planLabel || planLabel.toLowerCase() === 'unlinked') {
-                planLabel = 'Free';
-            }
-        }
-        var more = Math.max(0, total - limit);
-        var siteCap = asCount(caps.site) || 30;
-        var planKey = String(notice.plan_key || '').toLowerCase();
-        var offerSite = limit < siteCap;
-        var offerBusiness = planKey === 'business' || total > siteCap;
-        var trialEligible = editor.trial_eligible;
-        if (typeof trialEligible === 'undefined' || trialEligible === '') {
-            trialEligible = cfg.trialEligible;
-        }
-        var canTrial = trialEligible !== false && trialEligible !== 0 && trialEligible !== '0';
-        var trialCopy = cfg.trialCopy || {};
-        var siteCopy = trialCopy.site || {};
-        var businessCopy = trialCopy.business || {};
-        var siteLabel = canTrial
-            ? 'Start 7-day Site trial'
-            : (siteCopy.ineligible_cta || 'Upgrade to Site');
-        var businessLabel = canTrial
-            ? 'Start 7-day Business trial'
-            : (businessCopy.ineligible_cta || 'Upgrade to Business');
-        var siteUrl = editor.trial_url || cfg.trialUrl || 'https://grwidget.com/pricing?source=wordpress&plan=site&cycle=monthly';
-        var businessUrl = editor.business_trial_url || cfg.businessTrialUrl || 'https://grwidget.com/pricing?source=wordpress&plan=business&cycle=monthly';
-        var compareUrl = 'https://grwidget.com/pricing?source=wordpress';
+        if (!cfg.manageUpgradeUrl || !embedKey) return;
         var $copy = $('<p>', { 'class': 'grwi-builder-notice__copy' });
         $copy.append($('<strong>', {
             'class': 'grwi-builder-notice__title',
-            text: 'Your business has ' + formatCount(total) + ' Google reviews!'
+            text: i18n.businessReviews.replace('%s', formatCount(total))
         }));
-        $copy.append(document.createTextNode(
-            ' Your ' + planLabel + ' plan includes up to ' + formatCount(limit) +
-            ' reviews, but you\u2019ve got another ' + formatCount(more) +
-            ' that could be helping build trust with your website visitors.'
-        ));
-        if (offerSite && offerBusiness && total > siteCap) {
-            $copy.append(document.createTextNode(canTrial ? ' Start a free trial of ' : ' Upgrade to '));
-            $copy.append($('<strong>', { text: 'Site to display up to ' + formatCount(siteCap) }));
-            $copy.append(document.createTextNode(' reviews, or '));
-            $copy.append($('<strong>', { text: 'Business to display all ' + formatCount(total) }));
-            $copy.append(document.createTextNode('.'));
-        } else if (offerSite) {
-            $copy.append(document.createTextNode(canTrial ? ' Start a free trial of ' : ' Upgrade to '));
-            $copy.append($('<strong>', { text: 'Site to display all ' + formatCount(total) }));
-            $copy.append(document.createTextNode(' reviews.'));
-        } else if (offerBusiness) {
-            $copy.append(document.createTextNode(canTrial ? ' Start a free trial of ' : ' Upgrade to '));
-            $copy.append($('<strong>', { text: 'Business to display all ' + formatCount(total) }));
-            $copy.append(document.createTextNode('.'));
-        }
+        $copy.append(document.createTextNode(' ' + i18n.planReviews.replace('%s', formatCount(limit))));
         var $actions = $('<div>', { 'class': 'grwi-builder-notice__actions' });
-        function trialButton(href, label) {
-            return $('<a>', {
-                'class': 'grwi-builder-notice__btn',
-                href: href,
-                target: '_blank',
-                rel: 'noopener noreferrer',
-                text: label
-            });
-        }
-        if (offerSite) {
-            $actions.append(trialButton(siteUrl, siteLabel));
-        }
-        if (offerBusiness) {
-            $actions.append(trialButton(businessUrl, businessLabel));
-        }
         $actions.append($('<a>', {
-            'class': 'grwi-builder-notice__compare',
-            href: compareUrl,
-            target: '_blank',
-            rel: 'noopener noreferrer',
-            text: 'Compare all plans'
+            'class': 'grwi-builder-notice__btn',
+            href: cfg.manageUpgradeUrl,
+            'data-grwi-manage-return': '',
+            text: i18n.previewUpgrades
         }));
         var $close = $('<button>', {
             type: 'button',
@@ -898,7 +829,7 @@
         }
         Object.keys(formConfig).forEach(function (key) {
             if (key === 'show_review_photos' || key === 'review_image_filter'
-                || key === 'review_text_mode' || key === 'review_text_max_lines' || key === 'review_text_inline_more'
+                || key === 'review_text_mode' || key === 'review_card_height' || key === 'review_autoplay' || key === 'review_autoplay_interval' || key === 'review_text_max_lines' || key === 'review_text_inline_more'
                 || key === 'show_view_all' || key === 'feed_review_button_mode'
                 || key === 'feed_footer_button_bg_color' || key === 'feed_footer_button_border_color'
                 || key === 'feed_columns' || key === 'feed_rows'
@@ -1608,7 +1539,11 @@
         $btn.prop('disabled', true).text(i18n.saving || 'Saving…');
         updateSaveStatus();
 
-        var payload = stripLockedAiSummaryFromPayload($.extend({}, collectConfigFromForm()));
+        var submitted = collectConfigFromForm();
+        var fingerprint = configFingerprint(submitted);
+        var startSection = activeSection;
+        var firstInstall = isNewWidget || (editor.widget && editor.widget.is_active === false);
+        var payload = stripLockedAiSummaryFromPayload($.extend({}, submitted));
         // CSS belongs to the web builder. A published draft may need its saved
         // styling carried forward, but the browser must never submit CSS edits.
         var preserveWebCss = (payload.custom_css || '') !== ((editor.live_config || {}).custom_css || '');
@@ -1648,6 +1583,14 @@
                 return;
             }
 
+            // A slow response must not replace edits made since this request started.
+            if (fingerprint && configFingerprint(collectConfigFromForm()) !== fingerprint) {
+                savedFingerprint = fingerprint;
+                dirty = true;
+                showNotice(i18n.newerChanges, 'warning');
+                if (options.skipUiRefresh && onError) onError(i18n.newerChanges);
+                return;
+            }
             var nextEditor = response.data && response.data.editor;
             if (nextEditor) {
                 editor = ensureLayoutPickerOnEditor(nextEditor);
@@ -1697,12 +1640,23 @@
             var draftStillDiffers = nextEditor && nextEditor.live_preview
                 ? !!nextEditor.live_preview.show_toggle
                 : !!(nextEditor && nextEditor.has_unpublished_draft);
+            if (options.finish && cfg.dashboardUrl && activeSection === startSection && !draftStillDiffers &&
+                (!nextEditor || !nextEditor.widget || nextEditor.widget.is_active !== false) &&
+                !document.querySelector('.grw-bug-modal:not([hidden]),.grw-confirm-modal:not([hidden])')) {
+                navigateAway(cfg.dashboardUrl + (firstInstall || startSection === 'install' ? '#install' : ''));
+                return;
+            }
             showNotice(
                 draftStillDiffers
                     ? (i18n.previewFirstDraftSaved || 'Draft saved. Your current live widget is unchanged.')
                     : (i18n.saved || 'Widget styling saved.'),
                 'success'
             );
+            if (options.manual && cfg.dashboardUrl) {
+                $('#grwi-customize-notices .grw-toast__text').append(' ', $('<a>', {
+                    href: cfg.dashboardUrl, text: i18n.manageWidget, 'data-grwi-manage-return': ''
+                }));
+            }
             applySavedLiveDraftState(nextEditor);
         }).fail(function (xhr) {
             var failData = (xhr.responseJSON && xhr.responseJSON.data) ? xhr.responseJSON.data : {};
@@ -1722,7 +1676,7 @@
             }
         }).always(function () {
             saving = false;
-            $btn.prop('disabled', false).text(i18n.save || 'Save changes');
+            $btn.prop('disabled', false).text(previewFirstEnabled() ? i18n.saveDraft : (i18n.save || 'Save changes'));
             refreshDirtyState();
         });
     }
@@ -2294,7 +2248,7 @@
     });
 
     $('#grwi-customize-save').on('click', function () {
-        saveWidget({ saveMode: previewFirstEnabled() ? 'draft' : undefined });
+        saveWidget({ saveMode: previewFirstEnabled() ? 'draft' : undefined, manual: true, finish: !previewFirstEnabled() });
     });
     $(document).on('click', '#grwi-customize-publish', function () {
         var req = editor.requirement || {};
@@ -2304,7 +2258,7 @@
             }
             return;
         }
-        saveWidget({ saveMode: previewFirstEnabled() ? 'publish' : undefined });
+        saveWidget({ saveMode: previewFirstEnabled() ? 'publish' : undefined, manual: true, finish: true });
     });
 
     // —— Leave guard (All widgets / back) when dirty ——
@@ -2353,11 +2307,14 @@
             $saveBtn.trigger('focus');
         }
 
-        $(document).on('click', '.grw-customize__back-btn, .grw-customize__back-label', function (e) {
+        $(document).on('click', '.grw-customize__back-btn, .grw-customize__back-label, [data-grwi-manage-return]', function (e) {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.which > 1) return;
+            if (saving) { e.preventDefault(); return; }
             if (allowNavigateAway || !dirty) {
                 return;
             }
             e.preventDefault();
+            $('#grwi-install-modal').prop('hidden', true);
             openLeaveModal($(this).attr('href') || cfg.dashboardUrl || '');
         });
 
@@ -3763,9 +3720,6 @@
                             saveMode: 'draft',
                             onSuccess: function () {
                                 startConnectFromLayout();
-                            },
-                            onError: function () {
-                                startConnectFromLayout();
                             }
                         });
                     },
@@ -3829,7 +3783,7 @@
                         },
                         onPlanSafe: function () {
                             closeUnlockModal();
-                            saveWidget({ saveMode: 'publish', publishPlanSafe: true });
+                            saveWidget({ saveMode: 'publish', publishPlanSafe: true, manual: true, finish: true });
                         },
                         onPrimary: function () {
                             closeUnlockModal();
@@ -4259,9 +4213,6 @@
                 saveWidget({
                     saveMode: 'draft',
                     onSuccess: function () {
-                        startConnectFromLayout();
-                    },
-                    onError: function () {
                         startConnectFromLayout();
                     }
                 });

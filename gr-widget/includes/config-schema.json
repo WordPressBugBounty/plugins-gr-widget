@@ -3754,6 +3754,34 @@
         "type": "list",
         "item": "text"
     },
+    "review_autoplay": {
+        "type": "enum",
+        "values": [
+            "layout",
+            "on",
+            "off"
+        ]
+    },
+    "review_autoplay_interval": {
+        "type": "enum",
+        "values": [
+            "layout",
+            "3",
+            "5",
+            "8",
+            "10",
+            "15",
+            "20"
+        ]
+    },
+    "review_card_height": {
+        "type": "enum",
+        "values": [
+            "layout",
+            "equal",
+            "natural"
+        ]
+    },
     "review_text_mode": {
         "type": "enum",
         "values": [

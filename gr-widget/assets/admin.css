@@ -1041,6 +1041,18 @@
     color: #475569;
 }
 
+.grwi-install-shortcuts {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.grwi-install-shortcuts .grw-widget-library__install-link {
+    min-height: 32px;
+    white-space: normal;
+}
+
 .grw-widget-library__install-icon {
     flex: 0 0 20px;
     width: 20px;
@@ -1233,7 +1245,7 @@
 
 @media (max-width: 1150px) {
     .grw-widget-library__install { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
-    .grw-widget-library__install-link { grid-column: 2; justify-self: start; }
+    .grwi-install-shortcuts, .grw-widget-library__install-link { grid-column: 2; justify-self: start; }
 }
 
 /* Empty state */
@@ -4147,6 +4159,13 @@ body.grw-modal-open {
     overflow: auto;
 }
 
+.grw-widget-preview-modal__body [data-grwi-preview-manage] {
+    margin-top: 12px;
+    min-height: 32px;
+}
+
+.grw-widget-preview-modal__body [data-grwi-preview-manage][hidden] { display: none; }
+
 .grw-widget-preview-modal__loading {
     display: flex;
     align-items: center;
@@ -4999,6 +5018,7 @@ body.grw-modal-open {
     height: 38px;
 }
 .grwi-dash-gap__copy {
+    overflow-wrap: anywhere;
     flex: 1 1 auto;
     min-width: 0;
 }
@@ -5015,24 +5035,11 @@ body.grw-modal-open {
     font-size: 13px;
     line-height: 1.45;
 }
-.grwi-dash-gap__offer {
-    margin: 8px 0 0;
-    color: #1e3a8a;
-    font-size: 13px;
-    line-height: 1.45;
-    font-weight: 500;
-}
-.grwi-dash-gap__offer strong {
-    color: #0f172a;
-    font-weight: 700;
-}
 .grwi-dash-gap__actions {
     flex: 0 0 auto;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 7px;
-    min-width: 196px;
 }
 .grwi-dash-gap__btn {
     display: inline-flex;
@@ -5044,7 +5051,8 @@ body.grw-modal-open {
     font-weight: 650;
     line-height: 1.2;
     text-decoration: none !important;
-    white-space: nowrap;
+    min-height: 38px;
+    overflow-wrap: anywhere;
     text-align: center;
     box-sizing: border-box;
     transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, color 0.15s;
@@ -5061,29 +5069,12 @@ body.grw-modal-open {
     border-color: #1d4ed8;
     color: #fff !important;
 }
-.grwi-dash-gap__btn--secondary {
-    background: #fff;
-    border: 1px solid #bfdbfe;
-    color: #2563eb !important;
-}
-.grwi-dash-gap__btn--secondary:hover,
-.grwi-dash-gap__btn--secondary:focus {
-    background: #f0f6ff;
-    border-color: #93bbf8;
-    color: #1d4ed8 !important;
-}
-.grwi-dash-gap__compare {
-    margin-top: 4px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 600;
-    color: #2563eb !important;
-    text-decoration: none !important;
-}
-.grwi-dash-gap__compare:hover,
-.grwi-dash-gap__compare:focus {
-    text-decoration: underline !important;
-    color: #1d4ed8 !important;
+.grwi-dash-gap__btn:focus-visible,
+.grwi-dashboard-next .button-link:focus-visible,
+.grwi-premium-fold .grw-plan-switch__btn:focus-visible,
+.grw-widget-library__install-link:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 3px;
 }
 @media (max-width: 780px) {
     .grwi-dash-gap__card {
@@ -5394,6 +5385,9 @@ body.grw-modal-open {
 .grwi-dashboard-next { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px; }
 .grwi-dashboard-next h2 { margin: 0 0 3px; }
 .grwi-dashboard-next p { margin: 0; }
+.grwi-dashboard-next .button-link { color: #1d4ed8; font-weight: 600; font-size: inherit; vertical-align: baseline; }
+.grwi-dashboard-next .grwi-dashboard-next__status:not(:empty) { color: #475569; margin-top: 6px; }
+
 .grwi-dash-gap__card { position: relative; padding-inline-end: 46px; }
 .grwi-dash-gap__close { position: absolute; inset-block-start: 7px; inset-inline-end: 7px; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid transparent; background: transparent; border-radius: 7px; color: #536888; font-size: 20px; line-height: 1; cursor: pointer; }
 .grwi-dash-gap__close:hover, .grwi-dash-gap__close:focus-visible { color: #22416c; background: #e7effe; border-color: #cbdcf9; }
@@ -5440,4 +5434,46 @@ body.grw-modal-open {
 }
 @media (max-width:1100px) {
     .grw-sync-notice__inner { flex-wrap:wrap }
+}
+
+.grw-widget-row a.grw-widget-row__name { text-decoration:none; }
+.grw-widget-row a.grw-widget-row__name:hover { text-decoration:underline; color:#2056d5; }
+.grw-widget-row__menu a.grw-widget-row__menu-item { text-decoration:none; box-sizing:border-box; }
+.grw-widget-row__btn--edit .dashicons { width:15px; height:15px; font-size:15px; }
+.grw-widget-row__btn--edit { white-space:nowrap; }
+
+/* Reserve the top of a small dashboard for the customer's first widget. */
+@media screen and (max-width: 600px) {
+    .grw-admin > .grw-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 13px 16px;
+        margin-bottom: 14px;
+    }
+    .grw-admin > .grw-hero .grw-hero__brand {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+    .grw-admin > .grw-hero .grw-hero__logo {
+        width: clamp(126px, 42vw, 175px);
+        height: auto;
+    }
+    .grw-admin > .grw-hero .grw-hero__tagline { display: none; }
+    .grw-admin > .grw-hero .grw-admin-badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    .grw-admin .grwi-dash-gap__card {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+        padding: 16px;
+    }
+    .grw-admin .grwi-dash-gap__mark,
+    .grw-admin .grwi-dash-gap__mark svg { width: 24px; height: 24px; }
+    .grw-admin .grwi-dash-gap__copy { min-width: 0; overflow-wrap: anywhere; }
+    .grw-admin .grwi-dash-gap__title { padding-inline-end: 18px; }
+    .grw-admin .grwi-dash-gap__actions { grid-column: 1 / -1; width: 100%; }
+    .grw-admin .grwi-dash-gap__btn { width: 100%; min-height: 42px; }
 }
