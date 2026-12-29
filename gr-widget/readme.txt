@@ -4,7 +4,7 @@ Tags: google reviews, google reviews widget, google reviews embed, business revi
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.14
+Stable tag: 1.2.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -299,6 +299,11 @@ Optional AI/MCP integrations are managed through GRWidget.com and supported exte
 This plugin does not load third-party advertising or analytics trackers on your public site. Scripts and styles for wp-admin UI (except the GRWidget.com connections above) are bundled in the plugin. Upgrade and account links open GRWidget.com in your browser only when you click them.
 
 == Changelog ==
+
+= 1.2.15 =
+* Compare Site and Business in Manage Widget to see how many reviews each plan can show and how often they sync.
+* Skip review photos that fail to load and adjust the layout to fit the remaining photos.
+* Keep review popups in view, return to the open review after closing a photo and make Pocket Proof reviewer tabs fit smaller screens.
 
 = 1.2.14 =
 * Open Manage Widget to preview a saved design, copy its shortcode and check where it appears on your site.

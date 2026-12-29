@@ -151,6 +151,8 @@
                 note = currentPlan ? info.site : room && count <= capacity ? info.room.replace('%s', count.toLocaleString())
                     : room ? info.allowance.replace('%s', capacity.toLocaleString()) : i18n.siteNote;
             } else {
+                // Recommend only when this preview contains eligible customer photos.
+                card.querySelector('.gm-recommended').hidden = !details.offers.site || !details.offers.business?.photos;
                 note = details.offers.business?.photos ? i18n.photoNote
                     : count > capacity && capacity > 0 ? i18n.moreReviews
                     : plan.sync === 'Daily sync' ? info.daily : i18n.businessNote;
@@ -185,6 +187,15 @@
     }
     function renderPaid(stars) {
         const opt = details.offers[chosen];
+        all('[data-gm-review]').forEach(link => {
+            const url = new URL(link.href);
+            if (stars && (link.dataset.gmCheckout === chosen || root.dataset.selected === 'both') && /^#[0-9a-f]{6}$/i.test(stars)) {
+                url.searchParams.set('preview_stars', stars);
+            } else {
+                url.searchParams.delete('preview_stars');
+            }
+            link.href = url.href;
+        });
         // Copy, never mutate the saved payload or call the widget update API.
         const config = Object.assign({}, saved.config, details.design, opt.patch);
         if (stars) {
@@ -292,6 +303,7 @@
                     one('[data-gm-explain]').textContent = details.trial ? i18n.trialActive : i18n.included;
                     one('.gm-up-head h2').textContent = i18n.planDetails;
                     one('[data-gm-context]').hidden = true;
+                    if (one('[data-gm-compare]')) one('[data-gm-compare]').hidden = true;
                     one('.gm-nav a[href="#upgrade"]').lastChild.textContent = i18n.planDetails;
                 }
                 hidePaid();
@@ -320,7 +332,33 @@
                 businessBenefit.textContent = count > Number(details.catalog.site.reviews) ? i18n.moreReviews : i18n.matched;
                 businessBenefit.hidden = false;
             }
-            select(offers.business && (offers.business.photos || !offers.site) ? 'business' : 'site');
+            // Open a private owner review only on the production origin.
+            // The older checkout links and guest experience are unchanged if the adapter omits it.
+            all('[data-gm-checkout]').forEach(link => {
+                const offer = offers[link.dataset.gmCheckout];
+                if (link.hidden) return;
+                const scope = link.closest('.gm-plan').querySelector('[data-gm-scope]');
+                if (scope) {
+                    scope.hidden = false;
+                    link.setAttribute('aria-describedby', scope.id);
+                }
+                if (root.dataset.linked !== '1' || saved.preview_state !== 'live' || saved.has_unpublished_draft ||
+                    !['free', 'site'].includes(details.plan) || !offer?.review_url || !link.dataset.gmReviewLabel) return;
+                let target;
+                try { target = new URL(offer.review_url); } catch (_) { return; }
+                if (target.origin !== 'https://grwidget.com' || target.username || target.password ||
+                    !/^[1-9]\d*$/.test(root.dataset.widgetId) || target.pathname !== '/dashboard/widgets/' + root.dataset.widgetId ||
+                    ['section', 'plan', 'review_design'].some(key => target.searchParams.getAll(key).length !== 1) ||
+                    target.searchParams.get('section') !== 'upgrade' ||
+                    target.searchParams.get('plan') !== link.dataset.gmCheckout ||
+                    !/^[A-Za-z0-9]{32}$/.test(target.searchParams.get('review_design') || '')) return;
+                link.href = target.href;
+                link.dataset.gmReview = '1';
+                if (scope) scope.hidden = true;
+                link.removeAttribute('aria-describedby');
+                link.querySelector('[data-gm-label]').textContent = link.dataset.gmReviewLabel;
+            });
+            select(offers.business ? 'business' : 'site');
         } catch (_) {
             hidePaid();
             one('.gm-load').hidden = true;

@@ -16,7 +16,7 @@ if (! $published) {
 }
 $badge = $linked ? ($caps['plan_name'] ?? $caps['account']['plan_name'] ?? __('Linked', 'gr-widget')) : __('Unlinked', 'gr-widget');
 ?>
-<div class="wrap grw-admin grwm" id="grwi-manage" data-key="<?php echo esc_attr($key); ?>" data-plan="<?php echo esc_attr($plan); ?>" data-linked="<?php echo $linked ? '1' : '0'; ?>">
+<div class="wrap grw-admin grwm" id="grwi-manage" data-widget-id="<?php echo absint($widget['id'] ?? 0); ?>" data-key="<?php echo esc_attr($key); ?>" data-plan="<?php echo esc_attr($plan); ?>" data-linked="<?php echo $linked ? '1' : '0'; ?>">
     <div class="gm-top">
         <a href="<?php echo esc_url(GRWI_Admin::admin_page_url()); ?>"><?php $icon('arrow-left-alt2'); esc_html_e('All widgets', 'gr-widget'); ?></a>
         <span aria-hidden="true">/</span> <?php esc_html_e('Manage widget', 'gr-widget'); ?>
@@ -164,6 +164,9 @@ $badge = $linked ? ($caps['plan_name'] ?? $caps['account']['plan_name'] ?? __('L
                 <article class="gm-plan" data-gm-plan="<?php echo esc_attr($tier); ?>">
                     <div class="gm-plan-heading">
                         <h3><span class="gm-plan-icon"><?php $icon($tier === 'site' ? 'admin-site-alt3' : 'building'); ?></span><?php echo esc_html($tier === 'site' ? 'Site' : 'Business'); ?></h3>
+                        <?php if ($tier === 'business') : ?>
+                            <span class="gm-recommended" hidden><?php esc_html_e('Recommended', 'gr-widget'); ?></span>
+                        <?php endif; ?>
                         <span data-gm-current-plan hidden><?php esc_html_e('Your plan', 'gr-widget'); ?></span>
                         <span class="gm-price" hidden><strong></strong> <?php esc_html_e('/ month', 'gr-widget'); ?></span>
                     </div>
@@ -179,16 +182,21 @@ $badge = $linked ? ($caps['plan_name'] ?? $caps['account']['plan_name'] ?? __('L
                         </div>
                     </dl>
                     <ul class="gm-list"></ul>
-                    <a class="gm-btn gm-primary" href="<?php echo esc_url($offer['url']); ?>" target="_blank" rel="noopener noreferrer" data-gm-checkout="<?php echo esc_attr($tier); ?>"><?php echo esc_html($offer['label']); ?> <?php $icon('external'); ?></a>
+                    <a class="gm-btn gm-primary" href="<?php echo esc_url($offer['url']); ?>" target="_blank" rel="noopener noreferrer" data-gm-review-label="<?php echo esc_attr($tier === 'site' ? __('Review Site design', 'gr-widget') : __('Review Business design', 'gr-widget')); ?>" data-gm-checkout="<?php echo esc_attr($tier); ?>"><span data-gm-label><?php echo esc_html($offer['label']); ?></span> <?php $icon('external'); ?></a>
+                    <?php if ($offer['plan_only']) : ?>
+                        <small class="gm-terms" id="gm-scope-<?php echo esc_attr($tier); ?>" data-gm-scope hidden><?php
+                            echo esc_html($plan === 'site'
+                                ? __('Choose Business in billing. This preview won’t be applied.', 'gr-widget')
+                                : __('Plan only. This preview won’t be applied.', 'gr-widget'));
+                        ?></small>
+                    <?php endif; ?>
                 </article>
             <?php endforeach; ?>
             <p class="gm-terms" data-gm-terms><?php
                 if ($plan === 'site') {
                     esc_html_e('Prices are monthly in US dollars. Review changes to your subscription in billing.', 'gr-widget');
                 } elseif ($linked && ($caps['trial_eligible'] ?? null) === true) {
-                    echo esc_html($caps['trial_copy']['site']['eligible_cta'] ?? __('Free trial available', 'gr-widget'));
-                    echo ' · ';
-                    esc_html_e('Monthly prices in US dollars. Cancel before the trial ends to avoid a charge.', 'gr-widget');
+                    esc_html_e('Monthly prices in US dollars. If you start a trial, cancel before it ends to avoid a charge.', 'gr-widget');
                 } else {
                     esc_html_e('Monthly prices in US dollars. Review the terms before confirming payment.', 'gr-widget');
                     if (! $linked || !isset($caps['trial_eligible'])) {
@@ -203,10 +211,13 @@ $badge = $linked ? ($caps['plan_name'] ?? $caps['account']['plan_name'] ?? __('L
             <a class="gm-btn" href="#overview"><?php esc_html_e('Back to overview', 'gr-widget'); ?></a>
             <?php if ($linked) : ?>
                 <a class="gm-btn" href="https://grwidget.com/dashboard/account?source=wordpress#billing" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Plan and billing', 'gr-widget'); ?> <?php $icon('external'); ?></a>
-            <?php else : ?>
-                <a class="gm-btn" href="https://grwidget.com/pricing?source=wordpress" target="_blank" rel="noopener noreferrer"><?php esc_html_e('View plans', 'gr-widget'); ?> <?php $icon('external'); ?></a>
             <?php endif; ?>
         </div>
+        <?php if (in_array($plan, ['wordpress', 'free', 'site'], true)) : ?>
+            <p class="gm-terms" data-gm-compare>
+                <a class="gm-btn" href="https://grwidget.com/pricing#compare" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e('Compare all plans (opens in a new tab)', 'gr-widget'); ?>"><?php esc_html_e('Compare all plans', 'gr-widget'); ?> <?php $icon('external'); ?></a>
+            </p>
+        <?php endif; ?>
     </section>
     <section class="gm-card gm-section" data-gm-page="support">
         <h2><?php esc_html_e('Get help with your widget', 'gr-widget'); ?></h2>

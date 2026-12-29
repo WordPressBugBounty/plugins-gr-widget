@@ -133,6 +133,11 @@
 .grwm .gm-up-head h2 {margin:0;font-size:22px;line-height:1.25;letter-spacing:-.55px;color:var(--gm-ink)}
 .grwm .gm-up-head p {font-size:14px;color:var(--gm-mute);margin:6px 0 0}
 .grwm [data-gm-page="upgrade"] .gm-stage {min-height:123px;padding:12px 8px;max-height:340px}
+/* Give the first review and its photo space on Upgrade, leaving task previews compact. */
+.grwm [data-gm-page="upgrade"] .gm-stage:has(.gm-feed) {max-height:420px}
+@media (max-width:600px) {
+    .grwm [data-gm-page="upgrade"] .gm-stage:has(.gm-feed) {max-height:500px}
+}
 .grwm [data-gm-page="upgrade"] .gm-card-head {padding:10px 17px}
 .grwm [data-gm-page="upgrade"] .gm-card-foot {padding:9px 17px}
 .grwm [data-gm-page="upgrade"] .gm-status {margin:9px 0}
@@ -219,7 +224,13 @@
     --pale:#edf4ff;--wash:#f8fbff;background:linear-gradient(152deg,var(--wash),#fff 56%);border-color:#c9dbfc;
     padding:18px 21px 20px;overflow-wrap:anywhere;
 }
-.grwm .gm-plan[data-gm-plan=business] {--pale:#f3efff;--wash:#fbf9ff;border-color:#d9cef8}
+.grwm .gm-plan[data-gm-plan=business] {--pale:#efe9ff;--wash:#f3efff;border-color:#c4b2f5}
+.grwm .gm-plan[data-gm-plan=business] .gm-plan-icon {background:var(--tone);color:#fff}
+.grwm .gm-recommended {border-radius:12px;padding:3px 9px;background:#e5dbff;color:#5025a4;font-size:12px;font-weight:600;line-height:1.4}
+.grwm .gm-plan-heading {container-type:inline-size}
+@container (max-width:390px) {
+    .grwm .gm-recommended {order:1}
+}
 .grwm .gm-plan-heading h3 {display:flex;align-items:center;gap:9px}
 .grwm .gm-plan-icon {display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--pale);color:var(--tone)}
 .grwm .gm-plan-icon .dashicons {font-size:20px;width:20px;height:20px}
@@ -232,6 +243,8 @@
 .grwm .gm-plan .gm-list {border:0;padding:0;font-size:13px;gap:6px;margin-bottom:16px}
 .grwm .gm-plan .gm-list li {font-size:13px}
 .grwm .gm-plan .gm-primary {font-weight:600;min-height:42px}
+.grwm .gm-plan [data-gm-scope] {margin-top:8px;line-height:1.5}
+.grwm .gm-plans:not([hidden]) ~ [data-gm-compare] {margin-top:12px}
 .grwm .gm-section[data-gm-unavailable] {margin-top:16px}
 .grwm .gm-section[data-gm-unavailable] p {margin-top:0}
 .grwm .gm-section[data-gm-unavailable] a {margin:4px}

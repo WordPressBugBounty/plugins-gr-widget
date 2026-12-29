@@ -71,23 +71,32 @@ final class GRWI_Manage
         $trial = $linked && $plan === 'free' && ($caps['trial_eligible'] ?? null) === true;
         $url = $fallback;
         $label = $tier === 'site' ? __('Explore Site', 'gr-widget') : __('Explore Business', 'gr-widget');
-        if ($linked && $plan === 'site') {
+        if ($linked && $plan === 'site' && $tier === 'business') {
             $url = 'https://grwidget.com/dashboard/account?source=wordpress#billing';
-            $label = __('Review plan options', 'gr-widget');
-        } elseif ($linked && $plan === 'free') {
-            $value = (string) ($caps[$prefix . ($trial ? 'trial_url' : 'upgrade_checkout_url')] ?? '');
-            $parts = wp_parse_url($value);
+            $label = __('Upgrade to Business', 'gr-widget');
+        } elseif ($linked && $plan === 'free' && is_bool($caps['trial_eligible'] ?? null)) {
+            $value = $caps[$prefix . ($trial ? 'trial_url' : 'upgrade_checkout_url')] ?? '';
+            $parts = is_string($value) ? wp_parse_url($value) : false;
+            // Only promise a trial or upgrade for the matching monthly confirmation page.
+            parse_str($parts['query'] ?? '', $query);
             if (is_array($parts) && ($parts['scheme'] ?? '') === 'https'
                 && in_array($parts['host'] ?? '', ['grwidget.com', 'www.grwidget.com'], true)
-                && !isset($parts['user']) && !isset($parts['pass']) && !isset($parts['port'])) {
+                && !isset($parts['user']) && !isset($parts['pass']) && !isset($parts['port']) && !isset($parts['fragment'])
+                && ($parts['path'] ?? '') === '/billing/checkout/confirm'
+                && count($query) === count(explode('&', $parts['query'] ?? ''))
+                && ($query['plan'] ?? '') === $tier && ($query['cycle'] ?? '') === 'monthly'
+                && ($trial ? !isset($query['upgrade']) : ($query['upgrade'] ?? '') === '1')) {
                 $url = $value;
                 if ($trial) {
-                    $label = $tier === 'site' ? __('Review Site trial', 'gr-widget') : __('Review Business trial', 'gr-widget');
+                    $label = $tier === 'site' ? __('Start 7-day Site trial', 'gr-widget') : __('Start 7-day Business trial', 'gr-widget');
+                } else {
+                    $label = $tier === 'site' ? __('Upgrade to Site', 'gr-widget') : __('Upgrade to Business', 'gr-widget');
                 }
             }
         }
         return [
             'label' => $label,
+            'plan_only' => $url !== $fallback,
             'url' => add_query_arg([
                 'source' => 'wordpress',
                 'utm_source' => 'wordpress',
